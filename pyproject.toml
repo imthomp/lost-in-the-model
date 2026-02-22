@@ -1,0 +1,25 @@
+[project]
+name = "lost-in-the-model"
+version = "0.1.0"
+description = "Semantic flattening analysis of culturally-specific words in multilingual LLMs"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "transformers",
+    "transformer-lens",
+    "datasets",
+    "scikit-learn",
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "tqdm",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
