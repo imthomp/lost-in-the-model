@@ -1,0 +1,171 @@
+% ACL format — use acl.sty from https://github.com/acl-org/acl-style-files
+% On Overleaf: use the ACL template directly at
+% https://www.overleaf.com/latex/templates/association-for-computational-linguistics-acl-conference/jvxskxpnznfj
+\documentclass[11pt]{article}
+\usepackage{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\title{Lost in Translation or Lost in the Model?\\
+Probing Cultural Semantic Flattening and Internal Language\\
+Borrowing for Untranslatable Words in Multilingual LMs}
+
+\author{Isaac Thompson \\
+  Brigham Young University \\
+  CS 601R-004: Interpretability and Analysis of Multilingual LMs \\
+  \texttt{[it238@byu.edu]}}
+
+\begin{document}
+\maketitle
+
+%% ─────────────────────────────────────────────
+\begin{abstract}
+Many languages contain words whose meaning is so culturally embedded that no direct translation equivalent exists --- words like \textit{saudade} (Portuguese), \textit{hygge} (Danish), \textit{toska} (Russian), or \textit{hiraeth} (Welsh). We investigate two related questions: (1)~Do multilingual language models \textit{flatten} the internal representations of such words toward semantically approximate terms in dominant languages, erasing their cultural specificity? And (2)~when processing these words in low-resource languages, do models \textit{borrow} internally from related high-resource language representations rather than encoding culturally authentic meaning? Using probing classifiers, nearest-neighbor analysis, and activation patching on mBERT and XLM-R, we compile a dataset of approximately 80 documented untranslatable lexical items spanning 10+ languages and measure semantic flattening relative to dominant-language anchor points. To our knowledge, this is the first systematic representation-level study of cultural semantic preservation in multilingual models, with direct implications for AI equity and culturally-aware NLP.
+\end{abstract}
+
+%% ─────────────────────────────────────────────
+\section{Problem Statement}
+
+When a multilingual language model encounters the Portuguese word \textit{saudade} --- a term describing a melancholic longing for something loved and lost, deeply rooted in Lusophone cultural identity --- does it represent that word richly, or does it collapse it into the English concept of ``nostalgia''? This question sits at the intersection of two active but largely separate research streams: cultural NLP and multilingual model interpretability.
+
+We define \textbf{untranslatable words} (also called \textit{lexical gaps} in linguistics) as words for which no direct single-word or short-phrase equivalent exists in another language, typically because the underlying concept is culturally specific. Well-documented examples span a wide typological range: \textit{hygge} (Danish: cozy togetherness), \textit{toska} (Russian: anguished spiritual longing), \textit{mono no aware} (Japanese: bittersweet awareness of impermanence), \textit{hiraeth} (Welsh: longing for a lost home or era), \textit{ubuntu} (Zulu: communal humanity), \textit{schadenfreude} (German: pleasure at another's misfortune), and \textit{mamihlapinatapai} (Yaghan: a wordless, shared understanding between two people). Many of these words originate in low- or mid-resource languages whose cultures are underrepresented in model training data.
+
+This project asks two related questions with a shared methodological core:
+
+\smallskip\noindent
+\textbf{RQ1 (Semantic Flattening):} When multilingual models encode untranslatable words, do their internal representations cluster toward semantically approximate words in dominant languages --- primarily English --- rather than preserving culturally distinct geometry in embedding space?
+
+\smallskip\noindent
+\textbf{RQ2 (Language Borrowing):} When models process an untranslatable word in a low-resource language, do they route computation through high-resource language representations internally, and does this routing correlate with greater semantic flattening?
+
+\smallskip
+Together, these questions form a coherent interpretability study: RQ1 is \textit{descriptive} (what happens to the representation?) and RQ2 is \textit{causal} (how does it happen?). Both have a strong multilingual component --- comparing representation quality across language resource levels and typological families --- directly addressing the interlingua hypothesis central to this course.
+
+%% ─────────────────────────────────────────────
+\section{Significance}
+
+\paragraph{Scientific motivation.}
+The question of whether multilingual models form a true language-neutral interlingua or instead an English-centric pseudo-interlingua has been debated since the emergence of mBERT \citep{pires2019multilingual}. Existing work examines syntactic and semantic alignment primarily for high-resource languages. Untranslatable words represent an extreme test case: they are precisely the words for which language-neutral representation should be hardest to achieve, because the underlying concept does not exist equivalently across languages. Finding systematic flattening would provide strong evidence against the strong interlingua hypothesis and advance our understanding of where multilingual representations fail.
+
+\paragraph{Ethical motivation.}
+Cultural flattening in language models has real downstream consequences. Models that erase the cultural specificity of low-resource language concepts will perform worse on culturally-grounded tasks, perpetuate Anglo- or Eurocentric defaults, and fail the communities whose linguistic identities are most at risk \citep{bender2021dangers,blodgett2020language}. This connects directly to course themes of bias, fairness, and cultural representation in multilingual AI.
+
+\paragraph{Novelty.}
+No prior work has conducted a systematic representation-level analysis of untranslatable words in multilingual models. The closest adjacent work \citep{havaldar2023multilingual,choenni2024echoes} examines cultural values and emotion at the output level. We contribute: (1)~the first probing study targeting lexical gaps specifically, and (2)~a causal account linking flattening to internal language-borrowing pathways.
+
+%% ─────────────────────────────────────────────
+\section{Related Work}
+
+\paragraph{Multilingual representations and the interlingua hypothesis.}
+\citet{pires2019multilingual} demonstrated surprising zero-shot cross-lingual transfer in mBERT, suggesting the model learns some language-neutral representations. \citet{chi2020finding} confirmed that syntactic relations are encoded in a partially shared subspace. \citet{wendler2024llamas} used the logit lens to show that Llama-2 internally processes non-English prompts by converting to English in middle layers --- directly motivating our RQ2. \citet{libovicky2020how} decomposed mBERT representations into language-specific and language-neutral components, finding that even the ``neutral'' component is not culturally balanced.
+
+\paragraph{Cultural NLP and bias.}
+\citet{havaldar2023multilingual} showed that XLM-RoBERTa emotion embeddings are Anglocentric: non-English emotion terms cluster closer to English emotion spaces than to target-culture emotional patterns. \citet{choenni2024echoes} demonstrated cultural value ``bleed-over'' during fine-tuning, where dominant-language values contaminate other languages. \citet{bender2021dangers} and \citet{blodgett2020language} provide broader theoretical grounding for why representation-level cultural distortion matters. Critically, none of these works examine untranslatable words or measure semantic flattening at the internal representation level.
+
+\paragraph{Low-resource language borrowing.}
+\citet{choenni2023languages} used training-data attribution to show that multilingual models increasingly rely on cross-lingual data sharing during fine-tuning. \citet{chang2024multilinguality} found that syntactic --- not lexical --- similarity primarily drives multilingual transfer benefit. The specific question of whether low-resource language processing routes through related high-resource representations has not been studied causally.
+
+\paragraph{Probing and causal methods.}
+\citet{stanczak2022neurons} probed morphosyntactic features across 43 languages, finding shared neuron usage for related languages. \citet{adams2022geometry} identified language-sensitive and language-neutral geometric axes coexisting in XLM-R. For causal analysis, we draw on the activation patching paradigm \citep{meng2022locating} and its multilingual applications \citep{wang2025lost}.
+
+The gap is clear: no work combines (a) untranslatable words as a test domain, (b) probing for semantic flattening, and (c) causal tracing of internal borrowing pathways. This project addresses all three.
+
+%% ─────────────────────────────────────────────
+\section{Planned Methods}
+
+\subsection{Dataset Construction}
+
+We will compile a dataset of approximately 80 untranslatable words drawn from the \textit{Dictionary of Untranslatables} \citep{cassin2014dictionary}, academic linguistics literature, and community-curated sources. Words will span at least 10 languages, selected to maximize typological diversity and to include both well-known and lesser-known examples:
+
+\begin{itemize}
+  \item \textbf{Well-known, high-resource:} \textit{schadenfreude}, \textit{weltschmerz} (German); \textit{saudade} (Portuguese); \textit{mono no aware}, \textit{ikigai} (Japanese); \textit{toska} (Russian)
+  \item \textbf{Lesser-known, lower-resource:} \textit{hiraeth} (Welsh); \textit{ubuntu} (Zulu); \textit{shemomedjamo} (Georgian); \textit{mamihlapinatapai} (Yaghan); \textit{sisu} (Finnish)
+  \item \textbf{Typological breadth:} agglutinative (Finnish, Turkish), tonal (Yoruba), non-Indo-European families, ranging from genuinely low-resource to well-resourced languages
+\end{itemize}
+
+For each word we collect: (a)~native-language usage sentences from existing corpora (Wikipedia, OPUS, CC-100), (b)~English ``near-equivalent'' anchor words selected from linguistics literature and lexicographic sources, and (c)~cultural descriptions from the same sources to validate conceptual scope.
+
+\subsection{Semantic Flattening Analysis (RQ1)}
+
+We extract contextual embeddings for each untranslatable word from mBERT and XLM-R at all layers. For word $w$ in language $L$ with English anchor $a$, we define $d_{\text{en}}(w)$ as the cosine distance between the contextual embedding of $w$ and the embedding of $a$ at each layer. Controls are translatable words from the same language and semantic domain with exact English translations. The primary measure is the \textbf{within-language delta}:
+\begin{equation} \label{eq:delta}
+  \Delta_L = \overline{d_{\text{en}}}(\text{untranslatables}_L) - \overline{d_{\text{en}}}(\text{controls}_L)
+\end{equation}
+$\Delta_L < 0$ indicates untranslatables sit closer to English than their matched controls --- the flattening signature. We compare $d_{\text{en}}$ and $\Delta$ across: (a)~high-resource vs.\ low-resource source languages, (b)~typologically close vs.\ distant languages relative to English, and (c)~model layers, to identify where flattening occurs. Linear probing classifiers will test whether culture-of-origin remains recoverable from the embeddings after controlling for broad semantic category.
+
+\subsection{Language Borrowing Analysis (RQ2)}
+
+To test whether models route low-resource language untranslatables through related high-resource representations, we apply activation patching \citep{meng2022locating}:
+
+\begin{enumerate}
+  \item Run a clean forward pass for $w$ in low-resource language $L$ (e.g., \textit{hiraeth} in Welsh)
+  \item Run a clean forward pass for the near-equivalent anchor in a related high-resource language (e.g., \textit{longing} in English)
+  \item Patch activations from the high-resource run into the low-resource run at each layer/head; measure the resulting change in downstream representations
+\end{enumerate}
+
+A high patch effect at a given layer indicates that layer relies on high-resource representations during low-resource processing. We compare across: (a)~genealogically related vs.\ unrelated high-resource language pairs, and (b)~words grouped by flattening degree (strongly vs.\ weakly negative $\Delta$), to test whether more-flattened words also show stronger borrowing.
+
+\subsection{Models and Tools}
+
+\textbf{Models:} mBERT and XLM-R (both available locally and consistent with course requirements). Both are encoder-only models well-suited to representation-level analysis, and both have been widely used in the multilingual probing literature.
+
+\textbf{Tools:} TransformerLens for activation patching and mechanistic analysis; BertViz for attention visualization; scikit-learn for probing classifiers; HuggingFace Transformers for embedding extraction.
+
+\subsection{Timeline}
+
+\begin{table}[h]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llp{5.2cm}@{}}
+\toprule
+\textbf{Week} & \textbf{Dates} & \textbf{Milestone} \\
+\midrule
+9      & Mar 1--7   & Proposal presentation; finalize word dataset \\
+10     & Mar 8--14 & Extract embeddings; baseline $d_{\text{en}}$ scores (RQ1) \\
+11     & Mar 15--21 & Layer-wise $d_{\text{en}}$; probing classifiers; check-in \\
+12     & Mar 22--28 & Activation patching pipeline; peer feedback \\
+13     & Mar 29--Apr 4   & Causal tracing experiments; optional draft \\
+14     & Apr 5--21  & Analysis, write-up, figures; presentation prep \\
+Finals & Apr 22     & Final report due \\
+\bottomrule
+\end{tabular}}
+\caption{Project timeline.}
+\end{table}
+
+%% ─────────────────────────────────────────────
+\section{Initial Experiments}
+
+To establish feasibility, we ran a pilot study using \texttt{bert-base-multilingual-cased} (mBERT) across seven languages: Portuguese~(pt), Danish~(da), German~(de), Welsh~(cy), Finnish~(fi), French~(fr), and Spanish~(es). Three untranslatable--control pairs were used per language (21 pairs total), with three usage sentences per word averaged before computing distances.
+
+\paragraph{Control design iterations.}
+An initial version (v1) used English words as controls. This caused $d_{\text{en}}$ to collapse to near zero for all controls, rendering comparisons uninterpretable. A second version (v2) replaced controls with non-English concrete nouns matched to each source language (e.g., \textit{porta}, pt, `door'). This avoided the collapse but introduced a domain mismatch: concrete nouns are not in the same semantic neighborhood as the untranslatables, so elevated control $d_{\text{en}}$ reflected irrelevance rather than cultural distance. The final design (v3) pairs each untranslatable with a \textit{translatable emotional or abstract word from the same language and semantic domain} with an exact English translation (e.g., \textit{saudade} paired with \textit{tristeza}/`sadness'). The comparison then becomes precise: does \textit{saudade} sit closer to its English anchor \textit{longing} than \textit{tristeza} does to \textit{sadness}?
+
+\paragraph{Metric.}
+We use $d_{\text{en}}(w)$ and $\Delta_L$ as defined in Eq.~\eqref{eq:delta}, computed at each of mBERT's 12 layers using mean-pooling over three sentences. To calibrate the upper end of the $d_{\text{en}}$ scale, we include a random baseline of seven deliberately mismatched word--anchor pairs (e.g., \textit{chuva}/`rain' paired with `democracy'), whose mean $d_{\text{en}}$ provides a ceiling for semantically unrelated pairs.
+
+\paragraph{Results.}
+All seven languages show $\Delta < 0$ at layer 6, with deltas ranging from $-0.131$ (Danish) to $-0.046$ (French). The effect is consistent across layers 1--11 for most languages, with partial recovery toward zero at layer 12. Untranslatable and control $d_{\text{en}}$ values remain well below the random baseline ceiling ($\overline{d_{\text{en}}} \approx 0.69$ at L6), confirming that both groups are genuinely anchored to their English equivalents --- untranslatables simply sit systematically closer. Results are shown in Figure~\ref{fig:feasibility}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/feasibility_plot.png}
+  \caption{Pilot results across seven languages in mBERT. \textit{Top:} per-language mean $d_{\text{en}}$ by layer; solid = untranslatables, dashed = matched controls, dotted gray = random baseline ceiling. \textit{Bottom:} within-language $\Delta$ (unt $-$ ctrl) by layer; all languages fall below zero at mid-layers, consistent with the flattening hypothesis.}
+  \label{fig:feasibility}
+\end{figure}
+
+These results confirm that the pipeline is functional, the metric is well-behaved, and the semantic flattening signal is detectable across diverse language families at pilot scale. Full experiments will extend this to $\sim$80 words across 10+ languages in both mBERT and XLM-R, with probing classifiers as described above.
+
+%% ─────────────────────────────────────────────
+\section*{Limitations}
+
+The primary limitation is that English anchor words are inherently imprecise: no English word is a true equivalent of an untranslatable concept. We mitigate this by grounding anchor selection in published linguistics literature and lexicographic sources (e.g., the \textit{Dictionary of Untranslatables}), and by using within-language matched controls so that anchor imprecision affects both groups equally. A second limitation is coverage: with $\sim$80 words across 10+ languages, per-language sample sizes will be small, limiting statistical power within individual languages. We will prioritize typological diversity over per-language depth and frame within-language findings as exploratory.
+
+%% ─────────────────────────────────────────────
+\bibliography{references}
+
+\end{document}
