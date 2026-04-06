@@ -73,15 +73,122 @@ Created:
 
 ---
 
-## Week 10 (Mar 8–14): [TODO]
+## Week 10 (Mar 8–14)
+
+### Session: 2026-03-09 — Instructor feedback + design extensions
+
+Received professor feedback. Analysis and responses:
+
+**"Experiment with controls in English versus controls in other language(s)."**
+We already have this from v1/v3 iterations. Reframed as a 4-condition gradient rather than a design-iteration story: English controls (d_en ≈ 0) → untranslatables → same-language controls → random baseline (≈0.69). English controls are now included as an explicit boundary condition in the analysis, not just a discarded design.
+
+**"How do you distinguish flattening vs. the existence of similar meanings?"**
+Sharpened the Δ paradox argument. Key insight: controls are *exact* translations, so d_en(control, anchor) represents the *minimum* achievable distance between a non-English word and its English equivalent. Untranslatables are only approximate matches — they *should* sit farther. The fact that Δ < 0 (untranslatables sit closer) is a paradox that cannot be explained by semantic proximity: the model is compressing culturally distinct words toward English more aggressively than it compresses literal translations. Added this argument explicitly to proposal_updated.tex Section 4.2.
+
+**"Consider using specific ideas / nouns that really have no close cousin: e.g., food names."**
+Added cultural-noun tier to the dataset: injera (et), brigadeiro (pt), stroopwafel (nl), mole (es), lefse (no). Anchor = nearest English food-category word. Tests whether flattening extends beyond abstract emotional vocabulary. Added to proposal_updated.tex Section 4.1 and ROADMAP Week 10.
+
+**"How will you measure 'understanding'?"**
+Added explicit clarification to Limitations: d_en measures representational geometry, not downstream behavioral understanding. Whether geometric flattening impairs task performance is future work.
+
+Changes made:
+- `proposal_updated.tex`: sharpened Δ paradox, added English controls boundary condition, added cultural-noun tier (4.1), added representational geometry clarification (Limitations)
+- `ROADMAP.md`: Week 10 updated with cultural-noun tier + English controls; instructor feedback table added
+
+### Session: 2026-03-09 (continued) — Dataset construction + extraction pipeline
+
+Built the full dataset and extraction pipeline, scaling from pilot (21+21 words, 7 languages) to the full study:
+
+**Dataset (`src/build_dataset.py` → `data/`):**
+- 50 untranslatables across 14 languages: pt, da, de, cy, fi, fr, es, nl, no, it, ru, ja, ko, tr
+- 50 same-language same-domain controls (exact English translations)
+- 8 cultural nouns (food/material culture tier; instructor feedback): injera, brigadeiro, stroopwafel, mole, lefse, feijoada, baklava, kimchi
+- 8 English controls (boundary condition; d_en ≈ 0): longing, sadness, joy, fear, coziness, nostalgia, melancholy, resilience
+- 8 random baseline (ceiling; deliberately mismatched word→anchor)
+- Total: 124 words × 3 sentences = 372 source sentences + 72 anchor sentences
+- mbert_ok flag: ja, ko, am → XLM-R only (CJK tokenization issues); all others run on both models
+- Word sources: pilot's 21+21 retained; expanded using Dictionary of Untranslatables (PDF, philosophical vocabulary for de/fr/it/ru) + domain knowledge for nl/no/ja/ko/tr
+
+**Extraction (`src/extract_embeddings.py`):**
+- Reads data CSV files; GPU-aware; handles both mBERT (12 layers, 768-dim) and XLM-R-large (24 layers, 1024-dim)
+- Saves d_en per word/layer to `results/d_en_{model}.csv`
+- Saves raw embeddings to `results/embeddings_{model}.npz`
+- `--dry-run` flag validated on login node (108 words for mBERT, 124 for XLM-R)
+
+**SLURM (`scripts/extract_embeddings.sh`):**
+- 2h wall time, 1 GPU, 32G RAM, qos=cs
+- Pattern adapted from ladle/scripts/train.sh
+- Job submitted (see SLURM job ID in logs/)
+
+**Analysis (`src/analyze.py`):**
+- 5 sections: range check, 4-condition gradient, within-language Δ by language and layer, cultural noun comparison, full layer profile table
+- Generates `results/analysis_{model}.png`
+
+**4-condition gradient expected (d_en increasing):**
+1. English controls (≈0) — exact same word as anchor
+2. Untranslatables — approximate English anchor
+3. Same-language controls — exact translations, but non-English
+4. Random baseline (≈0.69 at L6) — deliberately mismatched
+
+This gradient directly addresses the Δ paradox (instructor/Koby Lewis feedback): controls have exact translations and still sit farther from English than untranslatables do with only approximate matches.
 
 ---
 
-## Week 11 (Mar 15–21): [TODO]
+## Week 11 (Mar 15–21)
+
+### Session: 2026-03-16 — Probing classifiers + feedback triage
+
+**Probing classifiers (`src/probing.py`):**
+
+Two linear probes (LOO-CV logistic regression) run at every layer for both mBERT and XLM-R.
+
+**Probe 1 — Category (untranslatable vs. control):**
+- mBERT (n=43+43): accuracy rises from 0.72 at L1 to peak ~0.93 at L9–L10; all layers >> chance (0.50)
+- XLM-R (n=50+50): accuracy peaks at L18–L19 ≈ 0.98; strong separation throughout
+- Interpretation: untranslatables and controls occupy geometrically distinct regions of embedding space at every layer. The separation strengthens in middle-to-upper layers, consistent with where d_en flattening peaks.
+
+**Probe 2 — Language-of-origin (predict language from embedding):**
+- Prediction: acc(controls) > acc(untranslatables) at mid-layers — flattening erases language geometry in untranslatables.
+- Result: **inverted**. Untranslatables retain *more* language-specific geometry than controls at nearly every layer.
+  - mBERT L6: unt=0.791 vs ctrl=0.698 (gap = −0.093, inverted)
+  - XLM-R L6: unt=0.900 vs ctrl=0.600 (gap = −0.300, strongly inverted)
+- Interpretation: Controls are exact translations — "sadness" in French and German point to the same English semantic target and converge in multilingual space, blurring language identity. Untranslatables have no precise English equivalent to converge toward, so the model retains more of their source-language geometry. This does not contradict the d_en flattening result; rather, it adds nuance: flattening is a pull toward English semantic space, but the model handles untranslatables differently *because* there is no English landing point.
+- Both effects are consistent and strong across all layers in both models.
+
+**Plots:** `results/probing_bert-base-multilingual-cased.png`, `results/probing_xlm-roberta-large.png`
+
+**Feedback triage:**
+- Reviewed all 9 peer reviews (`feedback.csv`) and instructor feedback (`instructor_feedback.txt`)
+- All items categorized: ✅ done (most), not necessary, or out of scope
+- Out-of-scope items added to `proposal_updated.tex` Limitations section:
+  - Phrase-level / directional meanings (Angel Crawford) — **newly added**
+  - Attention heads, SAEs, decoder models, prior exposure — already in proposal
+- All instructor feedback confirmed addressed in methods or proposal text
 
 ---
 
-## Week 12 (Mar 22–28): [TODO]
+## Week 12 (Mar 22–28)
+
+### Session: 2026-03-16 — Activation patching pipeline (RQ2)
+
+Built `src/patch.py` and `scripts/patch.sh` for the activation patching experiment addressing RQ2: "When the model processes an untranslatable word in a low-resource language, does it internally route computation through English representations?"
+
+**Design:**
+- **Capture phase:** run forward pass on English anchor sentence; record hidden states at anchor word token positions at every transformer layer
+- **Baseline:** use precomputed final-layer d_en from `results/d_en_{model}.csv` (no rerun needed)
+- **Patch loop:** for each layer l, a `register_forward_hook` replaces target word hidden states with captured English anchor activations; patched forward pass runs on the native-language sentence; `patch_effect = baseline_d_en − patched_d_en` (positive = English routing confirmed at layer l)
+- Runs on untranslatables + controls for comparison; uses `sent_idx=0` only (single sentence for tractability)
+- Hook always removed in `finally` block to prevent memory leaks
+
+**Output:**
+- `results/patch_effects_{model}.csv` — word, lang, category, layer, baseline_d_en, patched_d_en, patch_effect
+- `results/patch_{model}.png` — two-panel: (top) mean patch effect by layer (untranslatable vs. control lines); (bottom) seaborn heatmap, language × layer, RdBu_r diverging at 0
+
+**Dry run validated** on login node: 124 words loaded, 100 in patch categories (50 untranslatable + 50 control).
+
+**SLURM:** `sbatch scripts/patch.sh` — 30 min wall time, 1 GPU, 32G RAM, qos=cs. Job submitted end of session.
+
+**Expected result:** peak patch_effect at mid-layers (L6–L10 for mBERT, L12–L18 for XLM-R) for untranslatables; controls should show weaker effect since exact translations already converge toward English. Peak layer = where the model does most of its English routing.
 
 ---
 

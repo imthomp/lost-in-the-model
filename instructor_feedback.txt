@@ -1,0 +1,4 @@
+- Experiment with controls in English versus controls in other language(s).
+- How do you distinguish flattening vs. the existence of similar meanings?
+- Consider using specific ideas / nouns that really have no close cousin : e.g., food names.
+- How will you measure "understanding"?

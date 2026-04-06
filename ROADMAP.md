@@ -31,14 +31,20 @@
 **Goal:** Finalize the full word list; extract embeddings on the cluster.
 
 - [ ] Expand word list to ~80 untranslatables across 10+ languages
-  - Operationalization criterion (Jeff Olmo feedback): include only words with no single-word or short-phrase English equivalent, verified against Wiktionary/WordNet/Dictionary of Untranslatables
+  - Operationalization criterion (Jeff Olmo): include only words with no single-word or short-phrase English equivalent, verified against Wiktionary/WordNet/Dictionary of Untranslatables
   - Languages to add beyond pilot 7: consider ru, ja (XLM-R only), tr, ko, or others depending on tokenization quality
   - Aim for 3–5 untranslatable/control pairs per language, same-domain controls
+- [ ] **Add cultural-noun tier** (professor feedback): 5–8 culturally-specific concrete nouns with no English cousin (food names, material culture)
+  - Examples: *injera* (et), *brigadeiro* (pt), *stroopwafel* (nl), *mole* (es), *lefse* (no), *poutine* (fr-CA)
+  - Anchor: nearest English food-category word (bread, candy, pastry, sauce)
+  - Tests whether flattening extends beyond abstract emotional vocabulary
+- [ ] **Add English controls as boundary condition** (professor feedback): same English word as both input and anchor → d_en ≈ 0; establishes lower bound of compression scale alongside the random baseline upper bound
 - [ ] Build data/words.csv and data/sentences.csv (structured data files)
 - [ ] Write src/extract_embeddings.py
   - Extract all 12-layer embeddings for each word, save as .npy indexed by (model, word, layer, sentence_idx)
   - Run mBERT and XLM-R in same script; cache everything to disk
 - [ ] Submit SLURM job; verify embeddings are sane (d_en in expected range, Δ pattern consistent with pilot)
+- [ ] Verify full 4-condition gradient: English controls (≈0) → untranslatables → same-language controls → random baseline (≈0.69)
 
 ---
 
@@ -104,6 +110,15 @@
 ## Finals (Apr 22): Final Report Due
 
 ---
+
+## Instructor Feedback (Week 10)
+
+| Feedback | Action |
+|---|---|
+| Experiment with English vs. other-language controls | Added as boundary condition in Week 10; present full gradient in figures |
+| How do you distinguish flattening vs. similar meanings? | Sharpened Δ paradox argument: controls are exact translations so should sit closer; if untranslatables are even closer, it's representational not semantic |
+| Consider words with no close English cousin (e.g., food names) | Added cultural-noun tier (injera, brigadeiro, etc.) to Week 10 dataset |
+| How will you measure "understanding"? | Clarified: we measure representational geometry, not understanding; downstream task performance is future work |
 
 ## Peer Feedback Summary (Week 9)
 
