@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# SLURM outputs
+*.out
+*.err
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
+# Large generated files
+results/embeddings_*.npz
+
+# Reference PDFs
+related-work/*.pdf
+
+# Paper writeup (local only)
+paper/
+
+# Course process docs (local only; research_log.md is tracked)
+notes/feedback.csv
+notes/instructor_feedback.txt
+notes/proposal.tex
+notes/proposal_updated.tex
