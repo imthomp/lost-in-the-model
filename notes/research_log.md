@@ -258,9 +258,15 @@ Post-presentation submission prep:
 - Committed `paper_draft.tex`, `src/compare.py`, `results/compare_*.png`, `references.bib`, updated `README.md`, `ROADMAP.md`
 
 **Outstanding before April 22 submission:**
-- Fill in actual total hours in `paper_draft.tex` (Limitations → "Time budget" paragraph)
-- Final read-through of paper_draft.tex
-- Push to remote (or confirm pushed)
+- Fill in actual total hours in `paper/paper.tex` (Limitations → "Time investment" paragraph)
+- Final read-through of `paper/paper.tex`
+
+Paper changes made this session (local only, not committed):
+- Added §5.4 Cross-lingual Analysis with `cross_lingual_bert-base-multilingual-cased.png`
+- Fixed time estimate formatting (`\paragraph{Time investment.}`)
+- Softened "first systematic" claim in Conclusion
+- Added `\cite{devlin2019bert}` and `\cite{conneau2020unsupervised}` for mBERT/XLM-R
+- All references now in `paper/references.bib` (12 cited works)
 
 ---
 
