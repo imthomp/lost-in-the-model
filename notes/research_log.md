@@ -186,17 +186,81 @@ Built `src/patch.py` and `scripts/patch.sh` for the activation patching experime
 
 **Dry run validated** on login node: 124 words loaded, 100 in patch categories (50 untranslatable + 50 control).
 
-**SLURM:** `sbatch scripts/patch.sh` — 30 min wall time, 1 GPU, 32G RAM, qos=cs. Job submitted end of session.
+**SLURM jobs:**
+- mBERT: job 11067484 — COMPLETED (exit 0), elapsed 00:02:32
+- XLM-R: job 11067734 — COMPLETED (exit 0), elapsed 00:02:32
 
-**Expected result:** peak patch_effect at mid-layers (L6–L10 for mBERT, L12–L18 for XLM-R) for untranslatables; controls should show weaker effect since exact translations already converge toward English. Peak layer = where the model does most of its English routing.
+Two bugs found and fixed during debugging:
+1. `find_target_indices`: subword tokenization (e.g., *sau* + *##dade*) caused lookup failures; added fallback to all non-special tokens
+2. `hook_fn`: newer transformers passes 2D (seq_len, hidden_dim) tensors to layer hooks (not 3D); refactored into `_patch_hidden` helper that checks `h.dim()`
+3. `get_layer_module` for XLM-R: fixed path from `model.roberta.encoder.layer` to `model.encoder.layer` (AutoModel returns XLMRobertaModel which exposes encoder directly)
+
+### Session: 2026-03-26 — Patch results confirmed + class presentation
+
+Both models' patch results confirmed in `results/`:
+- `results/patch_effects_bert-base-multilingual-cased.csv` (1033 rows = 86 words × 12 layers)
+- `results/patch_effects_xlm-roberta-large.csv` (2401 rows = 100 words × 24 layers)
+- `results/patch_bert-base-multilingual-cased.png` and `results/patch_xlm-roberta-large.png`
+
+**mBERT patch results (mean patch_effect by layer):**
+- Both categories positive from L1 — patching English anchor activations immediately reduces d_en
+- Untranslatables slightly stronger effect at L3–L9 (L5: unt=0.188 vs ctrl=0.143; L6: ~tied at 0.245)
+- Both peak near L11–L12 (ctrl=0.51, unt=0.49) then plateau
+- Interpretation: mBERT routes both categories through English at mid-to-late layers; untranslatables show marginally earlier/stronger routing in mid layers, consistent with stronger flattening in d_en analysis
+
+**XLM-R patch results (mean patch_effect by layer):**
+- L1–L18: NEGATIVE effects for both categories (patching English anchor activations INCREASES d_en — moves representation farther from English)
+- Untranslatables more negative than controls throughout early layers (L1: unt=−0.011 vs ctrl=−0.007)
+- L19–L24: both turn positive; controls slightly higher (L24: ctrl=0.008 vs unt=0.007)
+- Interpretation: XLM-R has a different internal routing structure. Injecting English activations at early layers disrupts normal computation and causes later layers to produce less English-like outputs — likely because XLM-R's early layers encode rich non-English syntax that scaffolds the semantic compression happening at L19+. The positive late-layer effects confirm English routing exists but is concentrated in the final 6 layers. Model-architecture-level difference vs. mBERT's more uniform early routing.
+
+Outlier patterns noted from class discussion:
+- mBERT: Russian is an outlier (elevated d_en relative to other languages in early layers)
+- XLM-R: Danish and Korean are outliers (start above zero at early layers, then converge)
+- These outliers are model-dependent; no single linguistic explanation (script, resource level) survives across both models. Paper will note as unexplained exceptions.
 
 ---
 
-## Week 13 (Mar 29–Apr 4): [TODO]
+## Week 13 (Mar 29–Apr 4): Analysis Wrap-Up
+
+### Session: 2026-04-06 — Cross-model comparison figures + paper draft
+
+**Cross-model comparison (`src/compare.py`):**
+- Generates `results/compare_patch.png`: side-by-side mean patch_effect by layer for mBERT (12 layers) and XLM-R (24 layers), untranslatable vs. control lines
+- Generates `results/compare_flattening.png`: side-by-side per-language Δ_L at peak layer (L6 mBERT, L18 XLM-R) for all shared languages
+- Normalizes XLM-R x-axis to [0,1] fraction-of-depth for visual alignment with mBERT
+
+**Decision on optional extensions:**
+- Qwen 2.5: skipped — time constraint; noted as future work in paper
+- SAE analysis: skipped — no open-source SAE for mBERT/XLM-R confirmed at EleutherAI SAEBench; noted as future work
+- Cross-lingual non-English anchors: skipped — future work
+
+**Paper draft (`paper_draft.tex`):** Started full ACL-format draft. Sections complete:
+Abstract, Introduction, Related Work, Data, Methods (RQ1 + RQ2 + probing), Results, Discussion, Conclusion, Limitations.
 
 ---
 
-## Week 14 (Apr 5–21): [TODO]
+## Week 14 (Apr 5–21): Write-Up + Figures
+
+- Refine paper_draft.tex based on advisor/instructor feedback
+- Final polished figures for all panels
+- Presentation prep (slides summarizing RQ1/RQ2 findings, with key plots)
+
+### Session: 2026-04-10 — Final presentation + submission prep
+
+Final presentation delivered today (Week 14, finals period). Presentation went well.
+
+Post-presentation submission prep:
+- Created `references.bib` from recovered `references_old.bib` (had been missing from repo; paper uses `\bibliography{references}`)
+- Added missing `\begin{figure}` block for `compare_flattening.png` — figure was referenced in §5.1 text (`Figure~\ref{fig:compare_flattening}`) but the float was absent
+- Added time tracking paragraph to Limitations section (placeholder `XX hours` — update before submission)
+- Updated `README.md` to match final project state (correct word/language counts, actual src/ structure, uv setup, full reproduce instructions)
+- Committed `paper_draft.tex`, `src/compare.py`, `results/compare_*.png`, `references.bib`, updated `README.md`, `ROADMAP.md`
+
+**Outstanding before April 22 submission:**
+- Fill in actual total hours in `paper_draft.tex` (Limitations → "Time budget" paragraph)
+- Final read-through of paper_draft.tex
+- Push to remote (or confirm pushed)
 
 ---
 

@@ -26,84 +26,64 @@
 
 ---
 
-## Week 10 (Mar 8–14): Dataset Construction + Baseline Embeddings
+## Week 10 (Mar 8–14): Dataset Construction + Baseline Embeddings ✅
 
 **Goal:** Finalize the full word list; extract embeddings on the cluster.
 
-- [ ] Expand word list to ~80 untranslatables across 10+ languages
+- [x] Expand word list to 50 untranslatables across 14 languages (pt, da, de, cy, fi, fr, es, nl, no, it, ru, ja, ko, tr)
   - Operationalization criterion (Jeff Olmo): include only words with no single-word or short-phrase English equivalent, verified against Wiktionary/WordNet/Dictionary of Untranslatables
-  - Languages to add beyond pilot 7: consider ru, ja (XLM-R only), tr, ko, or others depending on tokenization quality
-  - Aim for 3–5 untranslatable/control pairs per language, same-domain controls
-- [ ] **Add cultural-noun tier** (professor feedback): 5–8 culturally-specific concrete nouns with no English cousin (food names, material culture)
-  - Examples: *injera* (et), *brigadeiro* (pt), *stroopwafel* (nl), *mole* (es), *lefse* (no), *poutine* (fr-CA)
-  - Anchor: nearest English food-category word (bread, candy, pastry, sauce)
-  - Tests whether flattening extends beyond abstract emotional vocabulary
-- [ ] **Add English controls as boundary condition** (professor feedback): same English word as both input and anchor → d_en ≈ 0; establishes lower bound of compression scale alongside the random baseline upper bound
-- [ ] Build data/words.csv and data/sentences.csv (structured data files)
-- [ ] Write src/extract_embeddings.py
-  - Extract all 12-layer embeddings for each word, save as .npy indexed by (model, word, layer, sentence_idx)
-  - Run mBERT and XLM-R in same script; cache everything to disk
-- [ ] Submit SLURM job; verify embeddings are sane (d_en in expected range, Δ pattern consistent with pilot)
-- [ ] Verify full 4-condition gradient: English controls (≈0) → untranslatables → same-language controls → random baseline (≈0.69)
+- [x] **Add cultural-noun tier** (professor feedback): 8 culturally-specific concrete nouns (injera, brigadeiro, stroopwafel, mole, lefse, feijoada, baklava, kimchi)
+- [x] **Add English controls as boundary condition** (professor feedback): 8 English words as both input and anchor → d_en ≈ 0
+- [x] Build data/words.csv and data/sentences.csv
+- [x] Write src/extract_embeddings.py; extract mBERT + XLM-R embeddings on cluster
+- [x] Verify full 4-condition gradient confirmed (mBERT L1: en_ctrl=0.098 < unt=0.434 < ctrl=0.516 < random=0.699)
 
 ---
 
-## Week 11 (Mar 15–21): RQ1 Full Analysis + Check-in
+## Week 11 (Mar 15–21): RQ1 Full Analysis + Check-in ✅
 
 **Goal:** Layer-wise flattening analysis, attention head breakdown, probing classifiers.
 
-- [ ] Layer-wise Δ_L for all languages (extend section_c logic from feasibility.py to full dataset)
-- [ ] **Attention head analysis** (Myles Barney feedback)
-  - Compute d_en per attention head in the final 4 layers
-  - Check whether flattening is concentrated in specific heads (may reveal head-level cultural encoding)
-  - Plot: x = head index, y = d_en or Δ, grouped by language
-- [ ] Probing classifiers: can culture-of-origin be decoded from embeddings at each layer?
-  - sklearn logistic regression with LOO-CV
-  - Input: layer-l embedding; label: language (or cultural-region)
-  - Note: per-language n will be small; frame as exploratory
-- [ ] Mid-project check-in with instructor
+- [x] Layer-wise Δ_L for all languages (results/analysis_*.png)
+- [ ] **Attention head analysis** (Myles Barney feedback) — deferred to future work (out of scope for paper)
+- [x] Probing classifiers: both probes run (src/probing.py → results/probing_*.png)
+  - Category probe: mBERT peak 0.93 at L9-10; XLM-R peak 0.98 at L18-19
+  - Language-of-origin probe: inverted — untranslatables retain more language geometry
+- [x] Mid-project check-in with instructor (Mar 19)
 
 ---
 
-## Week 12 (Mar 22–28): RQ2 Activation Patching
+## Week 12 (Mar 22–28): RQ2 Activation Patching ✅
 
 **Goal:** Build and run the patching pipeline.
 
-- [ ] Implement activation patching via HuggingFace hooks
-  - TransformerLens may not support mBERT; manual hooks are the fallback
-  - For each untranslatable word in language L: patch activations from English anchor run into L run at each layer; measure change in d_en
-- [ ] Compare patch effects:
-  - Genealogically related vs. unrelated language pairs
-  - High-Δ (strongly flattened) vs. low-Δ (preserved) words
-- [ ] Generate heatmaps: x = layer, y = word or language, color = patch effect magnitude
+- [x] Implement activation patching via HuggingFace hooks (src/patch.py)
+  - Used manual register_forward_hook (TransformerLens doesn't support mBERT)
+  - Fixed 3 bugs: subword token lookup fallback, 2D vs 3D tensor hook, XLM-R encoder path
+- [x] mBERT job 11067484 — COMPLETED; results/patch_effects_bert-base-multilingual-cased.csv
+- [x] XLM-R job 11067734 — COMPLETED; results/patch_effects_xlm-roberta-large.csv
+- [x] Patch heatmaps generated: results/patch_*.png
 
 ---
 
-## Week 13 (Mar 29–Apr 4): Causal Tracing + XLM-R + Optional Extensions
+## Week 13 (Mar 29–Apr 4): Analysis Wrap-Up ✅
 
-- [ ] Finalize causal tracing; compare mBERT vs. XLM-R flattening patterns
-- [ ] **Optional: Qwen 2.5 as third model** (Jared Wilson feedback)
-  - Decoder-based multilingual model; extract hidden states (not logits)
-  - Tests whether encoder-specific flattening pattern generalizes to decoder architectures
-  - Feasibility check: does Qwen 2.5 expose per-layer hidden states via HuggingFace?
-- [ ] **Stretch: Sparse autoencoder analysis** (Jay Orten feedback)
-  - If an open-source SAE for mBERT/XLM-R exists (check EleutherAI SAEBench), use it to identify interpretable features active for untranslatable words
-  - Richer than cosine distance alone; identifies *which* English features are activating
-- [ ] **Optional: Cross-lingual non-English anchors** (Coulson Rich feedback)
-  - For words that may exist in two non-English languages (e.g., does a German word approximate saudade?), test whether d_en differs when routed through a non-English high-resource language
-  - Relevant to RQ2
+- [x] Finalize causal tracing; compare mBERT vs. XLM-R (src/compare.py → results/compare_*.png)
+- [ ] Qwen 2.5 as third model — **SKIPPED** (time constraint; noted as future work in paper)
+- [ ] SAE analysis — **SKIPPED** (no open-source mBERT/XLM-R SAE confirmed; future work)
+- [ ] Cross-lingual non-English anchors — **SKIPPED** (future work)
 
 ---
 
-## Week 14 (Apr 5–21): Analysis, Write-up, Figures
+## Week 14 (Apr 5–21): Write-Up + Figures ✅
 
-- [ ] Full figures: per-language Δ by layer, attention head heatmaps, patching heatmaps
-- [ ] Write final report
-  - Explicitly address validity concern in methods (Koby Lewis / Nathan Browne feedback): the Δ design controls for legitimate semantic proximity; this must be stated clearly, not assumed
-  - Operationalize "untranslatable" formally in dataset section (Jeff Olmo)
-  - Note SAE and cross-lingual anchors as future work
-  - Acknowledge scale concern (5/9 reviewers): justify 80-word scope, note pilot already validates smaller-scale conclusions
-- [ ] Presentation prep
+- [x] Full figures generated: analysis_*.png, probing_*.png, patch_*.png, compare_*.png
+- [x] Paper draft written: paper_draft.tex (ACL format, full paper with all results)
+  - Δ paradox argument explicit in Methods
+  - Untranslatable operationalization in Dataset section
+  - SAE + cross-lingual anchors + attention heads noted as future work
+  - Scale justified in Dataset section
+- [ ] Presentation prep (slides) — TODO before Apr 22
 
 ---
 
