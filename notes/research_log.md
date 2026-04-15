@@ -268,6 +268,98 @@ Paper changes made this session (local only, not committed):
 - Added `\cite{devlin2019bert}` and `\cite{conneau2020unsupervised}` for mBERT/XLM-R
 - All references now in `paper/references.bib` (12 cited works)
 
+### Session: 2026-04-14 — Presentation feedback triage + paper edits
+
+Received post-presentation feedback from 8 classmates. Key actionable items for the paper:
+
+- **Victor (negative patch values):** Added explicit definition in Methods §4.3 that a negative `patch_effect` means patching *increased* d_en — the English injection disrupted normal computation rather than enabling routing. This was clearly confusing to audience members.
+- **Koby Lewis (error bounds):** Added sentence to Limitations explicitly naming bootstrap CIs and permutation tests as the next step, and clarifying that 11/12 / 12/14 counts are descriptive.
+- **Jay Orten (flattening intuition):** Already addressed by instructor feedback fix (plain-English definition paragraph in Introduction). ✅
+- **Myles Barney (equations):** Improved Figure 1 caption to be self-contained: now specifies d_en = cosine distance to English anchor, Δ_L notation, and equation reference.
+- **Thomas Howe (artifact concern):** Strengthened "flattening paradox" paragraph in Discussion to explicitly rule out anchor selection as an explanation (exact vs. approximate anchors, Δ < 0 reversal argument).
+
+Four direct edits to `paper/paper.tex`.
+
+---
+
+## Post-Class: Publication Extensions (2026-04-15+)
+
+Class report submitted April 22. Pursuing publication — target Findings of EMNLP 2026 or Findings of ACL 2026. See `memory/lost-in-the-model-publishability.md` for venue targets and reviewer objection plan.
+
+### Session: 2026-04-15 — Full extension pipeline implementation
+
+Built all six publication extension components:
+
+**1. `src/stats.py` + `scripts/stats.sh`**
+Statistical significance testing using existing d_en CSVs — no new model runs needed.
+- Bootstrap 95% CIs on Δ_L (10k iterations, resample word pairs)
+- Paired permutation test (10k permutations, shuffle unt/ctrl labels within pairs)
+- Cohen's d effect size by layer
+- Mixed-effects model: d_en ~ category + (1|word), per layer (statsmodels MixedLM)
+- Outputs: `results/stats_{safe}.csv`, `results/stats_{safe}.png` (Δ with CI band, Cohen's d bars)
+- SLURM: CPU-only, 15 min, 8G RAM
+
+**2. Llama-3-8B extension**
+Updated `src/extract_embeddings.py`, `src/patch.py`, `src/analyze.py`, `src/stats.py`, `src/cross_lingual.py` to add `llama3` as a third model key.
+- `MODEL_CONFIGS["llama3"]`: meta-llama/Meta-Llama-3-8B, 32 layers, 4096-dim, `causal=True`
+- Uses `AutoModelForCausalLM` + fp16 on GPU; pad_token set to eos_token
+- `get_layer_module` for Llama: `model.model.layers[layer]`
+- `--model all` runs all three models; `--model both` still runs mbert+xlmr only
+- New `scripts/llama.sh`: 1:30 wall time, 48G RAM, 1 GPU
+
+**3. `src/typology.py`**
+Correlates Δ_L with typological distance from English (lang2vec WALS-based cosine distances hardcoded from Littell et al. 2017 — offline-compatible).
+- Scatter: dist_en vs Δ by language, colored by language family, OLS regression line + 95% CI
+- Prediction: more typologically distant languages show stronger flattening (positive slope)
+- Outputs: `results/typology_{safe}.csv`, `results/typology_{safe}.png`
+
+**4. `src/build_dataset_expansion.py`**
+Expands word list from 50 to 101 untranslatables. Adds 51 new untranslatable words + matched controls across 12 new languages and expansions to 12 existing ones:
+- New languages: ar, hi, el, sw, th, is, cs, tl, ur, id, ca, iu
+- New words: tarab, ghurba, sumud, jugaad, maya, lagan, filotimo, meraki, kefi, ubuntu, pole, kreng-jai, sanuk, þetta reddast, gluggaveður, litost, průser, gigil, lihi, 木漏れ日, 積ん読, 間, 木霊, 빨리빨리, 흥, Torschlusspanik, Fingerspitzengefühl, Fernweh, Kummerspeck, jeitinho, desencontro, poronkusema, hyppytyynytyydytys, forelsket, pålegg, qualunquismo, dolce far niente, querencia, pundonor, plichtgevoel, cynghanedd, авось, белые ночи, gurbet, köy özlemi, goya, mehfil, jayus, seny, rauxa, iktsuarpok
+- Script appends to existing CSVs; safe to re-run (skips already-present entries)
+- Run: `python src/build_dataset_expansion.py` then re-run `scripts/extract_embeddings.sh --model all`
+
+**5. `src/sae.py` + `scripts/sae.sh`**
+Sparse autoencoder feature analysis using Gemma-2-2B + Gemma-Scope (JumpReLU SAE, layer 12, width 16k).
+- Analysis A: within-group Jaccard overlap of top-k active features (prediction: controls cluster, untranslatables scatter)
+- Analysis B: L0 norm distribution by category
+- Gemma-Scope SAE loaded via huggingface_hub; weights must be cached on login node before job
+- Outputs: `results/sae_features.csv`, `results/sae_L12.png`
+- SLURM: 45 min, 24G RAM, 1 GPU
+
+**6. `data/cross_lingual_anchors.csv` + `src/anchor_lang.py`**
+Tests whether flattening is specifically English-centric (Coulson Rich Week 9 feedback).
+- 32 triples: (word, lang, anchor_lang, anchor_word, anchor_sentence) — non-English near-equivalents across high-resource languages (de, fr, pt, nl, es, no, cy)
+- For each triple: compare d(word, English_anchor) vs d(word, non-English_anchor)
+- If d_en < d_nonEN consistently → English-specific flattening confirmed
+- Outputs: `results/anchor_lang_{safe}.csv`, `results/anchor_lang_{safe}.png`
+
+**Execution order for full publication run:**
+```bash
+# 1. Stats (CPU only, fast, uses existing data)
+sbatch scripts/stats.sh
+
+# 2. Dataset expansion (local, no GPU)
+python src/build_dataset_expansion.py
+sbatch scripts/extract_embeddings.sh --model all   # re-run with expanded dataset
+
+# 3. Llama-3 extraction + patching
+sbatch scripts/llama.sh
+sbatch scripts/patch.sh --model llama3
+
+# 4. Typology (CPU only, fast)
+python src/typology.py --model both  # uses existing d_en CSVs
+
+# 5. Cross-lingual anchor (GPU, needs embedding NPZ)
+sbatch scripts/extract_embeddings.sh --model both  # ensure NPZ current
+python src/anchor_lang.py --model both
+
+# 6. SAE (GPU, needs Gemma + Gemma-Scope cached)
+# First: cache on login node (see scripts/sae.sh header)
+sbatch scripts/sae.sh
+```
+
 ---
 
 ## Finals (Apr 22): Report Due

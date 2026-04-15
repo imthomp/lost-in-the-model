@@ -30,11 +30,19 @@ MODEL_CONFIGS = {
         "name": "bert-base-multilingual-cased",
         "num_layers": 12,
         "hidden_dim": 768,
+        "causal": False,
     },
     "xlmr": {
         "name": "xlm-roberta-large",
         "num_layers": 24,
         "hidden_dim": 1024,
+        "causal": False,
+    },
+    "llama3": {
+        "name": "meta-llama/Meta-Llama-3-8B",
+        "num_layers": 32,
+        "hidden_dim": 4096,
+        "causal": True,   # decoder-only: use AutoModelForCausalLM
     },
 }
 
@@ -123,17 +131,26 @@ def run_extraction(model_key: str, words: list[dict], sentences: dict,
         raw_embs:  dict mapping (word, lang) → np.ndarray (num_layers, hidden_dim)
     """
     import torch
-    from transformers import AutoTokenizer, AutoModel
+    from transformers import AutoTokenizer, AutoModel, AutoModelForCausalLM
 
     cfg = MODEL_CONFIGS[model_key]
     model_name = cfg["name"]
     num_layers = cfg["num_layers"]
+    is_causal = cfg.get("causal", False)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"\n[{model_key}] Device: {device}")
     print(f"[{model_key}] Loading {model_name} ...")
     tokenizer = AutoTokenizer.from_pretrained(model_name)
-    model_obj = AutoModel.from_pretrained(model_name)
+    # Llama-3 tokenizer has no pad token by default; set it to eos
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    if is_causal:
+        model_obj = AutoModelForCausalLM.from_pretrained(
+            model_name, torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32
+        )
+    else:
+        model_obj = AutoModel.from_pretrained(model_name)
     model_obj.eval().to(device)
     print(f"[{model_key}] Model loaded.")
 
@@ -142,7 +159,8 @@ def run_extraction(model_key: str, words: list[dict], sentences: dict,
         word_list = [w for w in words if w["mbert_ok"] == "1"]
         print(f"[{model_key}] Processing {len(word_list)} words (mbert_ok=1)")
     else:
-        word_list = words  # XLM-R handles all languages
+        # XLM-R and Llama-3 handle all languages
+        word_list = words
         print(f"[{model_key}] Processing {len(word_list)} words (all languages)")
 
     # Pre-compute anchor embeddings (only those needed for this word list)
@@ -231,11 +249,12 @@ def save_results(model_key: str, d_en_rows: list[dict], raw_embs: dict):
 # ── Entry point ───────────────────────────────────────────────────────────────
 
 def main():
-    parser = argparse.ArgumentParser(description="Extract mBERT/XLM-R embeddings.")
+    parser = argparse.ArgumentParser(description="Extract mBERT/XLM-R/Llama-3 embeddings.")
     parser.add_argument("--dry-run", action="store_true",
                         help="Load data and print counts only; do not run model.")
-    parser.add_argument("--model", choices=["mbert", "xlmr", "both"], default="both",
-                        help="Which model(s) to run (default: both).")
+    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "both", "all"],
+                        default="both",
+                        help="Which model(s) to run. 'both'=mbert+xlmr, 'all'=all three. (default: both)")
     args = parser.parse_args()
 
     # Load data
@@ -268,8 +287,9 @@ def main():
         return
 
     # Run extraction
-    models_to_run = (["mbert", "xlmr"] if args.model == "both"
-                     else [args.model])
+    models_to_run = (["mbert", "xlmr"] if args.model == "both" else
+                     ["mbert", "xlmr", "llama3"] if args.model == "all" else
+                     [args.model])
 
     for model_key in models_to_run:
         d_en_rows, raw_embs = run_extraction(
