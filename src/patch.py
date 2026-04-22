@@ -111,7 +111,7 @@ def load_d_en_csv(model_key: str) -> dict[tuple, float]:
     Load d_en_{model}.csv → {(word, lang, layer_int): d_en}.
     Layers are 1-indexed in the CSV (1..12 or 1..24).
     """
-    safe = MODEL_SAFE_NAMES[model_key]
+    safe = MODEL_SAFE_NAMES[model_key].replace("/", "_")
     path = os.path.join(RESULTS_DIR, f"d_en_{safe}.csv")
     if not os.path.exists(path):
         print(f"ERROR: {path} not found. Run src/extract_embeddings.py first.")
@@ -378,7 +378,7 @@ def run_patching(model_key: str, words: list[dict], sentences: dict,
 
 def save_results(model_key: str, rows: list[dict]):
     os.makedirs(RESULTS_DIR, exist_ok=True)
-    safe = MODEL_SAFE_NAMES[model_key]
+    safe = MODEL_SAFE_NAMES[model_key].replace("/", "_")
     path = os.path.join(RESULTS_DIR, f"patch_effects_{safe}.csv")
     if not rows:
         print(f"[{model_key}] No rows to save.")
@@ -403,7 +403,7 @@ def save_plot(model_key: str, rows: list[dict]):
 
     import seaborn as sns
 
-    safe       = MODEL_SAFE_NAMES[model_key]
+    safe       = MODEL_SAFE_NAMES[model_key].replace("/", "_")
     num_layers = MODEL_CONFIGS[model_key]["num_layers"]
     layers     = list(range(1, num_layers + 1))
 
@@ -497,7 +497,7 @@ def print_summary(model_key: str, rows: list[dict], target_layer: int):
         return
 
     num_layers = MODEL_CONFIGS[model_key]["num_layers"]
-    safe       = MODEL_SAFE_NAMES[model_key]
+    safe       = MODEL_SAFE_NAMES[model_key].replace("/", "_")
 
     print(f"\n{'=' * 65}")
     print(f"MODEL: {safe}")
