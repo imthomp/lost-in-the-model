@@ -120,10 +120,10 @@ def load_gemma_scope_sae(layer: int, device):
     W_enc   = torch.tensor(data["W_enc"],   dtype=torch.float32, device=device)
     b_enc   = torch.tensor(data["b_enc"],   dtype=torch.float32, device=device)
     W_dec   = torch.tensor(data["W_dec"],   dtype=torch.float32, device=device)
-    b_pre   = torch.tensor(data["b_pre"],   dtype=torch.float32, device=device)
+    b_dec   = torch.tensor(data["b_dec"],   dtype=torch.float32, device=device)
     threshold = torch.tensor(data["threshold"], dtype=torch.float32, device=device)
 
-    return W_enc, b_enc, W_dec, b_pre, threshold
+    return W_enc, b_enc, W_dec, b_dec, threshold
 
 
 def sae_encode(x: "torch.Tensor", W_enc, b_enc, threshold) -> "torch.Tensor":
@@ -211,7 +211,7 @@ def run_sae_analysis(layer: int, top_k: int, dry_run: bool) -> list[dict]:
 
     # Load SAE
     print(f"Loading Gemma-Scope SAE for layer {layer} ...")
-    W_enc, b_enc, W_dec, b_pre, threshold = load_gemma_scope_sae(layer, device)
+    W_enc, b_enc, W_dec, b_dec, threshold = load_gemma_scope_sae(layer, device)
     print("SAE loaded.")
 
     # Process words
