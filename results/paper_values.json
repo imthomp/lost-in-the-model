@@ -1,0 +1,1004 @@
+{
+  "ablCtrlShift": {
+    "desc": "control d_en increase after ablation",
+    "fmt": "+0.009",
+    "source": "probe_ablation_summary.json",
+    "value": 0.008643173875299526
+  },
+  "ablDLafter": {
+    "desc": "mean Delta_L after probe-direction ablation",
+    "fmt": "-0.042",
+    "source": "probe_ablation_summary.json",
+    "value": -0.041640387361974576
+  },
+  "ablDLbefore": {
+    "desc": "mean Delta_L before probe-direction ablation",
+    "fmt": "-0.034",
+    "source": "probe_ablation_summary.json",
+    "value": -0.03350802510683762
+  },
+  "ablUntrShift": {
+    "desc": "untranslatable d_en change after ablation",
+    "fmt": "+0.0006",
+    "source": "probe_ablation_summary.json",
+    "value": 0.0006240885022037975
+  },
+  "anchorEnFartherPct": {
+    "desc": "pct of word-anchor pairs where English anchor is farther",
+    "fmt": "94\\%",
+    "source": "anchor_lang_meta-llama_Llama-3.1-8B.csv",
+    "value": 94
+  },
+  "anchorLenDiff": {
+    "desc": "mean within-language untr-ctrl anchor-length diff (chars)",
+    "fmt": "3.8",
+    "source": "lexical_confounds.csv",
+    "value": 3.8398809523809523
+  },
+  "anchorNWords": {
+    "desc": "n words in cross-lingual anchor test",
+    "fmt": "36",
+    "source": "anchor_lang_meta-llama_Llama-3.1-8B.csv",
+    "value": 36
+  },
+  "anchorRatio": {
+    "desc": "mean d_en/d_nonEN over all non-English anchors",
+    "fmt": "1.67",
+    "source": "anchor_lang_meta-llama_Llama-3.1-8B.csv",
+    "value": 1.6686898636363634
+  },
+  "ayaLthreezeroDelta": {
+    "desc": "Aya L30 Delta_L",
+    "fmt": "-0.129",
+    "source": "stats_fdr_corrected.csv",
+    "value": -0.129285
+  },
+  "ayaLthreezeroP": {
+    "desc": "Aya L30 permutation p",
+    "fmt": "<0.0001",
+    "source": "stats_fdr_corrected.csv",
+    "value": 0.0
+  },
+  "ayaLtwonineDelta": {
+    "desc": "Aya L29 Delta_L",
+    "fmt": "-0.094",
+    "source": "stats_fdr_corrected.csv",
+    "value": -0.093974
+  },
+  "ayaLtwonineP": {
+    "desc": "Aya L29 permutation p",
+    "fmt": "<0.0001",
+    "source": "stats_fdr_corrected.csv",
+    "value": 0.0
+  },
+  "ayaMatchedP": {
+    "desc": "Aya matched L30 caliper permutation p",
+    "fmt": "0.059",
+    "source": "stats_matched_CohereForAI_aya-expanse-8b.csv",
+    "value": 0.0595
+  },
+  "ayaMatchedPadj": {
+    "desc": "Aya matched L30 covariate-adjusted p",
+    "fmt": "0.014",
+    "source": "stats_matched_CohereForAI_aya-expanse-8b.csv",
+    "value": 0.013858844899004378
+  },
+  "betaCatLlama": {
+    "desc": "Llama-3 L1 category coef, language-FE cluster-robust",
+    "fmt": "-0.040",
+    "source": "lexical_confounds_summary.json",
+    "value": -0.04011430744130379
+  },
+  "betaCatLlamaP": {
+    "desc": "Llama-3 L1 beta_cat p (cluster-robust)",
+    "fmt": "0.052",
+    "source": "lexical_confounds_summary.json",
+    "value": 0.05185962845384039
+  },
+  "betaCatMbertP": {
+    "desc": "mBERT beta_cat p (language-FE cluster-robust)",
+    "fmt": "0.65",
+    "source": "lexical_confounds_summary.json",
+    "value": 0.6514655741398201
+  },
+  "blendEnglishDrop": {
+    "desc": "BLEnD countries where steering lowered English rate",
+    "fmt": "12",
+    "source": "blend_breakdown_summary.json",
+    "value": 12
+  },
+  "blendNCountries": {
+    "desc": "BLEnD countries",
+    "fmt": "16",
+    "source": "blend_breakdown_summary.json",
+    "value": 16
+  },
+  "blendRenderAccP": {
+    "desc": "p for render-vs-accuracy correlation",
+    "fmt": "0.79",
+    "source": "blend_breakdown_summary.json",
+    "value": 0.7886847854986685
+  },
+  "blendRenderAccR": {
+    "desc": "corr(English-rate drop, accuracy change)",
+    "fmt": "0.07",
+    "source": "blend_breakdown_summary.json",
+    "value": 0.07282314943970514
+  },
+  "calNSig": {
+    "desc": "caliper settings significant at p<0.05",
+    "fmt": "9",
+    "source": "sensitivity_matched.json",
+    "value": 9
+  },
+  "calNTotal": {
+    "desc": "caliper settings swept",
+    "fmt": "12",
+    "source": "sensitivity_matched.json",
+    "value": 12
+  },
+  "concreteP": {
+    "desc": "anchor concreteness t-test p (Brysbaert norms)",
+    "fmt": "0.41",
+    "source": "lexical_confounds_summary.json",
+    "value": 0.41026630948750903
+  },
+  "dbsCtrl": {
+    "desc": "mean DBS controls",
+    "fmt": "0.022",
+    "source": "havaldar_compare.csv",
+    "value": 0.022084615384615376
+  },
+  "dbsP": {
+    "desc": "DBS t-test p",
+    "fmt": "0.51",
+    "source": "havaldar_compare.csv",
+    "value": 0.5144086245570308
+  },
+  "dbsUntr": {
+    "desc": "mean DBS untranslatables",
+    "fmt": "0.156",
+    "source": "havaldar_compare.csv",
+    "value": 0.1557384615384615
+  },
+  "decoderP": {
+    "desc": "decoder next-token logP t-test p",
+    "fmt": "0.897",
+    "source": "decoder_anchor_rank.csv",
+    "value": 0.8968051156043598
+  },
+  "failNonSwitch": {
+    "desc": "non-switching languages",
+    "fmt": "9",
+    "source": "steering_facts_cache.json",
+    "value": 9
+  },
+  "failUndersampled": {
+    "desc": "non-switching languages that are under-sampled",
+    "fmt": "7",
+    "source": "steering_facts_cache.json",
+    "value": 7
+  },
+  "fdrSurvAya": {
+    "desc": "Aya Expanse 8B layers surviving q<0.05",
+    "fmt": "25/32",
+    "source": "stats_fdr_corrected.csv",
+    "value": "25/32"
+  },
+  "fdrSurvLlamathree": {
+    "desc": "Llama-3-8B layers surviving q<0.05",
+    "fmt": "18/32",
+    "source": "stats_fdr_corrected.csv",
+    "value": "18/32"
+  },
+  "fdrSurvMbert": {
+    "desc": "mBERT layers surviving q<0.05",
+    "fmt": "11/12",
+    "source": "stats_fdr_corrected.csv",
+    "value": "11/12"
+  },
+  "fdrSurvXlmr": {
+    "desc": "XLM-R Large layers surviving q<0.05",
+    "fmt": "20/24",
+    "source": "stats_fdr_corrected.csv",
+    "value": "20/24"
+  },
+  "freqCtrl": {
+    "desc": "control anchor mean Zipf freq",
+    "fmt": "4.38",
+    "source": "lexical_confounds.csv",
+    "value": 4.377758620689655
+  },
+  "freqP": {
+    "desc": "anchor-frequency t-test p",
+    "fmt": "<0.0001",
+    "source": "lexical_confounds.csv",
+    "value": 1.616317800989951e-09
+  },
+  "freqUntr": {
+    "desc": "untranslatable anchor mean Zipf freq",
+    "fmt": "3.63",
+    "source": "lexical_confounds.csv",
+    "value": 3.6279220779220784
+  },
+  "heldoutNTrain": {
+    "desc": "train words used to fit steering axis",
+    "fmt": "36",
+    "source": "heldout_steering_summary.json",
+    "value": 36
+  },
+  "heldoutNWords": {
+    "desc": "held-out words for steering eval",
+    "fmt": "24",
+    "source": "heldout_steering_summary.json",
+    "value": 24
+  },
+  "heldoutNativeAnti": {
+    "desc": "held-out anti_flatten native rate at alpha 0.04",
+    "fmt": "0.38",
+    "source": "heldout_steering_summary.json",
+    "value": 0.375
+  },
+  "heldoutNativeBase": {
+    "desc": "held-out baseline native rate",
+    "fmt": "0.00",
+    "source": "heldout_steering_summary.json",
+    "value": 0.0
+  },
+  "llamaBigMatchedDelta": {
+    "desc": "Llama-3-70B matched L68 Delta_L",
+    "fmt": "-0.047",
+    "source": "stats_matched_meta-llama_Meta-Llama-3-70B.csv",
+    "value": -0.047201233333333356
+  },
+  "llamaBigMatchedP": {
+    "desc": "Llama-3-70B matched L68 permutation p",
+    "fmt": "0.002",
+    "source": "stats_matched_meta-llama_Meta-Llama-3-70B.csv",
+    "value": 0.0018
+  },
+  "llamaBigMatchedPadj": {
+    "desc": "Llama-3-70B matched L68 covariate-adjusted p",
+    "fmt": "$<$0.001",
+    "source": "stats_matched_meta-llama_Meta-Llama-3-70B.csv",
+    "value": 3.3561631211918704e-05
+  },
+  "llamaLoneD": {
+    "desc": "Llama-3 L1 Cohen d",
+    "fmt": "-0.73",
+    "source": "stats_fdr_corrected.csv",
+    "value": -0.731326
+  },
+  "llamaLoneDelta": {
+    "desc": "Llama-3 L1 Delta_L",
+    "fmt": "-0.094",
+    "source": "stats_fdr_corrected.csv",
+    "value": -0.093974
+  },
+  "llamaLtwoD": {
+    "desc": "Llama-3 L2 Cohen d",
+    "fmt": "-0.62",
+    "source": "stats_fdr_corrected.csv",
+    "value": -0.61826
+  },
+  "llamaMatchedD": {
+    "desc": "Llama-3.1 matched L26 Cohen d",
+    "fmt": "-0.57",
+    "source": "stats_matched_meta-llama_Llama-3.1-8B.csv",
+    "value": -0.5662599194569834
+  },
+  "llamaMatchedDelta": {
+    "desc": "Llama-3.1 matched L26 Delta_L",
+    "fmt": "-0.040",
+    "source": "stats_matched_meta-llama_Llama-3.1-8B.csv",
+    "value": -0.03952567564102562
+  },
+  "llamaMatchedP": {
+    "desc": "Llama-3.1 matched L26 permutation p",
+    "fmt": "0.005",
+    "source": "stats_matched_meta-llama_Llama-3.1-8B.csv",
+    "value": 0.0051
+  },
+  "llamaMatchedPadj": {
+    "desc": "Llama-3.1 matched L26 covariate-adjusted p",
+    "fmt": "0.047",
+    "source": "stats_matched_meta-llama_Llama-3.1-8B.csv",
+    "value": 0.04698549287442915
+  },
+  "llamaPeakD": {
+    "desc": "Llama-3 output-prep peak Cohen d",
+    "fmt": "-0.46",
+    "source": "stats_fdr_corrected.csv",
+    "value": -0.460085
+  },
+  "llamaPeakDelta": {
+    "desc": "Llama-3 output-prep peak Delta_L",
+    "fmt": "-0.048",
+    "source": "stats_fdr_corrected.csv",
+    "value": -0.048254
+  },
+  "llamaPeakLayer": {
+    "desc": "Llama-3 output-prep peak layer",
+    "fmt": "27",
+    "source": "stats_fdr_corrected.csv",
+    "value": 27
+  },
+  "loanMeanAfter": {
+    "desc": "matched Delta_L after loanword exclusion",
+    "fmt": "-0.045",
+    "source": "sensitivity_matched.json",
+    "value": -0.04467613141025639
+  },
+  "loanNExcl": {
+    "desc": "loanwords excluded",
+    "fmt": "5",
+    "source": "sensitivity_matched.json",
+    "value": 5
+  },
+  "loanPAfter": {
+    "desc": "matched p after loanword exclusion",
+    "fmt": "0.0012",
+    "source": "sensitivity_matched.json",
+    "value": 0.0012
+  },
+  "loraAyaConceptChange": {
+    "desc": "Aya native-LoRA mean change concept layers L5-20",
+    "fmt": "+0.034",
+    "source": "lora_aya_delta_comparison.csv",
+    "value": 0.03426825
+  },
+  "loraAyaInChange": {
+    "desc": "Aya native-LoRA mean change input L1-3",
+    "fmt": "+0.005",
+    "source": "lora_aya_delta_comparison.csv",
+    "value": 0.005442666666666668
+  },
+  "loraAyaLthreezeroBase": {
+    "desc": "Aya L30 base Delta_L (LoRA run)",
+    "fmt": "-0.123",
+    "source": "lora_aya_delta_comparison.csv",
+    "value": -0.123498
+  },
+  "loraAyaLthreezeroChange": {
+    "desc": "Aya L30 native-LoRA change",
+    "fmt": "+0.116",
+    "source": "lora_aya_delta_comparison.csv",
+    "value": 0.115701
+  },
+  "loraAyaLthreezeroLora": {
+    "desc": "Aya L30 Delta_L after native LoRA",
+    "fmt": "-0.008",
+    "source": "lora_aya_delta_comparison.csv",
+    "value": -0.007797
+  },
+  "loraCtrlSents": {
+    "desc": "English anchor sentences in the control LoRA corpus",
+    "fmt": "125",
+    "source": "data/anchor_sentences.csv",
+    "value": 125
+  },
+  "loraHoInChange": {
+    "desc": "held-out LoRA input-routing Delta_L change",
+    "fmt": "-0.002",
+    "source": "lora_heldout_summary.json",
+    "value": -0.001668857558139468
+  },
+  "loraHoNTrain": {
+    "desc": "train words for held-out LoRA",
+    "fmt": "113",
+    "source": "lora_heldout_summary.json",
+    "value": 113
+  },
+  "loraHoNWords": {
+    "desc": "held-out words for LoRA Delta_L eval",
+    "fmt": "75",
+    "source": "lora_heldout_summary.json",
+    "value": 75
+  },
+  "loraHoOutChange": {
+    "desc": "held-out LoRA output-prep Delta_L change",
+    "fmt": "+0.023",
+    "source": "lora_heldout_summary.json",
+    "value": 0.023077771868393257
+  },
+  "loraLlamaEnCtrlLsix": {
+    "desc": "Llama English-control LoRA change at L6",
+    "fmt": "+0.004",
+    "source": "lora_control_delta_comparison.csv",
+    "value": 0.003806999999999998
+  },
+  "loraLlamaInChange": {
+    "desc": "Llama native-LoRA mean Delta_L change L1-3",
+    "fmt": "+0.004",
+    "source": "lora_control_delta_comparison.csv",
+    "value": 0.004112999999999994
+  },
+  "loraLlamaOutChange": {
+    "desc": "Llama native-LoRA mean Delta_L change L21-31",
+    "fmt": "+0.022",
+    "source": "lora_control_delta_comparison.csv",
+    "value": 0.021546727272727273
+  },
+  "loraLlamaRatioLsix": {
+    "desc": "Llama native-vs-English LoRA L6 change ratio",
+    "fmt": "4",
+    "source": "lora_control_delta_comparison.csv",
+    "value": 4
+  },
+  "loraNativeSents": {
+    "desc": "native-language sentences in the LoRA training corpus",
+    "fmt": "636",
+    "source": "data/sentences.csv",
+    "value": 636
+  },
+  "loraPplBaseEnglish": {
+    "desc": "base perplexity, English probe",
+    "fmt": "39.7",
+    "source": "lora_perplexity.json",
+    "value": 39.665767492850094
+  },
+  "loraPplBaseNative": {
+    "desc": "base perplexity, held-out native text",
+    "fmt": "20.6",
+    "source": "lora_perplexity.json",
+    "value": 20.640150352278255
+  },
+  "loraPplEnglishDrop": {
+    "desc": "native-LoRA perplexity drop pct, English probe",
+    "fmt": "47",
+    "source": "lora_perplexity.json",
+    "value": 46.65637869880661
+  },
+  "loraPplLoraEnglish": {
+    "desc": "native-LoRA perplexity, English probe",
+    "fmt": "21.2",
+    "source": "lora_perplexity.json",
+    "value": 21.159156797597824
+  },
+  "loraPplLoraNative": {
+    "desc": "native-LoRA perplexity, held-out native text",
+    "fmt": "10.1",
+    "source": "lora_perplexity.json",
+    "value": 10.07781090704144
+  },
+  "loraPplNativeDrop": {
+    "desc": "native-LoRA perplexity drop pct, native text",
+    "fmt": "51",
+    "source": "lora_perplexity.json",
+    "value": 51.173752443479394
+  },
+  "maskRankCtrlMbert": {
+    "desc": "Mbert control mean anchor rank",
+    "fmt": "11,714",
+    "source": "mlm_anchor_test_bert-base-multilingual-cased.csv",
+    "value": 11714
+  },
+  "maskRankCtrlXlmr": {
+    "desc": "Xlmr control mean anchor rank",
+    "fmt": "9,570",
+    "source": "mlm_anchor_test_xlm-roberta-large.csv",
+    "value": 9570
+  },
+  "maskRankPMbert": {
+    "desc": "Mbert anchor-rank Welch t-test p",
+    "fmt": "0.0493",
+    "source": "mlm_anchor_test_bert-base-multilingual-cased.csv",
+    "value": 0.04925210259101623
+  },
+  "maskRankPXlmr": {
+    "desc": "Xlmr anchor-rank Welch t-test p",
+    "fmt": "0.0008",
+    "source": "mlm_anchor_test_xlm-roberta-large.csv",
+    "value": 0.0008188193776647758
+  },
+  "maskRankUntrMbert": {
+    "desc": "Mbert untranslatable mean anchor rank",
+    "fmt": "17,405",
+    "source": "mlm_anchor_test_bert-base-multilingual-cased.csv",
+    "value": 17405
+  },
+  "maskRankUntrXlmr": {
+    "desc": "Xlmr untranslatable mean anchor rank",
+    "fmt": "17,057",
+    "source": "mlm_anchor_test_xlm-roberta-large.csv",
+    "value": 17057
+  },
+  "matchedNlang": {
+    "desc": "matched analysis n languages",
+    "fmt": "26",
+    "source": "stats_matched_meta-llama_Llama-3.1-8B.csv",
+    "value": 26
+  },
+  "nCtrl": {
+    "desc": "control words",
+    "fmt": "83",
+    "source": "data/words.csv",
+    "value": 83
+  },
+  "nCulturalNoun": {
+    "desc": "cultural_noun diagnostic words",
+    "fmt": "8",
+    "source": "data/words.csv",
+    "value": 8
+  },
+  "nDecodersFlatten": {
+    "desc": "decoders with confound-robust output-prep flattening (Llama-3 8B/70B, Aya)",
+    "fmt": "3",
+    "source": "stats_matched_*.csv",
+    "value": 3
+  },
+  "nDecodersNoFlatten": {
+    "desc": "English-centric decoders without flattening (Mistral, Gemma)",
+    "fmt": "2",
+    "source": "stats_matched_*.csv",
+    "value": 2
+  },
+  "nEnglishControl": {
+    "desc": "english_control diagnostic words",
+    "fmt": "8",
+    "source": "data/words.csv",
+    "value": 8
+  },
+  "nLangCore": {
+    "desc": "languages with both untranslatable and control",
+    "fmt": "28",
+    "source": "data/words.csv",
+    "value": 28
+  },
+  "nLangTotal": {
+    "desc": "languages incl. cultural nouns, excl. English-control tier",
+    "fmt": "29",
+    "source": "data/words.csv",
+    "value": 29
+  },
+  "nMatched": {
+    "desc": "matched-pair words (untr+ctrl)",
+    "fmt": "188",
+    "source": "data/words.csv",
+    "value": 188
+  },
+  "nMonoBert": {
+    "desc": "n language-specific BERTs",
+    "fmt": "10",
+    "source": "subword_coverage.csv",
+    "value": 10
+  },
+  "nRandomBaseline": {
+    "desc": "random_baseline diagnostic words",
+    "fmt": "8",
+    "source": "data/words.csv",
+    "value": 8
+  },
+  "nUntr": {
+    "desc": "untranslatable words",
+    "fmt": "105",
+    "source": "data/words.csv",
+    "value": 105
+  },
+  "nWordsTotal": {
+    "desc": "all words incl. diagnostic tiers",
+    "fmt": "212",
+    "source": "data/words.csv",
+    "value": 212
+  },
+  "nativeLangsSwitched": {
+    "desc": "languages switched to native under anti_flatten at peak",
+    "fmt": "12",
+    "source": "steering_facts_cache.json",
+    "value": 12
+  },
+  "nativeLangsTested": {
+    "desc": "languages in steering set",
+    "fmt": "21",
+    "source": "steering_facts_cache.json",
+    "value": 21
+  },
+  "nativeRateAnti": {
+    "desc": "anti_flatten native-response rate at peak",
+    "fmt": "0.42",
+    "source": "steering_facts_cache.json",
+    "value": 0.42
+  },
+  "nativeRateBase": {
+    "desc": "baseline native-response rate",
+    "fmt": "0.00",
+    "source": "steering_facts_cache.json",
+    "value": 0.0
+  },
+  "nliCtrl": {
+    "desc": "control P(entail)",
+    "fmt": "0.38",
+    "source": "nli_pilot.csv",
+    "value": 0.38012869620253165
+  },
+  "nliP": {
+    "desc": "NLI t-test p",
+    "fmt": "0.25",
+    "source": "nli_pilot.csv",
+    "value": 0.2460382931838927
+  },
+  "nliUntr": {
+    "desc": "untranslatable P(entail)",
+    "fmt": "0.36",
+    "source": "nli_pilot.csv",
+    "value": 0.35764637623762374
+  },
+  "pLenLlamaLone": {
+    "desc": "Llama-3 L1 Delta_L vs anchor-length p",
+    "fmt": "0.221",
+    "source": "anchor_length_corr_summary.json",
+    "value": 0.22097317709107017
+  },
+  "pLenLlamaLtwosix": {
+    "desc": "Llama-3 L26 Delta_L vs anchor-length p",
+    "fmt": "0.478",
+    "source": "anchor_length_corr_summary.json",
+    "value": 0.478298414253408
+  },
+  "pLenMbert": {
+    "desc": "mBERT Delta_L vs anchor-length p",
+    "fmt": "0.003",
+    "source": "anchor_length_corr_summary.json",
+    "value": 0.002515418640025043
+  },
+  "pLenXlmr": {
+    "desc": "XLM-R Delta_L vs anchor-length p",
+    "fmt": "0.165",
+    "source": "anchor_length_corr_summary.json",
+    "value": 0.1645162011693515
+  },
+  "patchCtrlAya": {
+    "desc": "control mean patch effect L6",
+    "fmt": "0.580",
+    "source": "patch_effects_CohereForAI_aya-expanse-8b.csv",
+    "value": 0.5802428795180722
+  },
+  "patchCtrlLlama": {
+    "desc": "control mean patch effect L6",
+    "fmt": "0.545",
+    "source": "patch_effects_meta-llama_Meta-Llama-3-8B.csv",
+    "value": 0.5445898
+  },
+  "patchUntrAya": {
+    "desc": "untranslatable mean patch effect L6",
+    "fmt": "0.522",
+    "source": "patch_effects_CohereForAI_aya-expanse-8b.csv",
+    "value": 0.5216285047619047
+  },
+  "patchUntrLlama": {
+    "desc": "untranslatable mean patch effect L6",
+    "fmt": "0.518",
+    "source": "patch_effects_meta-llama_Meta-Llama-3-8B.csv",
+    "value": 0.5182422200000001
+  },
+  "peakAbsDAya": {
+    "desc": "Aya Expanse 8B peak |Cohen d|",
+    "fmt": "0.84",
+    "source": "stats_fdr_corrected.csv",
+    "value": 0.84117
+  },
+  "peakAbsDLlamathree": {
+    "desc": "Llama-3-8B peak |Cohen d|",
+    "fmt": "0.73",
+    "source": "stats_fdr_corrected.csv",
+    "value": 0.731326
+  },
+  "peakAbsDMbert": {
+    "desc": "mBERT peak |Cohen d|",
+    "fmt": "0.42",
+    "source": "stats_fdr_corrected.csv",
+    "value": 0.415851
+  },
+  "peakAbsDXlmr": {
+    "desc": "XLM-R Large peak |Cohen d|",
+    "fmt": "0.63",
+    "source": "stats_fdr_corrected.csv",
+    "value": 0.62844
+  },
+  "pretrainP": {
+    "desc": "pretraining-volume correlation p",
+    "fmt": "0.59",
+    "source": "training_data_corr.csv",
+    "value": 0.5850164698123854
+  },
+  "pretrainR": {
+    "desc": "mBERT Pearson(Delta_L, pretraining volume)",
+    "fmt": "-0.14",
+    "source": "training_data_corr.csv",
+    "value": -0.1379989890113194
+  },
+  "probeAccGroup": {
+    "desc": "probe leave-languages-out acc",
+    "fmt": "0.832",
+    "source": "probe_heldout.csv",
+    "value": 0.8324
+  },
+  "probeAccStrat": {
+    "desc": "probe held-out stratified-CV acc",
+    "fmt": "0.889",
+    "source": "probe_heldout.csv",
+    "value": 0.8889
+  },
+  "probeAngle": {
+    "desc": "angle (deg) probe vs alignment direction",
+    "fmt": "84",
+    "source": "probe_ablation_summary.json",
+    "value": 84
+  },
+  "probeAngleSigma": {
+    "desc": "sigma by which observed angle falls below orthogonal null",
+    "fmt": "6.7",
+    "source": "probe_ablation_summary.json",
+    "value": 6.68
+  },
+  "probeControlAcc": {
+    "desc": "probe Hewitt-Liang control-task acc",
+    "fmt": "0.510",
+    "source": "probe_heldout.csv",
+    "value": 0.5096
+  },
+  "probeCos": {
+    "desc": "|cos| probe vs exact-translation alignment direction",
+    "fmt": "0.10",
+    "source": "probe_ablation_summary.json",
+    "value": 0.10432689537834608
+  },
+  "probeMajority": {
+    "desc": "probe majority-class baseline",
+    "fmt": "0.559",
+    "source": "data/words.csv",
+    "value": 0.5585106382978723
+  },
+  "probeNullAngle": {
+    "desc": "random-pair baseline angle (deg) in residual dim",
+    "fmt": "89.3",
+    "source": "probe_ablation_summary.json",
+    "value": 89.29
+  },
+  "probeOofP": {
+    "desc": "out-of-fold correlation p",
+    "fmt": "0.002",
+    "source": "probe_heldout.csv",
+    "value": 0.002113
+  },
+  "probeOofRho": {
+    "desc": "out-of-fold probe-prob vs Delta_L Spearman rho",
+    "fmt": "-0.223",
+    "source": "probe_heldout.csv",
+    "value": -0.2228
+  },
+  "probeSelectivity": {
+    "desc": "probe selectivity (real-control)",
+    "fmt": "0.38",
+    "source": "probe_heldout.csv",
+    "value": 0.3793
+  },
+  "probeSharedVar": {
+    "desc": "shared variance (pct) between probe and alignment directions",
+    "fmt": "1.1",
+    "source": "probe_ablation_summary.json",
+    "value": 1.09
+  },
+  "revfiveAbsDelta": {
+    "desc": "abstract-subset matched Delta_L",
+    "fmt": "-0.037",
+    "source": "review5_analyses.json",
+    "value": -0.03660802
+  },
+  "revfiveAbsDrop": {
+    "desc": "most-concrete untranslatables dropped",
+    "fmt": "21",
+    "source": "review5_analyses.json",
+    "value": 21
+  },
+  "revfiveAbsNlang": {
+    "desc": "abstract-subset languages",
+    "fmt": "25",
+    "source": "review5_analyses.json",
+    "value": 25
+  },
+  "revfiveAbsP": {
+    "desc": "abstract-subset matched p",
+    "fmt": "0.019",
+    "source": "review5_analyses.json",
+    "value": 0.0188
+  },
+  "revfiveConcAdjBeta": {
+    "desc": "concreteness-adjusted category beta",
+    "fmt": "-0.018",
+    "source": "review5_analyses.json",
+    "value": -0.018256955953450896
+  },
+  "revfiveConcAdjP": {
+    "desc": "concreteness-adjusted category p",
+    "fmt": "0.076",
+    "source": "review5_analyses.json",
+    "value": 0.07626212545746267
+  },
+  "revfiveConcBalP": {
+    "desc": "concreteness balance Welch p",
+    "fmt": "0.66",
+    "source": "review5_analyses.json",
+    "value": 0.6597861713426766
+  },
+  "revfiveConcCtrl": {
+    "desc": "control anchor concreteness mean",
+    "fmt": "2.25",
+    "source": "review5_analyses.json",
+    "value": 2.251807228915663
+  },
+  "revfiveConcUntr": {
+    "desc": "untranslatable anchor concreteness mean",
+    "fmt": "2.28",
+    "source": "review5_analyses.json",
+    "value": 2.28019801980198
+  },
+  "revfiveLenLinBeta": {
+    "desc": "L26 linear-adjusted category beta",
+    "fmt": "-0.020",
+    "source": "review5_analyses.json",
+    "value": -0.02012506387821355
+  },
+  "revfiveLenLinP": {
+    "desc": "L26 linear-adjusted category p",
+    "fmt": "0.047",
+    "source": "review5_analyses.json",
+    "value": 0.04698549287442915
+  },
+  "revfiveLenQuadBeta": {
+    "desc": "L26 quadratic-length-adjusted category beta",
+    "fmt": "-0.027",
+    "source": "review5_analyses.json",
+    "value": -0.02667479813853239
+  },
+  "revfiveLenQuadP": {
+    "desc": "L26 quadratic-length-adjusted category p",
+    "fmt": "0.006",
+    "source": "review5_analyses.json",
+    "value": 0.0061348022112935555
+  },
+  "rhoLenLlamaLone": {
+    "desc": "Llama-3 L1 Delta_L vs anchor-length rho",
+    "fmt": "-0.29",
+    "source": "anchor_length_corr_summary.json",
+    "value": -0.2945062057880967
+  },
+  "rhoLenLlamaLtwosix": {
+    "desc": "Llama-3 L26 Delta_L vs anchor-length rho",
+    "fmt": "0.17",
+    "source": "anchor_length_corr_summary.json",
+    "value": 0.17318723146344792
+  },
+  "rhoLenMbert": {
+    "desc": "mBERT Delta_L vs anchor-length rho",
+    "fmt": "-0.65",
+    "source": "anchor_length_corr_summary.json",
+    "value": -0.6514301447432228
+  },
+  "rhoLenXlmr": {
+    "desc": "XLM-R Delta_L vs anchor-length rho",
+    "fmt": "-0.33",
+    "source": "anchor_length_corr_summary.json",
+    "value": -0.3323084948892554
+  },
+  "saeP": {
+    "desc": "SAE L0 feature-count t-test p",
+    "fmt": "0.016",
+    "source": "sae_pertoken_features.csv",
+    "value": 0.015623221150896397
+  },
+  "steerAlpha": {
+    "desc": "steering magnitude at the dose-response peak",
+    "fmt": "0.04",
+    "source": "steering_facts_cache.json",
+    "value": 0.04
+  },
+  "steerCtrlAlpha": {
+    "desc": "steering alpha used in controls experiment",
+    "fmt": "0.04",
+    "source": "steering_controls.json",
+    "value": 0.04
+  },
+  "steerCtrlAntiLangs": {
+    "desc": "langs switched under anti_flatten in controls run",
+    "fmt": "11",
+    "source": "steering_controls.json",
+    "value": 11
+  },
+  "steerCtrlAntiRate": {
+    "desc": "anti_flatten native rate in controls run",
+    "fmt": "0.37",
+    "source": "steering_controls.json",
+    "value": 0.36666666666666664
+  },
+  "steerCtrlFreqRate": {
+    "desc": "frequency-axis native rate",
+    "fmt": "0.00",
+    "source": "steering_controls.json",
+    "value": 0.0
+  },
+  "steerCtrlNLangs": {
+    "desc": "total langs in steering controls run",
+    "fmt": "21",
+    "source": "steering_controls.json",
+    "value": 21
+  },
+  "steerCtrlNWords": {
+    "desc": "words in steering controls experiment",
+    "fmt": "60",
+    "source": "steering_controls.json",
+    "value": 60
+  },
+  "steerCtrlVolumeRate": {
+    "desc": "training-volume-axis native rate",
+    "fmt": "0.00",
+    "source": "steering_controls.json",
+    "value": 0.0
+  },
+  "subwordP": {
+    "desc": "subword correlation p",
+    "fmt": "0.047",
+    "source": "subword_coverage.csv",
+    "value": 0.04684852425499029
+  },
+  "subwordRho": {
+    "desc": "Pearson r: per-lang Delta_L vs anchor subword count",
+    "fmt": "-0.639",
+    "source": "subword_coverage.csv",
+    "value": -0.6386878176270494
+  },
+  "synsetCtrl": {
+    "desc": "control anchor mean WordNet senses",
+    "fmt": "4.6",
+    "source": "lexical_confounds.csv",
+    "value": 4.590361445783133
+  },
+  "synsetP": {
+    "desc": "polysemy t-test p",
+    "fmt": "0.023",
+    "source": "lexical_confounds.csv",
+    "value": 0.023129483572608953
+  },
+  "synsetUntr": {
+    "desc": "untranslatable anchor mean WordNet senses",
+    "fmt": "3.8",
+    "source": "lexical_confounds.csv",
+    "value": 3.8095238095238093
+  },
+  "walsMinP": {
+    "desc": "WALS typology smallest correlation p across layers",
+    "fmt": "0.52",
+    "source": "typology_meta-llama_Meta-Llama-3-8B.csv",
+    "value": 0.5225040123791592
+  },
+  "xlmrRevBeta": {
+    "desc": "XLM-R L18 covariate-adjusted category coef (reversed)",
+    "fmt": "+0.019",
+    "source": "stats_matched_xlm-roberta-large.csv",
+    "value": 0.019112315403018935
+  },
+  "xlmrRevP": {
+    "desc": "XLM-R L18 adjusted p",
+    "fmt": "0.004",
+    "source": "stats_matched_xlm-roberta-large.csv",
+    "value": 0.0037740611558259468
+  },
+  "xlwicN": {
+    "desc": "XL-WiC overlapping languages",
+    "fmt": "7",
+    "source": "xlwic_eval.csv",
+    "value": 7
+  },
+  "xlwicP": {
+    "desc": "XL-WiC correlation p",
+    "fmt": "0.25",
+    "source": "xlwic_eval.csv",
+    "value": 0.2531699951003227
+  },
+  "xlwicRho": {
+    "desc": "XL-WiC Spearman rho (AUC vs Delta_L26)",
+    "fmt": "-0.50",
+    "source": "xlwic_eval.csv",
+    "value": -0.5
+  }
+}

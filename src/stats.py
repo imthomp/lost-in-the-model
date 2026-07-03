@@ -40,6 +40,8 @@ MODEL_SAFE_NAMES = {
     "mbert":  "bert-base-multilingual-cased",
     "xlmr":   "xlm-roberta-large",
     "llama3": "meta-llama/Meta-Llama-3-8B",
+    "aya":    "CohereForAI/aya-expanse-8b",
+    "llama31":"meta-llama/Llama-3.1-8B",
 }
 
 
@@ -314,7 +316,7 @@ def save_plot(model_key: str, stat_rows: list[dict]):
 
 def main():
     parser = argparse.ArgumentParser(description="Statistical significance for d_en results.")
-    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "both", "all"],
+    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "aya", "llama31", "both", "all"],
                         default="both")
     parser.add_argument("--n-boot", type=int, default=10_000,
                         help="Bootstrap iterations (default: 10000)")
@@ -323,7 +325,7 @@ def main():
     args = parser.parse_args()
 
     models = (["mbert", "xlmr"] if args.model == "both" else
-              ["mbert", "xlmr", "llama3"] if args.model == "all" else
+              ["mbert", "xlmr", "llama3", "aya", "llama31"] if args.model == "all" else
               [args.model])
     for model_key in models:
         stat_rows = run_stats(model_key, args.n_boot, args.n_perm)

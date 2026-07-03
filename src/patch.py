@@ -55,12 +55,19 @@ MODEL_CONFIGS = {
         "hidden_dim": 4096,
         "causal": True,
     },
+    "aya": {
+        "name": "CohereForAI/aya-expanse-8b",
+        "num_layers": 32,
+        "hidden_dim": 4096,
+        "causal": True,   # CohereForCausalLM inherits LlamaForCausalLM structure
+    },
 }
 
 MODEL_SAFE_NAMES = {
     "mbert":  "bert-base-multilingual-cased",
     "xlmr":   "xlm-roberta-large",
     "llama3": "meta-llama/Meta-Llama-3-8B",
+    "aya":    "CohereForAI/aya-expanse-8b",
 }
 
 DATA_DIR    = "data"
@@ -154,8 +161,8 @@ def get_layer_module(model, model_key: str, layer: int):
     """Return the nn.Module for transformer layer `layer` (0-indexed)."""
     if model_key in ("mbert", "xlmr"):
         return model.encoder.layer[layer]
-    elif model_key == "llama3":
-        # LlamaForCausalLM: model.model.layers[layer]
+    elif model_key in ("llama3", "aya"):
+        # LlamaForCausalLM / CohereForCausalLM: model.model.layers[layer]
         return model.model.layers[layer]
     else:
         raise ValueError(f"Unknown model_key: {model_key!r}")
@@ -562,9 +569,9 @@ def main():
     )
     parser.add_argument("--dry-run", action="store_true",
                         help="Load data and print counts; do not load model.")
-    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "both", "all"],
+    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "aya", "both", "all"],
                         default="both",
-                        help="Which model(s) to run. 'both'=mbert+xlmr, 'all'=all three. (default: both)")
+                        help="Which model(s) to run. 'both'=mbert+xlmr, 'all'=all four. (default: both)")
     parser.add_argument("--layer", type=int, default=6,
                         help="Layer to highlight in summary printout, 1-indexed (default: 6).")
     args = parser.parse_args()
@@ -596,7 +603,7 @@ def main():
         return
 
     models_to_run = (["mbert", "xlmr"] if args.model == "both" else
-                     ["mbert", "xlmr", "llama3"] if args.model == "all" else
+                     ["mbert", "xlmr", "llama3", "aya"] if args.model == "all" else
                      [args.model])
 
     for model_key in models_to_run:

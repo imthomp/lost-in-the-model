@@ -1,0 +1,11 @@
+lang,mono_model,mbert_delta,mono_delta,delta_diff,n_untr,n_ctrl,layer
+da,Maltehb/danish-bert-botxo,-0.059308,-0.026149,0.033159,4,4,6
+de,dbmdz/bert-base-german-cased,-0.01727,-0.145666,-0.128396,9,5,6
+es,dccuchile/bert-base-spanish-wwm-cased,-0.029725,-0.235305,-0.20558,6,4,6
+fi,TurkuNLP/bert-base-finnish-cased-v1,-0.039522,-0.122169,-0.082647,6,4,6
+fr,camembert-base,-0.084395,-0.010595,0.073799,4,4,6
+it,dbmdz/bert-base-italian-cased,-0.043005,-0.177824,-0.134819,5,3,6
+nl,GroNLP/bert-base-dutch-cased,0.026705,-0.268275,-0.29498,4,3,6
+no,NbAiLab/nb-bert-base,-0.037646,-0.020626,0.01702,5,3,6
+pt,neuralmind/bert-base-portuguese-cased,-0.049655,-0.151692,-0.102036,5,3,6
+ru,DeepPavlov/rubert-base-cased,0.035598,-0.059096,-0.094694,5,3,6

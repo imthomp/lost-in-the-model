@@ -44,6 +44,42 @@ MODEL_CONFIGS = {
         "hidden_dim": 4096,
         "causal": True,   # decoder-only: use AutoModelForCausalLM
     },
+    "aya": {
+        "name": "CohereForAI/aya-expanse-8b",
+        "num_layers": 32,
+        "hidden_dim": 4096,
+        "causal": True,   # decoder-only CohereForCausalLM
+    },
+    "llama31": {
+        "name": "meta-llama/Llama-3.1-8B",
+        "num_layers": 32,
+        "hidden_dim": 4096,
+        "causal": True,   # decoder-only, exact model for Llama-Scope SAEs
+    },
+    "llama31i": {
+        "name": "meta-llama/Llama-3.1-8B-Instruct",
+        "num_layers": 32,
+        "hidden_dim": 4096,
+        "causal": True,   # instruct model = the generator; for behavior<->geometry link
+    },
+    "mistral": {
+        "name": "mistralai/Mistral-7B-v0.1",
+        "num_layers": 32,
+        "hidden_dim": 4096,
+        "causal": True,   # third decoder architecture for generalizability
+    },
+    "gemma": {
+        "name": "google/gemma-7b",
+        "num_layers": 28,
+        "hidden_dim": 3072,
+        "causal": True,   # fourth decoder architecture
+    },
+    "llama70": {
+        "name": "meta-llama/Meta-Llama-3-70B",
+        "num_layers": 80,
+        "hidden_dim": 8192,
+        "causal": True,   # scale check
+    },
 }
 
 DATA_DIR = "data"
@@ -141,17 +177,27 @@ def run_extraction(model_key: str, words: list[dict], sentences: dict,
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"\n[{model_key}] Device: {device}")
     print(f"[{model_key}] Loading {model_name} ...")
-    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    tokenizer = AutoTokenizer.from_pretrained(model_name, local_files_only=True)
     # Llama-3 tokenizer has no pad token by default; set it to eos
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
+    # Models too large for one GPU (e.g. 70B) shard across visible GPUs with
+    # device_map="auto"; inputs then go to cuda:0 and hidden states are moved to
+    # CPU per layer downstream, so the rest of the pipeline is unchanged.
+    big = cfg.get("num_layers", 0) >= 80
     if is_causal:
         model_obj = AutoModelForCausalLM.from_pretrained(
-            model_name, torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32
+            model_name, torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
+            local_files_only=True,
+            device_map="auto" if big else None,
         )
     else:
-        model_obj = AutoModel.from_pretrained(model_name)
-    model_obj.eval().to(device)
+        model_obj = AutoModel.from_pretrained(model_name, local_files_only=True)
+    if big:
+        device = torch.device("cuda:0")
+        model_obj.eval()
+    else:
+        model_obj.eval().to(device)
     print(f"[{model_key}] Model loaded.")
 
     # Filter words for this model
@@ -217,10 +263,11 @@ def run_extraction(model_key: str, words: list[dict], sentences: dict,
         if (idx + 1) % 10 == 0 or (idx + 1) == total:
             print(f"  [{model_key}] {idx + 1}/{total} words done")
 
-    return d_en_rows, raw_embs
+    return d_en_rows, raw_embs, anchor_embs
 
 
-def save_results(model_key: str, d_en_rows: list[dict], raw_embs: dict):
+def save_results(model_key: str, d_en_rows: list[dict], raw_embs: dict,
+                 anchor_embs: dict = None):
     os.makedirs(RESULTS_DIR, exist_ok=True)
     model_name = MODEL_CONFIGS[model_key]["name"]
     safe_name = model_name.replace("/", "_")
@@ -235,15 +282,23 @@ def save_results(model_key: str, d_en_rows: list[dict], raw_embs: dict):
             writer.writerows(d_en_rows)
         print(f"[{model_key}] Saved {len(d_en_rows)} rows to {csv_path}")
 
-    # raw embeddings .npz
+    # raw word embeddings .npz
     npz_path = os.path.join(RESULTS_DIR, f"embeddings_{safe_name}.npz")
     if raw_embs:
-        # Flatten key for npz: "word__lang"
         np.savez_compressed(
             npz_path,
             **{f"{w}__{l}": arr for (w, l), arr in raw_embs.items()}
         )
         print(f"[{model_key}] Saved {len(raw_embs)} embeddings to {npz_path}")
+
+    # anchor embeddings .npz  (keyed by anchor word, used for probe ablation)
+    if anchor_embs:
+        anc_path = os.path.join(RESULTS_DIR, f"embeddings_anchors_{safe_name}.npz")
+        np.savez_compressed(
+            anc_path,
+            **{anchor: arr for anchor, arr in anchor_embs.items()}
+        )
+        print(f"[{model_key}] Saved {len(anchor_embs)} anchor embeddings to {anc_path}")
 
 
 # ── Entry point ───────────────────────────────────────────────────────────────
@@ -252,9 +307,9 @@ def main():
     parser = argparse.ArgumentParser(description="Extract mBERT/XLM-R/Llama-3 embeddings.")
     parser.add_argument("--dry-run", action="store_true",
                         help="Load data and print counts only; do not run model.")
-    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "both", "all"],
+    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "aya", "llama31", "llama31i", "mistral", "gemma", "llama70", "both", "all"],
                         default="both",
-                        help="Which model(s) to run. 'both'=mbert+xlmr, 'all'=all three. (default: both)")
+                        help="Which model(s) to run. 'both'=mbert+xlmr, 'all'=all five. (default: both)")
     args = parser.parse_args()
 
     # Load data
@@ -288,14 +343,14 @@ def main():
 
     # Run extraction
     models_to_run = (["mbert", "xlmr"] if args.model == "both" else
-                     ["mbert", "xlmr", "llama3"] if args.model == "all" else
+                     ["mbert", "xlmr", "llama3", "aya", "llama31"] if args.model == "all" else
                      [args.model])
 
     for model_key in models_to_run:
-        d_en_rows, raw_embs = run_extraction(
+        d_en_rows, raw_embs, anchor_embs = run_extraction(
             model_key, words, sentences, anchor_sentences
         )
-        save_results(model_key, d_en_rows, raw_embs)
+        save_results(model_key, d_en_rows, raw_embs, anchor_embs)
 
     print("\nExtraction complete.")
 

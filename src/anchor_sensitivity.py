@@ -40,11 +40,13 @@ MODEL_CONFIGS = {
     "mbert":  {"name": "bert-base-multilingual-cased",  "num_layers": 12, "causal": False},
     "xlmr":   {"name": "xlm-roberta-large",             "num_layers": 24, "causal": False},
     "llama3": {"name": "meta-llama/Meta-Llama-3-8B",    "num_layers": 32, "causal": True},
+    "llama31": {"name": "meta-llama/Llama-3.1-8B",      "num_layers": 32, "causal": True},
 }
 MODEL_SAFE_NAMES = {
     "mbert":  "bert-base-multilingual-cased",
     "xlmr":   "xlm-roberta-large",
     "llama3": "meta-llama_Meta-Llama-3-8B",
+    "llama31": "meta-llama_Llama-3.1-8B",
 }
 
 
@@ -269,7 +271,7 @@ def print_summary(model_key, rows, layer):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "both", "all"],
+    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "llama31", "both", "all"],
                         default="both")
     parser.add_argument("--layer", type=int, default=6)
     args = parser.parse_args()

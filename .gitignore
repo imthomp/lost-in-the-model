@@ -25,6 +25,12 @@ Thumbs.db
 # Large generated files
 results/embeddings_*.npz
 
+# Large datasets (too big for git; re-download from source)
+data/BLEnD/
+data/xlwic_datasets/
+data/xlwic_datasets.zip
+data/xcopa/
+
 # Reference PDFs
 related-work/*.pdf
 

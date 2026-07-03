@@ -1,0 +1,7 @@
+{
+  "n_countries": 16,
+  "mean_acc_delta": -0.028125,
+  "n_english_drop": 12,
+  "render_acc_r": 0.07282314943970514,
+  "render_acc_p": 0.7886847854986685
+}

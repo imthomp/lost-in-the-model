@@ -1,0 +1,15 @@
+{
+  "model": "meta-llama/Llama-3.1-8B",
+  "epochs": 3,
+  "rank": 8,
+  "seed": 0,
+  "n_train_native": 451,
+  "n_eval_native": 113,
+  "n_eval_english": 124,
+  "ppl_base_native": 20.640150352278255,
+  "ppl_lora_native": 10.07781090704144,
+  "ppl_base_english": 39.665767492850094,
+  "ppl_lora_english": 21.159156797597824,
+  "native_ppl_ratio": 0.4882624755652061,
+  "english_ppl_ratio": 0.5334362130119339
+}

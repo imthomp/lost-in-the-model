@@ -107,6 +107,9 @@ def get_attention_patterns(model, tokenizer, sentence, target_word, device):
     seq_len = inputs["input_ids"].shape[1]
 
     # outputs.attentions: tuple of (batch, heads, seq, seq) per layer
+    if outputs.attentions is None:
+        raise ValueError("Model returned no attentions — ensure output_attentions=True is supported")
+
     result = {}
     for layer_idx, attn in enumerate(outputs.attentions):
         # attn: (1, n_heads, seq_len, seq_len)
@@ -151,7 +154,7 @@ def run_attention_analysis(model_key, target_layer):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"\n[{model_key}] Loading {cfg['name']} ...")
     tokenizer = AutoTokenizer.from_pretrained(cfg["name"])
-    model_obj = AutoModel.from_pretrained(cfg["name"])
+    model_obj = AutoModel.from_pretrained(cfg["name"], attn_implementation="eager")
     model_obj.eval().to(device)
     print(f"[{model_key}] Model loaded.")
 

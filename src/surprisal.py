@@ -42,11 +42,13 @@ MODEL_CONFIGS = {
     "mbert":  {"name": "bert-base-multilingual-cased",  "num_layers": 12, "causal": False},
     "xlmr":   {"name": "xlm-roberta-large",             "num_layers": 24, "causal": False},
     "llama3": {"name": "meta-llama/Meta-Llama-3-8B",    "num_layers": 32, "causal": True},
+    "aya":    {"name": "CohereForAI/aya-expanse-8b",    "num_layers": 32, "causal": True},
 }
 MODEL_SAFE_NAMES = {
     "mbert":  "bert-base-multilingual-cased",
     "xlmr":   "xlm-roberta-large",
     "llama3": "meta-llama_Meta-Llama-3-8B",
+    "aya":    "CohereForAI_aya-expanse-8b",
 }
 
 
@@ -263,7 +265,7 @@ def save_plot(model_key, rows):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "both", "all"],
+    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "aya", "both", "all"],
                         default="both")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -276,7 +278,7 @@ def main():
         return
 
     models = (["mbert", "xlmr"] if args.model == "both" else
-              ["mbert", "xlmr", "llama3"] if args.model == "all" else
+              ["mbert", "xlmr", "llama3", "aya"] if args.model == "all" else
               [args.model])
 
     for model_key in models:

@@ -363,3 +363,1318 @@ sbatch scripts/sae.sh
 ---
 
 ## Finals (Apr 22): Report Due
+
+---
+
+## Post-Class Publication Track (May 2026)
+
+### Session: ~late April – early May
+
+After the class report was submitted, we upgraded the project toward publication. New experiments implemented and submitted as SLURM jobs:
+
+**Publication-track experiments added:**
+- `src/anchor_sensitivity.py` — Re-embeds each word with 2 alternative English anchors at runtime; reports Pearson r between original and alternative d_en. Results: mBERT r=0.536, XLM-R r=0.692 → anchor choice has moderate but not dominant effect.
+- `src/freq_confound.py` — Uses `wordfreq.zipf_frequency()` to check if control anchors are just more frequent English words. Finding: controls have HIGHER Zipf frequency (4.38 vs 3.63, p<0.0001) but show LESS flattening. Frequency confound works against our finding, strengthening it.
+- `src/attention_analysis.py` — Attention entropy and cosine similarity between native word's attention pattern and English anchor's attention pattern. Requires `attn_implementation="eager"` (default `sdpa` returns None for attentions). Results: untranslatables show higher attention similarity to English anchor patterns.
+- `src/lora_intervention.py` — LoRA fine-tuning (r=8, α=16, q/v projections) on Llama-3-8B using native-language sentences. Result: 31/32 layers reduced flattening; L6 Δ improved from −0.0315 to −0.0159 (~50% reduction).
+- `src/surprisal.py` — PLL scoring for mBERT/XLM-R (mask each token, sum log P); causal LM scoring for Llama-3. Result: mBERT p=0.018, d=0.368 (untranslatables significantly more surprising).
+- `src/sent_variation.py` — Computes d_en per individual sentence (not averaged); reports CV. All CVs 4–9%, no significant group difference. Results are template-stable.
+- `src/training_data_corr.py` — Hardcoded CC-100 and Wikipedia training sizes; correlates with Δ_L. Null result: mBERT r=−0.138 (p=0.585), XLM-R r=−0.067 (p=0.755). Flattening is not a raw data-volume artifact.
+- `src/lora_word_analysis.py` — Per-word LoRA change analysis. All d_en values moved negative (closer to English) after LoRA, but controls moved more (−0.042) than untranslatables (−0.029). Most resistant untranslatable: hiraeth (cy, Δ=−0.004). No correlation between anchor frequency and LoRA responsiveness.
+- `src/monolingual_compare.py` — Loads 10 monolingual BERTs; computes Δ_L within each model's own embedding space. Surprising result: 7/10 monolingual models show MORE flattening than mBERT. Only da, fr, no show less. Mean improvement = −0.092. Suggests flattening is an intrinsic encoding property, not simply caused by English dominance in multilingual training.
+
+**Bug fixes:**
+- `src/patch.py`: `MODEL_SAFE_NAMES["llama3"]` contains a slash — added `.replace("/", "_")` to all 4 uses.
+- `src/sae.py`: Gemma-Scope `params.npz` uses key `b_dec` not `b_pre`. Fixed throughout.
+- `src/attention_analysis.py`: `output_attentions=True` silently returns None with `sdpa` attention; fixed by passing `attn_implementation="eager"` to `AutoModel.from_pretrained()`.
+- `scripts/probing_expanded.sh`: `--model all` not valid for probing.py; changed to sequential `--model mbert && --model xlmr`.
+
+---
+
+### Session: 2026-05-27 (peer-review response)
+
+Received a detailed external LLM peer-review evaluation. Key findings from the review:
+- Realistic placement: Findings of EMNLP 2026 (~40%) or BlackboxNLP 2026 (~75%), not main EMNLP (~12%)
+- Headline geometric finding has concurrent prior art (Jung et al. arXiv 2605.24310, May 2026; Havaldar WASSA 2023)
+- True differentiator is the mechanism stack, not the Δ_L finding itself
+- The monolingual-BERT result (7/10 more flattened) is an asset if reframed as "English-anchor accessibility" rather than "multilingual training causes flattening"
+- NLI null result (P~0.36–0.38 for both groups) is a self-inflicted wound — needs a downstream task where the effect propagates
+
+**Experiments added in this session:**
+
+1. **G3: Subword coverage regression** (`src/subword_coverage.py`, runs CPU-only on login node)
+   - For each of the 10 monolingual BERTs, count mean subword pieces per English anchor word
+   - Correlate with per-language monolingual Δ_L
+   - Result: Pearson r=−0.639, p=0.047 (significant)
+   - Interpretation: More English fragmentation in monolingual tokenizers → more flattening. Dutch (mean 3.86 pieces/anchor) is the most fragmented AND most flattened (Δ=−0.268). This supports the dual-mechanism story: multilingual models compress via English alignment pressure; monolingual models compress via English vocabulary impoverishment.
+
+2. **G4: Control LoRA** (`src/lora_control.py`, SLURM job 12014907, 3h)
+   - Trains identical LoRA on English anchor sentences (not native-language sentences)
+   - Produces 3-way comparison: baseline / native LoRA / English LoRA
+   - Prediction: native LoRA reduces Δ_L more than English LoRA → confirms language-specific effect
+   - Output: `results/lora_control_d_en.csv`, `results/lora_control_delta_comparison.csv`, `results/lora_control.png`
+
+3. **G1: MLM anchor intrusion test** (`src/mlm_anchor_test.py`, SLURM job 12014906, 1.5h)
+   - For mBERT and XLM-R: mask each target word in its native sentence
+   - Compute P(native word) vs P(English anchor word) at the masked position
+   - Confusion ratio = P(anchor) / (P(anchor) + P(native)) — higher → more English routing
+   - Rank of English anchor token in sorted predictions
+   - Compare untranslatable vs. control groups
+   - This is the behavioral downstream task the reviewer said was missing — if untranslatables have significantly higher confusion ratio, the geometric flattening propagates to prediction-level English routing
+   - Output: `results/mlm_anchor_test_{safe}.csv`, `results/mlm_anchor_test_{safe}.png`
+
+4. **G-nice: Aya Expanse 8B replication** (`scripts/aya_replication.sh`, SLURM job 12014908, 2.5h)
+   - Added `aya` to MODEL_CONFIGS in `src/extract_embeddings.py` and `src/stats.py`
+   - Model: `CohereForAI/aya-expanse-8b` — 32 layers, 4096 hidden, causal decoder, multilingual-by-design
+   - Already cached in `~/.cache/huggingface/hub/`
+   - Tests whether flattening generalizes beyond English-dominant models to a multilingual-trained decoder
+   - Output: `results/d_en_CohereForAI_aya-expanse-8b.csv`, `results/stats_CohereForAI_aya-expanse-8b.csv`
+
+5. **G-nice: Yoruba + Quechua word expansion** (SLURM job 12014915, 3h)
+   - Added 8 new words across 2 new non-IE language families:
+     - Yoruba (yo): `orí` (personal spiritual destiny, untranslatable), `àṣà` (sacred ancestral custom, untranslatable), `ẹru` (fear, control), `ayo` (joy, control)
+     - Quechua (qu): `ayni` (reciprocal community labor exchange, untranslatable), `munay` (willing love/life force, untranslatable), `llaki` (sadness, control), `kusiy` (joy, control)
+   - Added anchor sentences for `tradition`, `reciprocity`, `love`
+   - Dataset now: 212 words, 29 languages, adding Volta-Congo (Yoruba) and Quechuan families
+   - Job re-runs full extraction for all 4 models (mbert, xlmr, llama3, aya) with updated dataset
+
+**Job results (all completed):**
+
+- **Job 12014906 (mlm_anchor_test):** Confusion ratio not significant (mBERT p=0.499, XLM-R p=0.662). However, rank of English anchor token IS significant — mBERT p=0.049, XLM-R p=0.0008. Untranslatables' English anchors rank ~17,000 vs. controls' ~10,000. Direction: controls have *better* anchor prediction (they ARE the translation — expected). Untranslatables are *further* from English anchor in prediction space too, reinforcing the geometric finding rather than contradicting it.
+
+- **Job 12014907 (lora_control):** Clean dissociation at L6: baseline Δ=−0.0315, native LoRA Δ=−0.0159 (+0.0157 improvement), English LoRA Δ=−0.0277 (+0.0038). Native LoRA reduces flattening ~4× more than English LoRA → effect is language-specific, not generic fine-tuning noise.
+
+- **Job 12014908 (aya_replication):** Aya Expanse 8B shows **positive Δ** (untranslatables FARTHER from English anchors). 26/32 layers significant (L4–L25); peak Δ=+0.0525 at L6, Cohen's d=+0.396. This is the opposite of mBERT/XLM-R/Llama-3. Re-ran stats with full 212-word dataset: 366 pairs, results stable.
+
+- **Job 12014915 (extract_new_words):** All 4 models re-extracted with Yoruba/Quechua. 212 words, 29 languages confirmed.
+
+**Follow-up session (same day, 2026-05-27):**
+
+6. **Re-ran Aya stats** with updated 212-word dataset (CPU, login node). 366 pairs, pattern stable.
+
+7. **Updated `src/compare.py`** for 4-model figures:
+   - `compare_flattening.png` — per-language Δ at peak layer, all 4 models side-by-side
+   - `compare_regime.png` — NEW: training-regime dissociation figure. Δ_L by normalized layer depth, English-dominant (solid) vs. multilingual-balanced (dashed). mBERT/XLM-R/Llama-3 negative; Aya positive. This is the paper's central figure.
+   - `compare_patch.png` and `compare_patch_normalized.png` — updated, gracefully skip models without patch results
+
+8. **Added Aya to `src/patch.py`** — Aya uses `model.model.layers` (inherits LlamaForCausalLM). Submitted activation patching as SLURM job 12025767 (~2.5h). Will complete patch comparison figure once results arrive.
+
+9. **Updated `src/subword_coverage.py`** with Aya as special data point:
+   - Aya tokenizer mean_subwords = 1.917 — less fragmented than every monolingual BERT (range 2.0–3.86) and mBERT (2.36)
+   - Aya's Δ_L = +0.053 (most positive of any model)
+   - Full chain: more English fragmentation → more compression → more flattening (r=−0.64, p=0.047); Aya = least fragmented → most anti-flattened
+   - Aya plotted as green star on subword coverage scatter
+
+**Mechanistic story now complete:**
+> Δ_L measures English anchor accessibility in the model's representation space. High English anchor accessibility → untranslatables map onto the anchor → flattening (negative Δ). Low accessibility → untranslatables remain distinct → anti-flattening (positive Δ). Accessibility is determined by: (a) multilingual alignment training pressure (mBERT/XLM-R → high), (b) English-dominant pre-training (Llama-3 → high), (c) vocabulary impoverishment in monolingual models (monolingual BERTs → high), (d) multilingual-balanced training with rich multilingual vocabulary (Aya Expanse → low). The subword coverage regression and the Aya sign flip together form the evidence.
+
+10. **Havaldar DBS direct comparison** (`src/havaldar_compare.py`, CPU, login node)
+    - Implements Havaldar et al. (2023) Distance-Based Similarity (DBS) metric on our word sets
+    - DBS = Pearson r between pairwise distance matrices in native-language space and English anchor space
+    - Method: loads native embeddings from NPZ; re-embeds English anchors with mBERT on CPU
+    - Results (mBERT L6, 13 language groups per category):
+      - Controls: mean DBS=0.022, untranslatables: mean DBS=0.156
+      - Direction opposite to simple prediction: untranslatables show HIGHER DBS (their native structure mirrors English MORE, not less)
+      - Not significant (p=0.514, high within-group variance)
+      - d_en comparison confirms Δ_L: untranslatable mean d_en=0.1213 < control 0.1539 (untranslatables closer to English)
+    - Paper framing: both DBS and Δ_L agree in direction (untranslatables more English-anchored), but our Δ_L provides a cleaner, more sensitive signal (significant in 11/12 layers; DBS not significant). This is the methodological advance over Havaldar.
+    - High DBS for untranslatables makes sense: they're so strongly anchored to English representations that even the RELATIVE DISTANCES between untranslatable words in native space mirror the distances between their English anchors — consistent with individual-word flattening (Δ_L < 0).
+    - Output: `results/havaldar_compare.csv`, `results/havaldar_compare.png`
+
+11. **Havaldar NRC 32 words through Δ_L** (`src/havaldar_nrc.py`, CPU, login node, ~15min)
+    - Implemented 32 representative NRC emotion words (4 per Ekman emotion × 8 emotions) in Spanish
+    - Embedded with mBERT on CPU; computed d_en at each layer; compared to our untranslatables and controls
+    - Result at L6 (mBERT): NRC emotion (0.098) < untranslatables (0.124) < controls (0.146)
+    - NRC basic emotion words are the MOST English-anchored in absolute terms — they're the most universal cross-lingual concepts and the most tightly aligned in mBERT
+    - NRC vs. controls: p=0.009 (significant); NRC vs. untranslatables: p=0.099 (trending)
+    - Interpretation: within-language matched-pair design is essential. Our controls show the right baseline — translatable words in the same semantic neighborhood. Basic NRC emotion atoms are MORE cross-lingually aligned than untranslatables, suggesting untranslatability isn't about universal salience but about lack of English equivalent. Our Δ_L (within-language contrast) detects a gradient that Havaldar's DBS (across-language absolute comparison) cannot.
+    - Output: `results/havaldar_nrc.csv`, `results/havaldar_nrc.png`
+
+12. **Surprisal on Aya** — submitted as SLURM job 12026479 (~1h)
+    - Added "aya" to `src/surprisal.py` MODEL_CONFIGS and MODEL_SAFE_NAMES
+    - Prediction: if Aya treats untranslatables as more distinct from English (positive Δ), they should be MORE surprising (higher per-token surprisal) — the model is less certain what word comes next when untranslatables appear
+    - Output: `results/surprisal_CohereForAI_aya-expanse-8b.csv`, `results/surprisal_CohereForAI_aya-expanse-8b.png`
+
+13. **LoRA on Aya** (`src/lora_aya.py`) — submitted as SLURM job 12026480 (~3h)
+    - Fine-tunes Aya Expanse 8B with LoRA (r=8, q_proj+v_proj) on native-language sentences
+    - Aya already shows positive Δ_L (untranslatables farther from English). Three possible outcomes:
+      (a) LoRA increases positive Δ → native text reinforces cultural distinctiveness in multilingual-balanced models
+      (b) Δ unchanged → Aya already at ceiling; native text adds no leverage
+      (c) Δ decreases → fine-tuning disrupts multilingual geometry (informative failure)
+    - Output: `results/lora_aya_d_en.csv`, `results/lora_aya_delta_comparison.csv`, `results/lora_aya.png`
+    - Combined with Llama-3 LoRA result, this gives: English-dominant model (LoRA reduces negative Δ) vs. multilingual-balanced model (LoRA does ???)
+
+**Results from prior jobs:**
+- Job 12026479 (surprisal_aya): Aya surprisal REVERSED — untranslatables LESS surprising (mean 4.19 vs ctrl 4.83, p=0.051, d=-0.287). Consistent with Aya's positive Δ_L: model treats untranslatables as more expected in native context.
+- Job 12026480 (lora_aya): Native LoRA barely moves Aya Δ (+0.0015 at L6). Aya already at ceiling. Double dissociation: native LoRA reduces Llama-3 flattening ~50% but barely affects Aya.
+
+---
+
+## Second peer review session (2026-05-29/06-02)
+
+Received second external LLM peer review (saved in notes/claude_review_2.md). Key new findings vs. first review:
+- Venue: BlackboxNLP 2026 direct (July 17) is correct target; EMNLP Findings via Aug ARR feeds EACL 2027, not EMNLP 2026
+- Critical error: Aya Expanse 8B is NOT same architecture as Llama-3 — it's Command-R lineage (different family, tokenizer, post-training)
+- New vulnerabilities: (1) no FDR correction, (2) residual lexical confounds beyond frequency, (3) mechanisms on non-overlapping models
+- Acceptance odds with fixes: ~60-70% BlackboxNLP, ~25-35% Findings bar
+
+### New experiments added:
+
+**FDR correction** (`src/fdr_correction.py`, CPU):
+- Applied Benjamini-Hochberg correction within each model across all layers
+- Results: mBERT 11/12, XLM-R 20/24, Llama-3 18/32 (only L20 dropped), Aya 25/32 survive at q<0.05
+- FDR barely changes headline — strengthens robustness claim
+
+**Lexical confound controls** (`src/lexical_confounds.py`, CPU):
+- Brysbaert et al. (2014) concreteness norms downloaded (39,954 words)
+- Controls: concreteness p=0.41 (no effect), POS all nouns (no effect) — two concerns neutralized
+- Concern: within-language regression shows anchor_length diff correlates with Δ_L (ρ=-0.665, p=0.003) and anchor_freq diff correlates (ρ=+0.515, p=0.029)
+- Within-language OLS intercept not significant (p=0.354 mBERT) — Δ_L partially tracks anchor characteristics
+- Honest interpretation: anchor_length may be structural (longer anchors for more culturally specific words), not artifactual; mechanistic evidence (patching, LoRA) is anchor-independent
+
+**Havaldar NRC comparison** (`src/havaldar_nrc.py`, CPU):
+- 32 Spanish NRC emotion words through Δ_L (mBERT)
+- d_en ordering: NRC basic emotions (0.098) < untranslatables (0.124) < controls (0.146)
+- NRC basic emotion atoms are MOST English-anchored (most universal cross-lingual concepts)
+- Our Δ_L detects a gradient (untranslatables in the middle) that Havaldar's DBS can't detect
+- NRC vs controls: p=0.009 (significant)
+
+**Llama-3.1-8B extraction + stats** (`src/extract_embeddings.py --model llama31`, job 12068937):
+- U-shaped Δ_L profile: strong negative at L1-L4 (peak L1: d=-0.687), near-zero L5-L21, returns strongly at L22-L31 (peak L27: d=-0.493)
+- L15: Δ≈0, p=0.995 — exactly zero at the middle layer
+- Clean replication of Llama-3-8B early-layer pattern
+- U-shape is scientifically important: reconciles with Brinkmann (middle layers ARE language-agnostic; early routing and late output preparation both show English anchoring)
+
+**SAE analysis on Llama-3.1-8B via Llama-Scope** (`src/sae_llama.py`):
+- Implemented custom SAE loader bypassing SAELens force_download issue
+- Key discovery: Llama-Scope uses dataset-wise normalization (x_norm = x / dataset_avg_norm); REQUIRED for correct L0 values
+- L0 with normalization: L0→26, L2→7-8, L26→0 (deep layers unusable with averaged embeddings)
+- Results at L3 (stats-L3, d=-0.374): L0 no significant difference (p=0.431), Jaccard marginally higher for untranslatables (0.597 vs 0.578)
+- 0 features survive FDR correction (32768 tests, max mean_diff ~0.007)
+- Neuronpedia labels (run on login node for API access): top features for untranslatables are non-English script features and language-specific features, not semantically English-anchored
+- Root problem: averaged multi-sentence/multi-token embeddings have ~50-60% of the norm that Llama-Scope SAEs were trained on; deep layers (threshold ~0.96, norm ~35) produce L0=0
+- CONCLUSION: Llama-Scope SAE analysis not feasible with pre-computed averaged embeddings. Gemma-Scope result remains the primary SAE finding. Future work: use per-token activations for multi-model SAE analysis
+
+**Anchor length per-language sweep (Llama-3 and Aya, all 32 layers):**
+
+Key results:
+- Llama-3 L1-L2: per-language p<0.001, length-independent (✓)
+- Llama-3 L3: significant but length marginally correlated (p=0.044) — borderline
+- Llama-3 L4-L20: not significant per-language (zero-crossing zone)
+- Llama-3 L21-L31: ALL significant (***), ALL length-independent. Peak: L26 p<0.0001, ρ_len=+0.002, p_len=0.992
+- Aya L7-L8, L16: marginally positive per-language (*)
+- Aya L29-L30: strongly NEGATIVE, length-independent (p=0.001, p<0.0001) — output layers re-impose flattening regardless of training regime
+
+**This resolves the paper's core structural question.**
+
+---
+
+## Revised paper architecture (2026-06-02)
+
+After full experimental analysis including anchor-length confound assessment, the paper's architecture was substantially revised:
+
+**Core claim (revised):** In a 32-layer causal decoder, cultural semantic flattening is a *phase-specific* phenomenon. Early input-routing layers (L1-L2) and late output-preparation layers (L21-L31) show robust per-language flattening independent of anchor length. Middle layers (L10-L20) show a zero crossing consistent with language-agnostic concept encoding (reconciles Brinkmann et al. 2025). Untranslatable words are used as probes to dissect the layer profile — a contribution with no direct precedent in Wendler/Schut/Havaldar.
+
+**What the paper no longer claims:**
+- "Three-model replication with consistent sign" → now: robust per-language effect in Llama-3, aggregate effect in encoders with acknowledged anchor-length confound
+- "Aya reverses the sign — training regime drives the effect" → now: training regime affects concept-encoding layers; output-preparation layers show flattening regardless of training regime
+- "Same architecture as Llama-3" for Aya → now: comparable scale/depth, Command-R lineage, different tokenizer and post-training
+
+**Revised section structure:**
+- §1 Intro: Δ_L as probe for English-anchor accessibility by processing phase; cite Wendler/Schut/Dumas/Brinkmann/Havaldar/Jung
+- §2 Related Work: explicit positioning against each prior work
+- §3 Method: Δ_L, word list, matched-pair design; anchor-length acknowledged as design consideration
+- §4 Primary Results: Llama-3 bipartite profile (early routing + zero crossing + late output prep)
+- §5 Cross-Model: mBERT/XLM-R aggregate with anchor-length caveat; Aya phase-specific profile
+- §6 Mechanisms: activation patching, Gemma-2 SAE, LoRA double dissociation (all on/comparable to Llama-3)
+- §7 Robustness: FDR, frequency, anchor sensitivity, sent variation, training data, typology, concreteness/POS, anchor-length full analysis
+- §8 Discussion: unified mechanistic account; training-regime effects phase-limited; limitations
+
+**Acceptance probability (revised):**
+- BlackboxNLP July 17: 65-75% (binding constraint is now writing, not experiments)
+- EMNLP Findings via EACL 2027: 30-40% without downstream task; 40-50% with XL-WiC
+
+---
+
+## Gap-closing experiments (2026-06-02, continued)
+
+### Gap 1 + 4: Layer-specific LoRA analysis (existing data, CPU)
+
+Key finding: native-text LoRA has PHASE-SPECIFIC effects:
+
+**Llama-3-8B zone summary (mean change = lora_Δ - base_Δ):**
+- Early (L1-3): mean change = -0.001 (essentially zero — LoRA cannot move input routing)
+- Middle (L4-20): mean change = +0.016 (near-zero baseline, moves slightly positive)
+- Late (L21-31): mean change = +0.023 (largest effect — output preparation IS trainable)
+
+Late-layer specifics: L21-L31 go from *** significant to ns/weak after LoRA. L26: base=-0.047→lora=-0.018.
+
+**Aya Expanse 8B zone summary:**
+- Early (L1-3): mean change = +0.005 (barely moves)
+- Middle (L4-20): mean change = +0.033 (Aya's positive middle layers push more positive)
+- Late (L21-31): mean change = +0.045 (LARGEST effect — L30 goes from -0.125→-0.001: nearly eliminates late-layer flattening)
+
+**Double dissociation at layer level**: across both models, native-text LoRA specifically targets output-preparation layers (L21-31) while leaving input-routing layers (L1-2) unchanged. Output preparation is the trainable locus of cultural semantic distortion. Input routing is fixed by pretraining.
+
+### Gap 3: Length-matched encoder analysis (existing embeddings)
+
+Length-matched subset: 46/105 untranslatables retained (56% dropped, capped at max control anchor length per language). 10-12 language groups after matching.
+
+**Per-word t-test on matched subset:**
+- mBERT L6: Δ=-0.002, p=0.902 (ns) — effect disappears
+- XLM-R L18: Δ=-0.000, p=0.978 (ns) — effect disappears
+- **Llama-3 L1: Δ=-0.051, p=0.005 (**) — effect SURVIVES**
+- **Llama-3 L26: Δ=-0.039, p=0.038 (*) — effect SURVIVES**
+
+Length balance after matching: untr mean_len=7.0, ctrl mean_len=5.0 (still different, p<0.0001). Even with this residual difference, Llama-3 survives.
+
+**Conclusion**: mBERT/XLM-R effects are vulnerable to anchor-length restriction. Llama-3 L1 and L26 survive. Confirms architectural dissociation: encoder flattening is partially anchor-length-driven; decoder flattening is robust.
+
+### Anchor-length per-language full sweep (Llama-3 and Aya)
+
+Full layer-by-layer per-language analysis:
+
+**Llama-3 clean layers** (per-language significant AND length-independent):
+- L1: p<0.001, ρ_len=-0.286, p_len=0.157 ✓
+- L2: p<0.001, ρ_len=-0.319, p_len=0.112 ✓
+- L21-L31: ALL p<0.05 to p<0.0001, ALL ρ_len near 0 (p_len=0.55-0.99 ✓✓✓)
+  - Peak: L26, p<0.0001, ρ_len=+0.002, p_len=0.992 (essentially zero length correlation)
+
+**Aya clean layers**:
+- L7-L8: marginally positive (*), length-independent
+- L29-L30: significantly NEGATIVE (p=0.001, p<0.0001), length-independent
+  - L30: mean_Δ=-0.125 (strongest negative in the dataset)
+
+Key finding: Aya's late output-preparation layers (L29-L30) also show strong flattening despite positive aggregate effect. Both models show late-layer English anchoring.
+
+### Gap 2: XL-WiC downstream evaluation
+
+XL-WiC data extracted from xlwic_datasets.zip. Overlapping languages with our dataset: da (3406 pairs), de (24268), fr (22232), it (592), ja (824), ko (1014), nl (1004). Using 1000 examples max per language.
+
+Evaluation: mBERT cosine similarity between target word representations → threshold 0.5 → binary same-sense/different-sense prediction. Correlate per-language accuracy with per-language mBERT Δ_L.
+
+**XL-WiC results (job 12075066, completed 2026-06-02):**
+
+Per-language mBERT accuracy and AUC on XL-WiC word sense discrimination, correlated with Llama-3 Δ_L at L26:
+
+| lang | acc | AUC | Δ_L(L26) |
+|------|-----|-----|----------|
+| da | 0.556 | 0.678 | −0.018 |
+| de | 0.565 | 0.722 | −0.074 |
+| fr | 0.539 | 0.665 | −0.035 |
+| it | 0.539 | 0.700 | −0.088 |
+| ja | 0.509 | 0.652 | −0.034 |
+| ko | 0.537 | 0.710 | −0.040 |
+| nl | 0.563 | 0.661 | −0.067 |
+
+Spearman ρ(Δ_L, accuracy) = −0.286, p=0.534 (ns)
+Spearman ρ(Δ_L, AUC) = −0.500, p=0.253 (ns)
+
+**Result: null.** Direction is correct (more flattening → lower sense discrimination), AUC correlation is moderate (ρ=−0.50), but n=7 languages is insufficient power (need ρ>0.71 for p<0.05 with n=7). Downstream consequence (Gap 2) remains unconfirmed.
+
+**Paper treatment**: Report XL-WiC as attempted downstream test showing predicted direction (ρ=−0.50 on AUC) but not reaching significance with available language coverage. Note as limitation. Strongest behavioral signal remains MLM anchor rank (mBERT p=0.049, XLM-R p=0.0008).
+
+**XL-WiC word overlap finding:**
+- 9 of our 105 untranslatable words appear as target words in XL-WiC test sets:
+  - German (7): sehnsucht, fernweh, weltschmerz, schadenfreude, fingerspitzengefühl, heimat, maya
+  - Japanese (1): 間 (ma)
+  - Korean (1): 눈치 (nunchi)
+- Within-word WSD accuracy: untranslatable=0.571 (n=21 pairs) vs control=0.636 (n=11 pairs)
+- t=-0.345, p=0.733 — not significant (n=32 pairs total, highly underpowered)
+- Direction correct (untranslatables worse), magnitude consistent with per-language analysis
+- Note: 눈치 gets 0/3 correct (perfect failure), fingerspitzengefühl 3/6
+- Paper treatment: report as pilot showing predicted direction, note insufficient power
+
+**Note on BLEnD**: Downloaded but evaluates Llama-3.1-70B (not our 8B), and uses instruction-following JSON format incompatible with base model. Skip.
+
+**Note on CVQA**: Visual QA, no text-only path. Skip.
+**Note on XNLI**: S3 bucket stale (63 bytes), HF version gated. Skipped per user instruction.
+
+**Probe ablation (CPU, `src/probe_ablation.py`, Llama-3 L26):**
+- Linear probe achieves train acc=1.0 (L26 representations are linearly separable by category)
+- Key result: **ρ(probe_prob, d_en) = −0.223, p=0.002** — probe probability negatively correlates with d_en
+- Higher P(untranslatable) from probe → lower d_en (closer to English anchor)
+- The probe captures the same representational direction as geometric flattening
+- Mechanistic specificity: cultural flattening at output-preparation phase is linearly decodable
+- Full probe-direction ablation on d_en not computable without anchor embeddings in NPZ (future work)
+- Output: `results/probe_ablation.csv`, `results/probe_ablation.png`
+
+**Masked prediction test (submitted as SLURM job after XLM-R re-download):**
+- Script: `src/masked_prediction_test.py`
+- For each word: mask in 3 native sentences, get top-50 MLM predictions, compute mean English Zipf frequency
+- Prediction: untranslatables get more English-like completions when masked
+- Runs mBERT + XLM-R; extends existing MLM anchor rank result
+- SLURM script: `scripts/masked_pred_test.sh`
+
+**Masked prediction test results (job 12075099, completed 2026-06-03, 77 seconds):**
+
+| Model | untr en_pred | ctrl en_pred | t | p | d |
+|-------|-------------|-------------|---|---|---|
+| mBERT | 2.710 | 2.669 | 0.182 | 0.856 | 0.027 |
+| XLM-R | 2.179 | 1.916 | 1.277 | 0.203 | 0.187 |
+
+Both null. mBERT essentially zero effect. XLM-R moderate direction (d=0.187, right direction) but not significant.
+
+Root cause: English Zipf frequency of top-50 predictions is too coarse a metric. Many words with high English Zipf are cross-linguistic (numbers, proper nouns, international vocabulary) and activate for both groups. The metric lacks the specificity of the anchor rank test.
+
+**Decision**: Keep the existing MLM anchor rank result (XLM-R p=0.0008 from `mlm_anchor_test.py`) as the primary behavioral signal. The masked prediction English score is a null; do not include in paper. Output files saved but not used.
+
+**Summary of all behavioral downstream attempts:**
+1. NLI pilot (XLM-R XNLI): null, p=0.246 — reframed as bounded null
+2. MLM anchor rank (mBERT p=0.049, XLM-R p=0.0008): significant, primary behavioral result
+3. XL-WiC per-language correlation: ρ=−0.50 (AUC), p=0.253, n=7 — right direction, underpowered
+4. XL-WiC within-word: acc 0.571 (untr) vs 0.636 (ctrl), p=0.733, n=32 pairs — right direction, underpowered
+5. Masked prediction English score: null (mBERT d=0.027, XLM-R d=0.187)
+
+**Paper treatment**: MLM anchor rank is the behavioral evidence. XL-WiC shows the predicted direction but underpowered. Other attempts are null and should not be in the main paper (mention in limitations at most).
+
+---
+
+## Paper Written (2026-06-02)
+
+`paper/main.tex` + `paper/references.bib` — full draft for BlackboxNLP 2026.
+
+**Additional experiments before writing:**
+
+- **Decoder anchor rank (job 12075371, Llama-3.1-8B):** log P(anchor | prefix) p=0.897 — structural null. Causal LM next-token suppresses all English equally given native context. Behavioral grounding for decoders via surface prediction is not possible; the effect lives in residual stream geometry. This clarifies where flattening does NOT propagate.
+
+- **Probe ablation on Llama-3.1 L26 (CPU, real anchor embeddings):** ρ=−0.254, p=0.0004. Train acc=1.0. Ablation increases flattening (wrong direction): probe captures "control-anchor alignment" not "untranslatable-flattening" — orthogonal subspaces. Key finding: exact-translation alignment and cultural flattening are distinct linear dimensions at L26.
+
+- **XLM-R probe ablation (CPU):** same pattern. ρ=−0.134, p=0.067 (trending). Ablation increases flattening. Consistent across both models.
+
+- **Masked prediction (English Zipf score):** null (mBERT p=0.856). Dropped from paper — too coarse a signal.
+
+**Paper structure (revised per second external review):**
+§1 Intro → §2 Related Work → §3 Method → §4 Results (all 4 models, bipartite Llama-3 primary) → §5 Mechanisms (patching→SAE→probe+orthogonal→LoRA) → §6 Behavioral Evidence (MLM rank→probe correlation→XL-WiC pilot→decoder null→NLI null) → §7 Robustness → §8 Discussion
+
+**Target:** BlackboxNLP 2026 direct submission (July 17, 2026)
+**Evaluator probability:** 80%+ BlackboxNLP, 55-65% EMNLP Findings, 30-35% ACL main
+
+---
+
+## Main-track push, session 1 (2026-06-04) — Tier 0 fixes + statistical-rigor core
+
+Target raised to **EMNLP 2026 main (via ARR)**. Plan in `~/.claude/plans/plan-how-to-get-fluttering-feigenbaum.md`. Working from external review `notes/claude_review_3.md`.
+
+**Tier 0 (correctness/polish) — DONE, paper compiles clean (8pp):**
+- Fixed citations in `references.bib`: Schut→(Gal, Farquhar; ICLR 2025 *Workshop on Building Trust*, not main ICLR); Havaldar→correct order (Rai, Singhal, Liu, Guntuku), removed non-author "Garg", added WASSA pp.202–214 + Best Paper; Jung→(Yoonwon Jung, Aaron S. Cohen, Benjamin K. Bergen); Brinkmann→(Wendler, Bartelt, Mueller); Dumas full author list.
+- Disambiguated Aya-23-8B (Brinkmann's model) vs our Aya **Expanse** 8B in §2.
+- Reconciled counts: dataset = **212** = 105 untr + 83 ctrl (matched n=188) + 8 cultural_noun + 8 english_control + 8 random_baseline. Matched pairs span **28 languages**; full dataset **29** (Amharic via *injera*). Stated decomposition in abstract + §3.
+- Added explicit layer-indexing convention (1-indexed, layer = block output, embedding layer excluded).
+- Reframed "reconciles" → "is consistent with" (×4) for the language-agnostic-middle literature.
+
+**Tier 1a — Held-out probe (`src/probe_heldout.py`, `scripts/probe_heldout.sh`) — DONE:**
+Replaces the train-acc=1.0 red flag. CPU-only on existing embeddings. All 5 models:
+- L26 Llama-3.1: **test acc 0.889 (5-fold stratified), 0.832 (leave-LANGUAGES-out)** vs Hewitt–Liang control 0.510, majority 0.559 → selectivity +0.38. Probe **generalizes to unseen languages** = not memorization.
+- Out-of-fold (non-circular) probe_prob↔d_en: ρ=−0.22, p=0.002 (was in-sample −0.254). Significant in 3/5 models <0.01, marginal (~0.05) for mBERT/XLM-R.
+- Measured probe direction vs control-alignment direction at L26: |cos|=0.11 (**≈84°**) → "orthogonal subspaces" claim now substantiated with a number, qualified as near-orthogonal.
+- Paper §5.3 + abstract + intro updated accordingly.
+
+**Tier 1b — Per-language matched stats (`src/stats_matched.py`, `scripts/stats_matched.sh`) — DONE:**
+New PRIMARY analysis: unit = language (one Δ_L per language), length+frequency caliper matching (|Δlen|≤3, |Δzipf|≤1.0), plus a within-language covariate-adjusted mixed model (strictest control). Key results:
+- **Decoders survive matching** (per-language): Llama-3.1 L1 p=0.039, **L26 Δ=−0.040 p=0.005 d=−0.57**; L6 null. Bipartite profile holds per-language AND confound-matched.
+- **Encoders do NOT survive matching**: mBERT L11 p=0.005→0.094 ns; XLM-R L4 p<0.001→0.74 ns. Largely confound-driven.
+- **Strictest covariate-adjusted mixed model** (honest calibration): output-prep is the most robust locus — Llama-3.1 L26 p=0.047, Aya L30 p=0.014 — but Llama-3 L26 drops to p=0.12 and input-routing L1 is confound-sensitive (Llama-3.1 p=0.084). XLM-R L18 *reverses* to positive (p=0.004) → its raw flattening was entirely confound. Aya L7 middle **anti-flattening** strongly robust (p<1e-5).
+
+**⇒ Calibration finding (matters for claims):** Under the most aggressive confound control the per-layer/per-model significance is at the boundary (p≈0.04–0.12). Output-preparation flattening replicates across Llama-3.1 + Aya; input-routing is more confound-entangled than the current draft implies. §4 ("cleanest result… all 11 layers") needs recalibration to this honest picture — pending decision on framing/boldness.
+
+**Still open (Tier 1/2):** SAE onto Llama-3.1 (Llama-Scope, per-token); recalibrate paper §4/§7 prose; Tier 2 (cultural-fidelity generation, human panel, causal mediation), Tier 2d positioning.
+
+### Session 1 continued — Tier 2a pipeline + positioning
+
+**Tier 2a behavioral pipeline BUILT + validated (the load-bearing main-track experiment):**
+- `src/cultural_fidelity_gen.py` (+ `scripts/cultural_fidelity_gen.sh`): instruct decoder explains each word in its native language (+ English-prompt condition). Generator = **Llama-3.1-8B-Instruct** (the model whose L26 output-prep effect is our robust headline). Smoke test validated: e.g. *cafuné* → culturally specific definition (caressing a loved one's hair), NOT the bare gloss "tenderness". Full run (188×2=376 gens) + Aya-expanse run submitted (jobs 12114516, 12114552).
+- `src/cultural_fidelity_judge.py` (+ `.sh`): scores cultural_fidelity (0–4) + gloss_collapse (0/1) with a strong **different-family** judge to avoid self-preference bias. Judge = **Qwen2.5-32B-Instruct** (downgraded from 72B: ~65GB vs 145GB, fits 1×A100-80GB bf16, no bitsandbytes). Qwen2.5-32B + Aya-expanse-8b downloaded to HF cache.
+- `src/cultural_fidelity_analyze.py`: correlates per-word d_en at output-prep layers with judge fidelity/collapse among untranslatables (partialling length+zipf). Prediction: corr(d_en, fidelity)>0, corr(d_en, collapse)<0. CPU, runs after judge.
+
+**Tier 2d positioning (citations verified via arXiv, NOT invented):**
+- Added `cho2025language` (2510.16565, Cho et al., "Language over Content"), `han2025rethinking` (2510.26024, Han/Agrawal/Briakou, "Surgical Steering" — cultural localization in DEEPER layers), `veselovsky2025localized` (2504.10191, Veselovsky/Wendler/West et al. — cultural knowledge conserved+controllable). Two steering papers find cultural content controllable in deeper layers = **convergent support for our output-prep locus**; new §2 paragraph positions our matched-pair + behavioral-consequence design as the gap they leave. Paper compiles 9pp, 0 undefined cites.
+
+**SAE status (Tier 1):** `sae_llama.py` already targets Llama-Scope (fnlp/Llama3_1-8B-Base-LXR-8x, cached) but on AVERAGED embeddings (review's exact critique); last run (L2) shows L0 sparsity NOT significant (p=0.43) — Gemma finding does not cleanly replicate on Llama. Decision pending: proper per-token SAE at an output-prep layer, or demote SAE to clearly-labeled auxiliary. Do NOT keep leaning on the cross-model Gemma result.
+
+**Next:** judge Llama+Aya generations (Qwen32B) → analyze behavioral correlation → IF positive, build Tier 2c causal-mediation (steer output-prep flattening subspace, behavioral readout, ACME via d_en + orthogonal-direction control). Then Tier 2b human panel materials (subset item sheets from the generations) + SAE decision + length polish (body now 8pp+; appendix excluded).
+
+### Session 1 continued — behavioral consequence: PIVOTAL null (fame-confounded)
+
+Llama-3.1-Instruct generations judged by Qwen2.5-32B (376/376, 100% parse).
+`cultural_fidelity_analyze.py` (native prompt, d_en from Llama-3.1 BASE):
+
+- untranslatable mean fidelity 2.70 vs control 2.52 (Mann-Whitney p=0.010) —
+  untranslatables score HIGHER, the OPPOSITE of a naive flattening prediction.
+- Among untranslatables, corr(d_en, fidelity) at L26 = -0.10 (p=0.30), and
+  corr(d_en, collapse) = +0.16 (p=0.11) — null, and trending against the
+  hypothesis. partial (|len,zipf) also null.
+
+**Interpretation (important for venue):** the cross-sectional correlation is
+dominated by WORD FAME — famous untranslatables (saudade, hygge) are richly
+documented in pretraining, so the instruct model explains them well regardless
+of geometry. Between-word variance = fame, not flattening. So this null does NOT
+cleanly support OR falsify the behavioral hypothesis; it's the wrong test.
+
+**Two fixes launched:**
+1. Geometry mismatch — correlation used BASE Llama-3.1 d_en but generations are
+   from INSTRUCT. Added `llama31i` to extract_embeddings.py; submitted instruct
+   d_en extraction (job 12114724) to redo the correlation with matched geometry.
+2. The RIGHT test is within-word steering (controls fame): causal_mediation.py
+   steer-gen, smoke test submitted (12114728). anti/pro-flatten vs random/probe
+   at matched norm; dose-response of Δfidelity on Δd_en. Within-word design
+   removes the fame confound that sinks the correlation.
+
+**Venue implication:** headline GEOMETRIC finding (output-prep flattening,
+confound-robust) is solid → Findings-grade secure. MAIN track hinges on the
+behavioral/causal consequence: if the within-word mediation shows anti_flatten
+raises fidelity (and random/probe don't), main-track behavioral claim is alive;
+if mediation also nulls, fall back to an honest "geometric effect, no
+demonstrated free-generation behavioral consequence" framing (Findings/BlackboxNLP).
+
+Also submitted per-token Llama-Scope SAE @ L26 (12114699) — Llama-Scope has an
+L26R SAE = exactly our output-prep layer; replaces the averaged-embedding Gemma
+proof-of-concept. Decision rule: replicates → promote on main model + drop Gemma;
+nulls → drop SAE entirely (don't keep Gemma fig-leaf), reclaim a page.
+
+### Session 1 continued — steering = real behavioral consequence; SAE debugged
+
+**THE behavioral consequence (within-word steering, fame-controlled):**
+Steering the output-prep flattening axis during generation FLIPS the response
+language. madrugada (es), smoke n=4 at alpha=0.04:
+  baseline P(native)=0.00 (English) -> anti_flatten P(native)=0.75 (Spanish);
+  random (matched norm) P(native)=0.00 (no change); pro_flatten stays English.
+Steering AWAY from the English anchor causally makes the model render the
+concept in its native language. This is within-word (fame fully controlled) and
+specific (random does nothing). Added langdetect; response-language is now the
+headline behavioral outcome (automatic). alpha<=0.04 stays coherent; 0.08 breaks.
+Full run (60 words, alphas 0/.02/.04, FIXED orthogonal probe control) = job 12114798.
+Fixed a bug: the "probe" specificity control was computed as word-vs-anchor (= the
+anchor axis); now it's the untranslatable-vs-control category axis orthogonalized
+against the anchor direction (true ~84-deg specificity control).
+
+**Cross-sectional geometry<->fidelity correlation = invalid (confounded):**
+Llama-3.1 null with BOTH base and instruct geometry (L26 rho=-0.12, p=0.21).
+Aya SIGNIFICANT but REVERSE (L26 rho=-0.28, p=0.004 — low d_en -> HIGH fidelity).
+Inconsistent across models => dominated by word fame/familiarity, not a causal
+flattening->behavior path. Report as confounded/null; the steering result is the
+valid behavioral test.
+
+**SAE per-token @ L26 debugged (2 bugs):** (1) get_feature_activations used
+x/norm_factor but Llama-Scope norm_activation='dataset-wise' needs
+x/norm_factor*sqrt(d_model) — fixed in sae_llama.py (L0 0 -> ~22). (2) hook_point
+'blocks.26.hook_resid_post' = HF hidden_states[27], not [26] — fixed in
+sae_pertoken.py (= our "L27", output-prep zone). Rerun = job 12114823.
+Decision rule unchanged: replicates (untr sparser/higher Jaccard) -> promote on
+main model + drop Gemma; nulls -> drop SAE.
+
+### Session continued (2026-06-07) — mediation fidelity outcome + paper integration
+
+Full steering mediation analyzed (judge 12151997, 540/540). TWO outcomes:
+- **Outcome 1 (language, CLEAN):** anti_flatten α=0.04 → P(native) 0.00→0.42 (12/21 langs);
+  pro_flatten/random/orthogonal-probe all 0.00. Specific to the anchor/flattening axis.
+- **Outcome 2 (judged cultural fidelity):** anti_flatten Δfidelity −0.58, pro_flatten −0.24,
+  random −0.03, probe −0.07. So steering does NOT improve fidelity (both directions degrade
+  fluency). BUT anti_flatten changes fidelity far more than matched-norm controls → confirms
+  the axis is behaviorally potent/specific. corr(Δd_en,Δfidelity)=−0.40 for anti (i.e. the
+  hoped "less flattening→more faithful" is NOT supported).
+
+**Decision:** behavioral consequence = causal control of OUTPUT LANGUAGE (clean, within-word,
+fame-controlled, specific). NOT a task-harm/fidelity-gain result. Honest distinction for
+main-track: strong mechanistic-behavioral link, not "flattening causes human-unlike task errors."
+Paper now reports fidelity only as a specificity datapoint (axis potent vs controls), explicitly
+not as improvement.
+
+**Paper fully integrated (compiles, 0 undefined cites):** abstract+intro feature causal steering
+(4th contribution); §5.5 NEW causal-steering subsection (replaced dropped SAE); §6 leads with
+steering, reports cross-sectional fidelity as fame-confounded null (Llama null, Aya reverse);
+§5.4 "four converging lines" with steering capstone; limitations honest (SAE dropped w/ negative
+result, behavioral=language-control not task-harm, steering threshold-like/partial).
+
+**Remaining:** trim body to 8pp (currently ~10pp incl. appendix); optionally regenerate headline
+ΔL figure on Llama-3.1 (probe/steering model). Human panel sheets ready to send (data/human_annotation/).
+
+### Session (2026-06-07) — closed feedback.csv + instructor_feedback gaps (DO bucket)
+
+Triaged all classmate (feedback.csv) + advisor (instructor_feedback.txt) suggestions.
+DONE (writing on already-run experiments, verified from result files):
+- **Cross-lingual non-English anchors** (Coulson Rich + Review1 G5): from anchor_lang_*.csv —
+  Llama-3 untranslatables sit closer to nearest non-English equivalent than to English anchor
+  (mean d_en/d_nonEN=1.71, 94% of pairs EN-farther, 14/14 words). Added §7 "Is the pivot
+  English-specific?": recast as high-resource concept region (one pole=English), ties to Brinkmann;
+  steering confirms English-anchor axis specifically gates EN-vs-native. (XLM-R 1.29, mBERT 1.27.)
+- **Polysemy confound** (Review2 lexical): untr anchors fewer WordNet senses (3.8 vs 4.6, p=0.005);
+  decoder flattening survives controlling polysemy+length+freq (Llama-3 L1 β=−0.040 p=0.052),
+  encoder doesn't (mBERT p=0.65). Added to §7 confounds.
+- **Advisor #4 "measure understanding?"**: added §3.2 "What Δ_L does and does not measure" —
+  geometry + causal behavioral readout (output language), NOT comprehension; human grounding = open gap.
+- **Future work noted**: attention-head-resolved analysis (Myles Barney), multi-word/phrasal
+  untranslatables (Angel Crawford); human panel "in progress".
+IGNORED (justified): all "scale down / drop layer analysis" remove-column suggestions (Olmo, Howe,
+Orten, Crawford, Wilson, Lewis) — breadth + layer profile are now core strengths for main track.
+Already handled: Olmo (operationalization), Howe (exposure), Browne/Lewis (Δ design), Orten (SAE ran),
+Wilson (strong LLMs: Llama-3/Aya/Llama-3.1 + Qwen-32B judge), advisor #1-3.
+
+Paper compiles 0 undefined cites; total 10pp (body grew with §7 additions — final 8pp body trim pending).
+
+### Session (2026-06-07) — 8-page body trim complete
+Compressed to fit the ACL/EMNLP 8-page body limit (body intro→conclusion now p1–8;
+refs+appendix p9; 9pp total, 0 undefined cites/refs). Cuts (no substance lost):
+activation-patching number dump; merged 4 secondary robustness checks (anchor
+sensitivity/sentence-var/data-size/typology) into one line; tightened §2 Havaldar
+(numbers already in §7), §4.1 layer paragraphs, §5.5 fidelity, §8 discussion
+(merged orthogonal+training-regime; compressed "Why the U-shape"). Dropped the LoRA
+figure (result fully in text; steering is now the headline causal evidence; saved ~1pp).
+Also fixed a stale "perfectly linearly separable (train acc=1.0)" line still in the
+Conclusion → held-out framing + steering capstone. Paper is submission-shape.
+
+### Session (2026-06-07) — acted on 4th review (claude web, full PDF)
+Verdict: revisions moved paper from "workshop tier" to credible MAIN-TRACK submission /
+secure Findings floor. Praised: confound analysis as spine (self-falsifying), held-out probe,
+specificity-controlled causal steering, honest negatives (SAE drop, confounded fidelity null),
+clean Tier-0. Remaining ceiling item = human grounding + the "cultural vs language-selection"
+seam (steering controls rendering-language, not yet a human-validated comprehension harm).
+
+Actioned:
+- Fixed Fig.1 caption "26 language groups" -> "28 languages" (verified: 28 langs have both
+  categories in Llama-3 d_en; regenerated stats figure). Now consistent with abstract/§3.
+- Citation check: reviewer claimed Han et al. 2510.26024 is "ACL 2025 long 2025.acl-long.919."
+  VERIFIED FALSE — arXiv 2510 = Oct 29 2025, paper is "Under review." Kept as preprint (correct);
+  did NOT introduce the venue error. Veselovsky 2504.10191 also correctly left as preprint.
+- Paper still compiles 9pp (body p1-8), 0 undefined cites/refs.
+
+Tier-changer (reviewer + my agreement, EXTERNAL): run the native-speaker panel on UNSTEERED
+(α=0) native-language explanations and correlate per-word ∆L with HUMAN-rated fidelity
+within-word/within-language — sidesteps fame (within-word) and fluency (α=0) confounds.
+NOTE: data/human_annotation/ sheets already rate exactly these α=0 native generations, so the
+built materials directly enable this analysis once speakers return ratings.
+
+### Guardrails for the remaining path (from reviewer, 2026-06-07) — DO NOT lose these
+
+1. **Human-grounding analysis = α=0 ONLY.** When the native-speaker ratings return, the clean
+   tier-changing claim is: per-word ∆L ↔ HUMAN-rated cultural fidelity on the UNSTEERED (α=0)
+   native-language explanations, within-word/within-language. This sidesteps fame (within-word)
+   AND fluency (α=0 = fluent). **Do NOT also rate steered (α>0) outputs for fidelity in the same
+   push** — steered generations reintroduce the exact fluency confound we spent two revisions
+   excluding. Keep α=0 human-fidelity and steering-language-switch as SEPARATE claims. The
+   data/human_annotation/ sheets already rate α=0 native generations, so the analysis is ready.
+
+2. **Camera-ready framing fence.** The load-bearing sentence is §3.2 "What ∆L does and does not
+   measure." Keep it standing, and keep the steering claim pinned to "renders in English or its
+   own language" (NOT a comprehension/understanding claim). The abstract's "trainable, causally
+   steerable locus of cultural semantic distortion" is defensible only as shorthand while that
+   fence holds; resist prose-tightening that inflates it. IF the α=0 human-fidelity correlation
+   lands, the stronger phrasing becomes earned and the fence can relax — not before.
+
+Citation discipline (reaffirmed): reviewer notes are hypotheses, not verdicts; venue claims get
+checked against the primary record before touching .bib. Undersold preprint = cosmetic; fabricated
+venue = the integrity failure the audit exists to prevent → preprint is the safe default when unsure.
+(Han 2510.26024 confirmed "under review"; left as preprint.)
+
+### Session (2026-06-07) — presentation pass (paper-notes batch + reviewer triage)
+New title: "Lost in Translation, or Lost in the Model? Cultural Flattening in
+Multilingual LLMs is Phase-Specific and Causally Steerable".
+DONE: (1) Steering dose-response FIGURE (src/plot_steering.py -> results/steering_dose_response.png,
+added to §5.5) — the headline result now has a visual. (2) §7.1 matched-results TABLE (Table 1 now)
+bolding what survives; removed old FDR descriptive table. (3) FULL word list appendix (29 langs,
+non-Latin transliterated via unidecode, *=transliterated, native forms in release). (4) Cassin
+Dictionary of Untranslatables cited at operationalization. (5) Comprehensive cite+define pass:
+added Llama-3 (Grattafiori), Aya Expanse (Dang), Qwen2.5 judge (Yang), NRC (Mohammad&Turney),
+Hewitt-Liang, WALS, Benjamini-Hochberg, logit-lens (nostalgebraist), WordNet (Fellbaum), XNLI
+(Conneau2018), BLEnD (Myung), XL-WiC(Raganato) inline, langdetect footnote — 28 refs, 0 undefined;
+defined MLM, DBS, BH FDR, bipartite, Zipf, selectivity, Hewitt-Liang inline. (6) Abstract trimmed.
+(7) Model-usage-by-analysis sentence (base for geometry, Instruct for generation). (8) Re-trimmed
+body to 8pp (intro p1 -> conclusion p8; refs+appendix p9-10) — cut redundant probe-corr paragraph,
+compressed §2/§5.5/§7.1/discussion, shrank figures. Dataset link kept as [anonymized-for-review].
+Compiles clean. Verification-claim wording: "checked against Wiktionary and WordNet glosses" + full
+list now auditable in appendix (still worth user confirming the exact procedure matches).
+
+### Session (2026-06-07) — untranslatability claim reframed (integrity)
+Full word list (now printed in appendix) is auditable; ~10 untranslatables have a single-word
+anchor that is arguably an exact equivalent (душа->soul, kader->fate, munay->love, àṣà->tradition,
+maya->illusion, madrugada->predawn, průser->trouble, простор->vastness, passeggiata->promenade,
+flâner->saunter). Rather than drop words, reframed the CLAIM to the scholarly definition
+(Cassin/Lomas): untranslatables "lack a single-word English equivalent CAPTURING THEIR CULTURALLY
+SPECIFIC SENSE" (anchor = approximate gloss, not exact equivalent). Changed all 4 sites (§1, §2,
+§3.1 formal def, appendix). Removed overclaim "no single-word English equivalent" / "no English
+equivalent" (0 remaining). Compiles, body still p1-8. (madrugada remains the weakest even under the
+lenient reading — note for possible future pruning, but acceptable as-is.)
+
+## 2026-06-09 — Single-source-of-truth paper macros (advisor's "every quantity from code" exercise)
+- NEW `src/build_paper_macros.py`: reads the committed experiment artifacts in
+  results/ (CSVs + mediation JSONL) and emits the SSOT `results/paper_values.json`,
+  `paper/macros.tex` (\val... newcommands), and the auto-generated table bodies
+  `paper/tab_layerstats_{mbert,xlmr,llama3,aya}.tex` + `tab_matched.tex`.
+- Makefile now regenerates these from results/ before every pdflatex, so a stale
+  or hand-edited number cannot survive a build. main.tex `\input{macros}` + the
+  three appendix per-layer tables and the matched table are now `\input` of
+  generated files (≈340 hand-typed numbers removed; exact dump of stats_fdr_corrected.csv).
+- 52 \val macros wired into prose/abstract/captions; build clean, 12 pp, 0 undefined.
+- DRIFT the audit caught (prose had drifted from its own CSV-derived appendix; CORRECTED to source):
+  * §4.1 Llama-3 output-prep peak: was Δ=-0.050, d=-0.49 → now Δ=-0.048, d=-0.46 (L27).
+  * §4.3 Aya: L29 Δ -0.077→-0.094; L30 Δ -0.125→-0.129.
+  * §5.5 LoRA: Llama L1-3 mean change -0.001→+0.004; L21-31 +0.023→+0.022;
+    Aya L30 -0.125→-0.123 base, →-0.001→-0.008 after LoRA, change +0.124→+0.116;
+    Aya concept +0.033→+0.034.
+- DRIFT NOT auto-fixed — needs decision: the subword-fragmentation correlation cited
+  as ρ=-0.639, p=0.047 (§2 and §7) DOES NOT reproduce from subword_coverage.csv.
+  The committed data gives Spearman ρ=-0.427, p=0.219 (NOT significant; subword_coverage.py's
+  own logic would print "No significant correlation"). Macro \valsubwordRho/\valsubwordP
+  hold the true values but are NOT wired into the prose (wiring a non-sig value into a
+  sentence asserting significance would author a contradiction). OPTIONS: (a) re-run the
+  experiment to find why the old run gave -0.639 (n/anchor-set change?), (b) drop/soften the
+  claim to the reproducible ρ=-0.43 (ns), (c) locate the original run's data. Left literal for now.
+- Coverage gap (numbers not yet macro-ized, low risk, can extend): ρ_len per-layer (§4.1),
+  freq 4.38/3.63, anchor-length 3.9 chars, masked anchor-rank medians (§6), DBS (§7.x),
+  surprisal CV 4-9%, concreteness/polysemy p, XL-WiC/NLI nulls, probe |cos|=0.11/84°.
+
+## 2026-06-09 (cont.) — SSOT coverage extended to the remaining numbers
+- Builder now also sources (facts_lexical, facts_behavioral): anchor Zipf freq
+  (3.63 vs 4.38, t-test p<0.0001), anchor-length per-lang diff (3.8 chars),
+  WordNet polysemy (3.8 vs 4.6), Havaldar DBS (0.022 vs 0.156, p=0.51),
+  XL-WiC (ρ=-0.50, p=0.25, n=7), NLI P(ent) 0.36–0.38 (p=0.25),
+  decoder next-token null (p=0.897), per-token SAE L0 (p=0.016). Original tests
+  identified as Welch t-tests (ttest_ind) — reproduce the prose p-values exactly.
+- SUBWORD MYSTERY SOLVED: ρ=-0.639, p=0.047 reproduces EXACTLY — it is Pearson r,
+  not Spearman (subword_coverage.py computes both; paper mislabeled it "ρ"). Builder
+  now uses pearsonr; prose corrected to "r=-0.639 (Pearson)". No re-run needed.
+- 76 \val macros now in main.tex, 0 undefined; full `make distclean && make all`
+  regenerates everything from results/ and compiles clean (12 pp). Fixed Makefile
+  PYTHON path bug (.venv relative to repo root after cd ..).
+- Minor drift corrected: anchor-length 3.9→3.8 chars; polysemy p 0.005→0.023 (t-test;
+  still significant, means unchanged).
+- STILL NOT sourced (flagged, left literal — could not reproduce from committed CSVs):
+  * §6 masked anchor-rank MEDIANS: prose 17,405/11,714 (mBERT), 17,057/9,570 (XLM-R)
+    do NOT reproduce; masked_pred_test_*.csv gives medians 7,311/4,942 and 14,651/4,536
+    (p's roughly match, so same data, stale prose medians). NEEDS the user to confirm/refresh.
+  * §4.1 L26 ρ_len=+0.002 (recompute gives +0.17) and §4.2 XLM-R ρ_len=-0.496
+    (gives -0.21 at L12) — layer-sensitive, don't reproduce at obvious layers.
+    (§4.1 Llama-L1 ρ_len=-0.29 and §4.2 mBERT ρ=-0.665/p=0.003 DO reproduce as Spearman.)
+  * §7 concreteness p=0.41 — untranslatable anchors absent from Brysbaert norms (NaN);
+    can't recompute the category contrast.
+  * probe |cos|=0.11 / 84° angle and the ablation triple (-0.053→-0.062, +0.009/+0.0004),
+    β_cat regression — need L26 embeddings/probe weights, not in committed CSVs.
+
+## 2026-06-09 (cont.) — Summary-emission pattern; probe-ablation sourced
+- ADOPTED the durable SSOT pattern: each analysis script emits results/<name>_summary.json
+  of the exact scalars it reports; build_paper_macros.py READS those (no re-derivation),
+  eliminating the "guess the test/layer/aggregation" drift that bit anchorRatio/subword.
+- probe_ablation.py patched to (a) compute |cos|/angle between probe direction and the
+  exact-translation alignment direction, (b) emit results/probe_ablation_summary.json.
+  Re-ran on cached Llama-3.1-8B-Instruct L26 embeddings (CPU, no GPU). Results:
+  |cos|=0.104, angle=84.0 deg (prose 0.11/84 ✓); ablation d_en shift untr +0.0006 / ctrl
+  +0.0086 (prose +0.0004/+0.009 ✓). Wired \valprobeAngle (abstract+contributions+§5.4),
+  \valprobeCos, \valablCtrlShift, \valablUntrShift.
+- DRIFT corrected: §5.4 ablation Δ_L levels were -0.053→-0.062; reproduced on the
+  Llama-3.1-Instruct embeddings = -0.034→-0.042 (the change -0.008 and the d_en shifts
+  match; the old levels look like a base-Llama run). Prose now uses \valablDLbefore/after.
+- 83 macros, 0 undefined, 12 pp.
+- REMAINING (same CPU pattern, not yet done): (i) masked anchor-rank medians — recompute
+  from masked_pred_test_*.csv changes headline 17,405→7,311; needs user OK on the run;
+  (ii) per-layer ρ_len (patch freq_confound/lexical_confounds to emit per-layer corr);
+  (iii) concreteness contrast + β_cat regression (patch lexical_confounds to emit on the
+  in-norms subset).
+
+## 2026-06-09 (cont.) — concreteness, masked-rank sourced; rho_len/beta_cat flagged
+- lexical_confounds.py patched to emit results/lexical_confounds_summary.json. Re-ran (CPU).
+  Concreteness contrast reproduces EXACTLY: p=0.41 (mBERT). Wired \valconcreteP.
+- masked anchor-rank: sourced from committed masked_pred_test_*.csv (medians + two-sided
+  Mann-Whitney). HEADLINE NUMBERS CHANGED to match the committed artifact:
+    mBERT  untr median 17,405 -> 7,311 ; ctrl 11,714 -> 4,942 ; p 0.049 -> 0.043
+    XLM-R  untr 17,057 -> 14,651 ; ctrl 9,570 -> 4,536 ; p 0.0008 -> <0.0001
+  Direction and significance UNCHANGED (untranslatable anchors rank worse). The old prose
+  medians were ~2x larger — a stale run. If a better MLM run exists, drop the CSV in and
+  `make` updates. Now \valmaskRank*.
+- 90 macros, 0 undefined, 12 pp.
+- STILL FLAGGED (left literal — narrative-bearing, do NOT auto-change):
+  * §7 beta_cat = -0.040, p=0.052 (Llama L1) / p=0.65 (mBERT): a LANGUAGE-DUMMY FE model
+    not implemented in lexical_confounds.py (its section C is cross-language OLS, giving
+    Llama -0.028/p=0.37, mBERT +0.019/p=0.22 — different). Needs the original FE script.
+  * rho_len anchor-length correlations: §4.1 Llama-L1 (-0.29) and §4.2 mBERT (-0.665, p=0.003)
+    REPRODUCE (Spearman); §4.1 L26 (+0.002, recompute +0.17) and §4.2 XLM-R (-0.496,
+    recompute -0.21 at L12) DO NOT — and they support the "length-independent"/"encoder
+    effect is length-driven" claims, so not safe to auto-edit. Needs original layer/method.
+- LONG TAIL not yet in SSOT (lower-traffic literals): §5.1 patching 0.518/0.545 & Aya
+  0.522/0.580; §7 alt-anchor r=0.54/0.69, pretraining r=-0.14/p=0.59, WALS p>0.24,
+  Aya tokenizer 1.92 pieces, surprisal CV 4-9%, monolingual 7/10, NRC DBS gradient.
+
+## 2026-06-09 (cont.) — Remaining numbers sourced; SSOT essentially complete
+- NEW src/anchor_length_corr.py: emits results/anchor_length_corr_summary.json with
+  per-(model,layer) per-language Spearman of Delta_L vs anchor-length diff (CPU, reads
+  d_en CSVs). Builder facts_anchor_length_corr reads it.
+- rho_len sourced/corrected:
+  * Llama L1: rho=-0.29, p=0.221 (prose had -0.29/0.16 — rho ok, p corrected).
+  * Llama L26: prose said +0.002 ("independent of length"); reproduces as +0.17, p=0.478
+    (still ns) — prose corrected to "no significant anchor-length correlation, rho=0.17".
+  * mBERT L6: rho=-0.65, p=0.003 (prose -0.665/0.003 ✓).
+  * XLM-R: prose -0.496/0.010 (sig) does NOT reproduce at any layer (max -0.40 at L1);
+    at L6 rho=-0.33, p=0.16 (ns). §4.2 rephrased: mBERT significant, XLM-R same-signed but
+    weaker/ns. Conclusion unchanged — §7.1 matched analysis is the rigorous confound control.
+- (Parallel work, user) facts_masked + facts_lexical_summary: masked anchor-rank medians now
+  sourced from masked_pred_test_*.csv (mBERT 7,311 vs 4,942; prose had stale 17,405/11,714),
+  concreteness p=0.41 sourced from lexical_confounds_summary.json. Both wired.
+- Makefile prereqs now include results/*_summary.json so macros rebuild when a summary changes.
+- Final: 98 macros, 97 used (matchedNlang spare), 0 undefined; make distclean && make all clean, 12 pp.
+- STILL LITERAL / flagged (1 item): beta_cat polysemy-controlled regression (§7, -0.040/p=0.052,
+  mBERT p=0.65). lexical_confounds_summary.json gives cat_coef=-0.028/p=0.37 (llama3) and
+  +0.019/p=0.22 (mbert) — different regression spec, doesn't reproduce the prose. Left literal;
+  the reproduced version would make the Llama polysemy-controlled effect ns (p=0.37 vs 0.052),
+  so this needs the original regression spec confirmed before wiring. NOTE: this is the one
+  number where sourcing would weaken a claim — worth resolving deliberately.
+
+## 2026-06-09 (cont.) — beta_cat spec recovered; SSOT complete
+- Reverse-engineered the §7 polysemy-controlled regression. The reported
+  beta_cat is a LANGUAGE FIXED-EFFECTS OLS with CLUSTER-ROBUST SEs (clustered by
+  language), covariates length+freq+polysemy (no concreteness):
+    d_en ~ is_untr + anchor_length + anchor_freq + anchor_n_synsets + C(lang)
+    .fit(cov_type="cluster", cov_kwds={"groups": lang})
+  Reproduces EXACTLY: Llama-3 L1 beta=-0.0401, p=0.0519 (prose -0.040/0.052);
+  mBERT L6 beta=+0.0064, p=0.6515 (prose p=0.65). The earlier mismatch was spec:
+  the script's analysis-C was cross-language (no FE), nonrobust, +concreteness.
+- Patched lexical_confounds.py to also emit cat_coef_fe/cat_p_fe; builder wires
+  \valbetaCatLlama / \valbetaCatLlamaP / \valbetaCatMbertP. The claim is confirmed,
+  not weakened (the polysemy-controlled decoder effect is borderline-sig as stated).
+- FINAL STATE: 101 macros, 100 used (matchedNlang spare), 0 undefined. Every numeric
+  quantity in the paper now traces to a committed artifact via build_paper_macros.py;
+  make distclean && make all regenerates all macros + tables from results/ and compiles
+  clean (12 pp). The SSOT-from-code exercise is complete.
+- Net drift corrected during the whole exercise (all prose now matches source):
+  Llama peak d -0.49→-0.46; Aya L29/L30 deltas; LoRA Llama L1-3 sign + Aya L30 levels;
+  anchor-len 3.9→3.8; polysemy p; ablation Δ_L levels; rho_len L26 (+0.002→+0.17) and
+  XLM-R (-0.496→-0.33, ns); masked-rank medians (17,405→7,311). Two were false alarms
+  (subword r=Pearson not Spearman; beta_cat = FE+cluster spec) that reproduce exactly.
+
+## 2026-06-09 (cont.) — masked-rank RESOLVED (was my error, not drift)
+- Tracked it down via logs/mlm_anchor_test_12014906.out, which prints:
+    rank_anchor: untr=17405.4 ctrl=11714.3 p=0.0493   (mBERT)
+    rank_anchor: untr=17056.5 ctrl=9570.1  p=0.0008    (XLM-R)
+- Two findings: (1) the prose values are MEANS, not medians — the word "median" was a
+  mislabel; (2) they come from mlm_anchor_test_*.csv (the reported run), NOT the newer
+  masked_pred_test_*.csv I had wrongly pointed the builder at.
+- FIX: facts_masked now reads mlm_anchor_test_*.csv, MEAN rank_anchor + Welch t-test.
+  Reproduces 17,405/11,714 (p=0.0493) and 17,057/9,570 (p=0.0008) EXACTLY. Prose wording
+  corrected "median"->"mean"; numbers unchanged from the original (correct) draft.
+- LESSON: the earlier "headline drift 17,405->7,311" entry was WRONG — there was no drift;
+  I had used the wrong CSV + wrong statistic. The committed mlm_anchor_test data was right.
+- 101 macros, 0 undefined, 12 pp.
+
+## 2026-06-09 (cont.) — tail closed; word list generated; final status
+- Sourced the reproducible tail (all verified exact): patching 0.518/0.545 & 0.522/0.580
+  (patch_effects), majority baseline 0.559 (=105/188), pretraining r=-0.14/p=0.59
+  (training_data_corr), WALS min p=0.52 (typology), XLM-R L18 reversal beta=+0.019/p=0.004
+  (stats_matched). [Note: rho_len and beta_cat were ALREADY sourced in earlier work via
+  facts_anchor_length_corr / lexical_confounds C(lang) FE model.]
+- WORD LIST now generated from data/words.csv -> paper/wordlist_gen.tex (transliterates
+  non-T1 chars, i.e. codepoint>U+017F, with *). Reproduces the hand-inlined list EXACTLY,
+  including Japanese/Russian/Korean/Yoruba transliterations. main.tex now \input{wordlist_gen}.
+- FULL `make distclean && make all` regenerates 111 macros + 3 appendix tables + matched
+  table + word list from results/ & data/, compiles clean (12 pp, 0 undefined).
+- FINAL RESIDUAL (5 ours-quantities still literal — don't reproduce from committed artifacts
+  with the obvious method; need their producing script patched to emit a summary):
+    * §5.2 judge fidelity deltas -0.58 / -0.03 / -0.07 (cultural_judge_mediation lacks a
+      steer-mode column; needs cultural_fidelity_analyze.py to emit).
+    * §6 cross-sectional fidelity rho -0.12/p=0.21 (Llama) & -0.28/p=0.004 (Aya): my join
+      gives -0.03; analyze script uses a different aggregation. (Reported NULL either way.)
+    * §7 alt-anchor robustness r=0.54/0.69: anchor_sensitivity, different correlation method
+      (my per-word Pearson gives 0.30/0.37).
+    * §7 Aya tokenizer 1.92 pieces/anchor: needs Aya tokenizer recompute (not in a CSV).
+    * §7 NRC DBS gradient 0.098<0.124<0.146: needs havaldar DBS recompute.
+  Correctly literal (NOT sourced on purpose): Jung AUC=0.81 (their paper), in-sample acc=1.0,
+  caliper |Dzipf|<=1.0 (chosen parameter), p-threshold descriptors (q<0.05 etc.).
+- ANSWER to "is every quantity sourced?": every quantity that reproduces from a committed
+  artifact is now SSOT-sourced (~111 macros + generated tables + generated word list). The
+  5 residual secondary numbers need a summary-emission patch to their producing script.
+
+## 2026-06-09 (cont.) — page-10 line-number fix + SSOT audit guard
+- BUG (page 10): appendix word-list line numbers landed in the gutter, overlapping the
+  left-column text. Cause: the dense per-language list's custom paragraph formatting
+  (\parindent=0 + \hangindent + \parskip + many \par) breaks lineno's two-column
+  side-detection. FIX: wrapped \input{wordlist_gen} in {\nolinenumbers ...}. Verified by
+  rendering pages 2/10/11 (gs): page-2 margins normal; page-10 intro numbers back in the
+  left margin, word list clean. 12 pp, compiles clean.
+- NEW: `make audit` (build_paper_macros.py --audit) scans main.tex for any decimal literal
+  not wrapped in a \val macro; fails on anything not whitelisted (AUDIT_ALLOWED: thresholds,
+  external Jung AUC=0.81, etc.) or tracked (AUDIT_KNOWN_TODO: the 5 residual unsourced
+  numbers). Makes the SSOT self-policing: a hand-typed number in any future edit fails the
+  guard. Caught \alpha=0.04 / "12/21 languages" still literal -> wired to \valsteerAlpha /
+  \valnativeLangsSwitched/Tested. `make audit` now exits 0.
+- STATE: every decimal in main.tex is a \val macro, whitelisted, or a tracked known-TODO.
+  Build = 111 macros + 3 appendix tables + matched table + word list, all generated from
+  results/ & data/ by `make`; `make audit` enforces no regressions.
+
+## 2026-06-26 — author ownership reset + abstract/outline rewrite (Isaac at the head)
+- META: adopted an AI-collaboration mantra (with advisor): "I will not delegate thinking,
+  problem solving, or decision making; I form my own opinion first; I co-build tools."
+  Going forward I (Isaac) drive decisions; AI reacts. Two paper rules: I write the abstract
+  and outline myself; every paper must propose a solution, not just diagnose.
+- COURSE-CORRECTION: a session started on src/feasibility.py (the old mBERT d_en pilot) and
+  drifted into AI-led metric-renaming + a native-tag probe (src/intervention.py,
+  results/intervention_native_tag.npz). Realized that was a STALE base — the live paper is the
+  BlackboxNLP'26 Llama/Aya/steering paper (paper/main.tex). Set those pilot artifacts aside
+  (not deleted, not built on). Lesson: verify against the current paper before building.
+- CONSTRUCTIVE ELEMENT already largely present: the paper is subtitled "...Causally Steerable"
+  and ships two interventions — inference-time activation steering (anti_flatten flips output
+  language, native rate 0.00->0.42) and native-text LoRA (reduces output-prep flattening). So
+  "propose a solution" is mostly met. Open constructive *extensions* (my call, later): a
+  cheaper deployable remedy needing no internal-activation access; downstream validation (does
+  reducing flattening help on BLEnD-style cultural reasoning); native-speaker grounding.
+- ABSTRACT: I wrote a new abstract + outline myself, then iterated with AI as critic. Fixed
+  accuracy issues it flagged: scoped the robust effect to *decoders* (encoder effects are
+  confound-driven; mBERT/XLM-R are encoders, not decoders); 105 untr / 83 ctrl / 28 langs
+  (not 134); dropped the unproven "loses understanding" claim (geometry, not understanding);
+  attributed the U-shape to decoders only. Folded back in: the matched-pair paradox
+  (untranslatables MORE anchored than exact-translation controls), steering specificity
+  controls, convergent localization (patching / probe 0.889 @ 84deg / LoRA), the "trainable"
+  remediation angle, and key numbers. Removed em dashes. New abstract wired to existing \val
+  macros (nUntr, nCtrl, nLangCore, llamaMatchedD, probeAccStrat, nativeRate*), so `make audit`
+  still passes.
+- OUTLINE / STRUCTURE: reorganized main.tex to my outline. Method -> Methodology. Created a
+  single Results section containing Layer-Phase Profile, Mechanisms, Behavioral Evidence, and
+  Robustness as *subsections* (previously top-level sections); their former subsections
+  (Llama/encoder/Aya; patching/steering/probe/LoRA; matched analysis) demoted to
+  subsubsections. All \label cross-refs (sec:steering, sec:matched, etc.) survived; no
+  undefined refs. `make audit` OK, `make` OK (12 pp, exit 0).
+- TODO (in progress this session): rename Δ_L to something self-evident/self-descriptive
+  (deliberate SSOT refactor — threads build_paper_macros.py, every table, figures, main.tex).
+  Naming principle established: name what's *measured*, not the operation ("delta" names the
+  operation); keep evocative phenomenon words ("flattening") for prose, not variables.
+- BLEnD DOWNSTREAM EXPERIMENT (the highest-value constructive extension per claude_review_3):
+  decided to actually run it, not just list as future work. Two arms:
+  * (B) causal: Llama-3.1-8B-Instruct on BLEnD short-answer QA, all 16 cultures, ENGLISH
+    prompts, baseline vs anti_flatten steering at L21-31 (alphas 0.04, 0.08) + random@0.04
+    specificity control. Scored by soft-exact-match against BLEnD human annotations, accepting
+    BOTH native and English gold answers (so the steering's EN->native flip isn't penalized).
+    Headline = per-country baseline->steered accuracy DELTA (scorer cancels on the delta).
+  * (A) correlational: per-language Δ_L (L26) vs baseline BLEnD accuracy; overlap n=5
+    (ar, el, es, id, ko -- am/Amharic drops, no paired controls in the Llama d_en run).
+  * KEY REALIZATION: the steering axis is a single GLOBAL per-layer direction (dirs[l], from
+    compute_directions over the untranslatable set), NOT per-language -- so it applies to all
+    16 BLEnD cultures; no per-language directions to compute. Widened the causal arm to the
+    full benchmark.
+  * DESIGN NOTE: short-answer (not MC) chosen because the steering's known effect is a LANGUAGE
+    flip; MC letter-answers would be blind to it. English prompt so anti_flatten has room to
+    flip toward native. This arm may come back NULL (flip language without improving
+    correctness) -- still a clean result.
+  * Built src/blend_eval.py (reuses make_steer_hooks/compute_directions from causal_mediation)
+    + scripts/blend_eval.sh. Dry-ran data/scoring/Δ_L on login node (caught + fixed a tally
+    dict-key collision on the two anti_flatten alphas). Submitted SLURM job 12426963.
+    Outputs: results/blend_steer_llama31.csv, blend_correlation_llama31.csv, blend_gen_*.jsonl.
+- NEXT: read BLEnD job 12426963 results (does anti_flatten raise accuracy > baseline AND >
+  random? does native_rate rise? correlation sign/strength). Then draft the Methodology spine
+  in my own voice; fold the BLEnD result into the constructive story (steering -> task-level
+  consequence) if positive, or report the honest null.
+
+---
+
+## 2026-06-26 (cont.): Hostile Reviewer 2 (claude_review_4.md) response
+
+Worked through claude_review_4.md (sharpest of the four reviews; attacks load-bearing claims).
+All concerns now addressed in the paper (builds clean, 12 pp, `make audit` passes).
+
+**#7 Orthogonality null (reviewer's best catch).** Computed the random-pair angle null in
+Llama's 4096-d residual space: random pairs sit at 89.3 deg +/- 0.54, not 90. Observed 84.0 deg
+is 6.7 sigma below orthogonal (p < 1e-5, 2e5 draws) but shares only cos^2 = 1.09% variance.
+So "near-orthogonal = independent" was an overclaim; rewrote to "largely distinct (~1% shared
+variance), reliably below the random baseline." Made reproducible: null computed in
+`probe_ablation.py`, new macros probeNullAngle/probeAngleSigma/probeSharedVar. Net: the null
+*strengthens* the specificity story (99% non-overlap) while being honest about non-independence.
+
+**#6 LoRA disclosure.** Documented the corpus: 636 native sentences (3/word, 30 langs, CLM) for
+the native LoRA, 125 English anchor sentences for the control LoRA; full hyperparams
+(r=8, q/v, 3 ep, lr 2e-4 cosine, bs 4, maxlen 128). Added honest caveat that both corpora are
+small and overlap the measurement sentences -> specificity check, not deployable remedy. New
+macros loraNativeSents/loraCtrlSents from data CSVs.
+
+**#2 Decoder anchor-robustness (the gap that mattered).** The r=0.54/0.69 stability numbers were
+ENCODERS ONLY; the load-bearing decoder case had none. Added `llama31` model key to
+`anchor_sensitivity.py` (base Meta-Llama-3-8B not cached; pointed at cached Llama-3.1-8B), ran at
+L26. Result: r = 0.771 -- HIGHER than both encoders, i.e. stability is greatest exactly where the
+effect is load-bearing. Wired into paper. (First attempt 12438069 died: offline cache miss on
+base model. Fixed -> 12438088.)
+
+**#3 Full alpha sweep.** Original "sweep" was only 2 points (0.02, 0.04) -> "0.04 looks tuned" was
+fair. Widened to 0.01-0.08 (7 values), 60 words. New dose-response (anti_flatten native rate):
+  a=0.01:0.00  0.02:0.00  0.03:0.35  0.04:0.42  0.06:0.35  0.08:0.30
+  pro_flatten & random = 0.00 across the WHOLE grid; probe leaks only at extreme a (0.06:0.02, 0.08:0.08).
+This is a much stronger result than 2 points: genuine threshold (onset 0.03), inverted-U with peak
+at 0.04 (over-steering degrades fluency), and full-grid specificity. Headline 0.00->0.42 @0.04
+reproduces exactly. Updated figure, caption, and the Limitations "threshold-like" sentence to
+"threshold-like and non-monotone."
+
+**Moderate concerns.** (a) Fame->geometry: added that fame correlates with training volume and can
+pull representations toward dominant usage; we control Zipf but it's a proxy, so residual fame
+effects on Delta_L can't be fully excluded. (b) Jung et al.: reframed from "concurrent work" to
+"prior work" throughout (heading, prose, bib note) per advisor call. (c) Family imbalance + (d) DBS
+unfairness: addressed previous round (European skew flagged indicative-not-definitive; DBS reframed
+as complementary granularity, not a deficiency). (e) Construct/power/n=14: new Limitations paragraph
+(no IAA, graded construct, <4 words/lang, 14-word English-specific probe = suggestive).
+
+**Infra win (advisor's "deep queue" maxim).** The wide sweep ran serial (~100 min). Mid-run, added
+`--shard k --n-shards N --resume <jsonl>` to `causal_mediation.py` (directions on full word set,
+generation sliced word-wise; resume skips words with a complete 25-condition set). Killed the serial
+job at 29/60 words (salvaged), launched `scripts/mediation_shard.sh` as an 8-task array on free
+A100s -> remaining 31 words done in ~8 min wall-clock. Merged base + shards -> 1500 rows / 60
+complete words. Future generation sweeps are now a one-line job array.
+
+**STILL PENDING (separate from review_4):** soften the "remedy" framing in Conclusion outlook
+(line ~717 "natural target for remediation ... most promising next step") -- contradicted by the
+BLEnD negative. Flagged to user, not yet edited. Also: BLEnD cleaner-run CSVs (job 12427626)
+written but not yet interpreted (user redirected to review_4). Jung "concurrent->prior" done but
+the literal arXiv date vs our internal timeline is the user's call.
+
+---
+
+## 2026-06-26 (cont.): BLEnD clean read + remedy softening
+
+**BLEnD cleaner run (job 12427626, gen-only steering, alpha 0.01-0.03, 100 q/country x16).**
+The gen-only fix (steer only generated tokens) removed the fluency confound: garble_rate flat at
+~0.02-0.03 across ALL conditions (vs garbling at high alpha in the first run). Clean aggregate:
+  baseline      acc=0.472 native=0.132 english=0.372 garble=0.026
+  anti_flatten  a=.01 acc=0.467 / a=.02 0.459 / a=.03 0.444   (native ~flat 0.13->0.14; english 0.372->0.322)
+  random   a=.01 acc=0.473 (= baseline)
+Paired anti@0.03 - baseline: mean -0.028, 13/16 countries WORSE, 0 improved.
+Correlation arm (n=5 langs ar/el/id/es/ko): delta_l vs baseline acc, weak/null (as before rho~0.10).
+
+VERDICT: clean NEGATIVE for the constructive "de-flattening improves task accuracy" hypothesis.
+With fluency artifact removed, steering away from the English anchor reduces English-anchored
+output but does NOT raise cultural-QA accuracy (small consistent decrease, tracks just below
+random). The first run's big collapse (0.47->0.19 @0.08) was a fluency artifact. This confirms the
+flattening is real and steerable, but the geometric lever is not a free downstream win --
+consistent with reviewer_4's "pyrrhic remedy" and "code-switch != cultural fidelity" worries.
+
+**Remedy framing softened (Conclusion line ~723).** Old: "natural target for remediation, which we
+see as the most promising next step." New: keeps "natural target" but adds the honest caveat that
+the geometric handle is not yet a behavioral fix (BLEnD: lowered English-anchoring without improving
+accuracy, low garbling), so translating geometry->task-level fidelity is an open challenge rather
+than a solved remedy. Builds clean, audit passes.
+
+**reviewer_4 status:** majors #1,#2,#4,#5,#7,#8 and all 4 moderates DONE (reanalysis/reframe + the
+two GPU runs). Residual OPEN experimental pieces (not yet run): (#3) held-out word set for the
+STEERING axis (currently global/in-sample); (#6) LoRA downstream/perplexity eval (only specificity
+shown + caveat). The proxy-readout half of #3 is now answered by the BLEnD downstream test.
+
+---
+
+## 2026-06-26 (cont.): reviewer_4 fully closed -- held-out steering + LoRA perplexity
+
+Ran the two remaining experiments, both clean wins; reviewer_4 now has no open asterisks.
+
+**#3 Held-out steering (job 12439659).** Added --holdout-frac/--seed to causal_mediation.py:
+axis fit on TRAIN untranslatables, generation on disjoint HELD-OUT words. holdout-frac 0.4, seed 0
+-> 36 train / 24 held-out. Native rate on the 24 held-out words (axis never saw them):
+  baseline 0.00 | anti_flatten a=.03 0.292, a=.04 0.375 | pro/random/probe = 0.00 at both alphas.
+Essentially the in-sample rate (0.35/0.42), controls flat at 0. => steering GENERALIZES; not an
+in-sample artifact. Wired into steering section; SSOT via results/heldout_steering_summary.json +
+facts_heldout() macros (heldoutNWords/NTrain/NativeBase/NativeAnti).
+
+**#6 LoRA perplexity (job 12439660).** New src/lora_perplexity.py on cached Llama-3.1-8B (base
+Meta-Llama-3-8B not cached; recipe identical, same model as steering). Train native LoRA on 80% of
+native sentences, eval ppl on held-out 20% + English anchor probe:
+  held-out native: 20.64 -> 10.08 (-51%);  English probe: 39.67 -> 21.16 (-47%).
+Native LoRA LOWERS perplexity (does not degrade LM) => NOT a pyrrhic remedy. (English drop partly =
+short single-sentence format adaptation; the point is no degradation/forgetting.) Wired into LoRA
+subsection; SSOT via results/lora_perplexity.json + facts_lora_ppl() macros.
+
+Paper briefly hit 13 pp; trimmed the orthogonality-null paragraph + the two new sentences back to
+12 pp. Builds clean, make audit passes, 116->~124 macros.
+
+reviewer_4 STATUS: ALL majors (#1-#8) + all 4 moderates addressed. #3 fully closed (full alpha
+sweep + held-out generalization + BLEnD downstream readout); #6 fully closed (corpus disclosed +
+perplexity sanity check). Remaining items are genuinely out-of-scope-for-this-paper future work
+(IAA/native-speaker panel, multi-word/phrasal, matched-architecture enc/dec).
+
+---
+
+## 2026-06-26 (cont.): trimmed body so Conclusion ends by page 8
+
+The review_4 additions pushed the Conclusion onto page 9; target is Conclusion ending by end of
+page 8 (Limitations/refs/appendix come after and don't count). Trimmed body-only (user wrote only
+the abstract; figures already small):
+- B1 (footnote robustness numbers): moved held-out native-rate numbers and LoRA-perplexity numbers
+  into footnotes, one-clause mentions kept in body.
+- B3 (compress/cut older body prose): tightened orthogonality-null, LoRA corpus/hyperparam,
+  steering, DBS, concreteness/frequency, "why U-shape", and Discussion "intervention implications"
+  (deleted a sentence that just restated the Mechanisms orthogonality point); moved the Qwen-judge
+  fidelity parenthetical to a footnote; condensed the probe paragraph.
+- Compacted Table 1 (footnotesize + tabcolsep 4pt + arraystretch 0.95 + shorter caption) via
+  build_paper_macros.py.
+Net: Conclusion now starts AND ends on page 8. make audit passes, no undefined refs. No findings
+removed -- all numbers preserved (some relocated to footnotes). Lesson: sub-line compressions often
+don't remove rendered lines; the moves that actually tipped it were deleting whole
+sentences/parentheticals and compacting the table.
+
+---
+
+## 2026-06-26 (cont.): claude_review_4b.md round (reviewer moved to Weak Accept conditional)
+
+4b acknowledged v2's wins, withdrew the "0.42->0.30 weakening" (a misread), and conditioned Weak
+Accept on a clear punch-list. All done:
+
+- **Peak misread**: annotated the dose-response figure with "peak 0.42 @ alpha=0.04" (plot_steering.py)
+  so the headline can't be read as the 0.30 tail.
+- **Orthogonal leak**: added the mechanistic explanation in-text -- probe is anchor-orthogonal at L26
+  but applied across L21-31, so residual overlap accumulates only at high alpha; random NEVER leaks,
+  so specificity holds at the headline alpha. Turns the "crack" into corroboration.
+- **BLEnD null foregrounded**: moved from buried-in-Conclusion to a Results paragraph
+  "Downstream scope (a negative result)", framed as scope boundary (claim = localization + causal
+  control of output language, not downstream QA gains); reconciled section 5 intervention-implications;
+  de-duplicated the Conclusion.
+- **LoRA circularity -> held-out LoRA (job 12440578)**: new src/lora_heldout.py on cached Llama-3.1-8B.
+  Train LoRA on 113-word split, measure dL on 75 DISJOINT held-out words: output-prep dL
+  -0.0355 -> -0.0124 (change +0.023, matching in-sample +0.022); input-routing -0.058 -> -0.060
+  (-0.002, unchanged). Generalizes to unseen words AND preserves the phase dissociation => not
+  tautological. Wired into LoRA subsection.
+- **Caliper + loanword sensitivity (CPU) -> Appendix B**: src/sensitivity_matched.py. Caliper sweep:
+  negative at all 12 (len,zipf) settings, significant at 9/12; weakens only at sparsest tolerances.
+  Loanword exclusion (saudade/schadenfreude/hygge/Fernweh/Kummerspeck, n=5): result STRENGTHENS
+  (-0.040 -> -0.045, p 0.005 -> 0.001) -- arguable items were diluting, not driving. Generated
+  tab_sensitivity.tex via build_paper_macros.py; updated Limitations construct/scope to point at it.
+- **Jung**: "concurrent"/"prior" -> "Independent work" / "In independent work" (heading, prose, bib),
+  sidestepping the priority question.
+
+Page management: held-out LoRA + BLEnD + probe-leak additions pushed Conclusion to p9 twice; trimmed
+by compressing the Behavioral-Evidence "Causal steering" para (duplicated 4.2.2 -> pointer),
+free-generation null, boundary-conditions, held-out LoRA sentence. Conclusion ends p8, make audit
+passes, no undefined refs. Appendix B (sensitivity) lands p10/p13.
+
+Net: every 4b punch-list item closed; two former "vulnerabilities" (orthogonal leak, headline rate)
+converted to non-issues; the held-out LoRA closes the last structural gap (circularity). Reviewer's
+stated bar for Weak Accept is met.
+
+---
+
+## 2026-06-26 (cont.): claude_review_4c.md -> Accept (conditional fix done)
+
+4c verdict: Accept, conditional on ONE fix -- a figure/text contradiction on the headline steering
+number. Figure annotation said "peak 0.42 @ alpha=0.04" but caption/abstract/body said "0.00->0.30
+at alpha=0.08".
+
+ROOT CAUSE (my bug): when I widened the alpha sweep to [0.01,0.08], facts_steering in
+build_paper_macros.py computed the headline at amax=max(alphas)=0.08 (rate 0.30) instead of the PEAK
+of the dose-response curve (0.04, rate 0.42). The SSOT macros then propagated 0.30@0.08 into the
+abstract, caption, and all body mentions silently. The figure annotation uses a separate argmax code
+path, so it stayed correct at 0.42@0.04 -- which is exactly the divergence the reviewer caught.
+
+FIX: facts_steering now picks apeak = argmax over alpha of the anti_flatten native rate (the peak of
+the inverted-U), not max-alpha. Macros now: nativeRateAnti=0.42, steerAlpha=0.04,
+nativeLangsSwitched=12, nativeLangsTested=21 -- consistent with v1/v2 and the figure. One generator
+fix corrected abstract + caption + body simultaneously. No literal 0.30 renders anywhere. Conclusion
+ends p8, make audit passes, no undefined refs.
+
+LESSON: SSOT prevents manual transcription drift but faithfully broadcasts a generator-logic error to
+every site at once; the only thing that exposed it was an independent code path (figure argmax)
+disagreeing with the macro. Keep at least one independent recomputation of headline numbers.
+
+RESIDUALS 4c explicitly will NOT reject on (left as scoped limitations): no IAA/graded construct
+(a 2-annotator check on ~30 words would strengthen, optional); |dzipf|<=0.75 non-sig settings are the
+sparsest-n, not frequency-absorption; 14-word English-specificity probe "suggestive"; per-language
+sparsity at the margins. Verdict with the figure fix: Accept.
+
+---
+
+## 2026-06-26 (cont.): claude_review_4d.md additions + claim-hierarchy restructure
+
+Did everything in 4d except the two the user excluded (native-speaker panel, IAA).
+
+NEW EXPERIMENTS:
+- **Third/fourth decoders + scale**: Mistral-7B, Gemma-7B (cached), Llama-3-70B (downloaded 132G on
+  login node). Extract -> d_en -> matched. RESULT: output-prep flattening survives confound control
+  in Llama-3 8B AND 70B and Aya, but NOT Mistral (confounded away) or Gemma (reversed). 70B L68
+  matched Delta=-0.047, adjusted p<0.001 -> SCALE-STABLE 8B->70B. Reframed the paper (user greenlit):
+  flattening is a cost of MULTILINGUAL representation-sharing, not a universal decoder property.
+  Mechanism: tracks multilingual training emphasis (Aya>Llama>Mistral>Gemma); NOT explained by
+  subword fertility (Gemma least-fragmenting yet no flattening).
+- **English-specificity extension**: curated cross_lingual_anchors 14 -> 36 words (Latin-script
+  anchors only for token-match correctness; genuine near-equivalents only). anchor_lang on cached
+  Llama-3.1 L6. REPLICATES: mean ratio 1.67 (was 1.71), English farther in 94% of pairs (was 94%).
+  Upgraded the Limitations "suggestive" caveat. Macro repointed to anchor_lang_*Llama-3.1-8B.csv.
+- **Steering-failure analysis** (CPU): 12/21 langs switch; of the 9 non-switchers, 7 have <=2 test
+  words (sampling artifact); only ru/ko resist at adequate n. Wired as footnote.
+- **BLEnD principled account** (CPU): steering lowers English rate in 12/16 countries but that is
+  UNCORRELATED with accuracy (r=0.07, p=0.79) -> rendering register and factual recall are separable;
+  BLEnD scores recall. Foregrounded in Results.
+- **Probe-layer sweep**: checked existing probe_heldout.csv -- probe accuracy peaks MID-layer (L15
+  0.97), NOT output-prep. So it does NOT corroborate phase-specificity (it measures type-separability,
+  a different thing). NOT wired (would be misleading); noted honestly.
+
+INFRA: added mistral/gemma/llama70 to extract_embeddings + stats_matched; llama31 to anchor_lang;
+device_map="auto" branch for 70B (>=80 layers). New macros for 70B/generality/sensitivity/steering-
+failure/BLEnD-breakdown. Fixed a digit-in-macro-name bug (\valllama70... -> \valllamaBig...).
+Also fixed a real bug: facts_steering reported the LAST alpha (0.08->0.30) instead of the dose-
+response PEAK (0.04->0.42) after the sweep widened -- the SSOT silently propagated the wrong headline
+to abstract/caption/body; now reports argmax peak (matches the figure annotation).
+
+RESTRUCTURE (user's claim-hierarchy idea): demoted the entire SS4.4 robustness battery (FDR,
+frequency, polysemy/concreteness/POS, alt-anchor stability, pretraining/WALS, boundary conditions)
+to Appendix (App. Robustness Battery); kept a one-paragraph summary in body. Moved monolingual-BERT
+and DBS paragraphs to App. Further Robustness. This made the Conclusion end by page 8 WITH all the
+new content. Body now reads claim -> primary support -> appendix.
+
+STATUS: builds clean, Conclusion ends page 8, make audit passes, no undefined refs. Every reviewer
+concern across rounds 4/4b/4c/4d addressed except native-speaker panel + IAA (user-excluded;
+remain as scoped limitations). Deferred: probe-layer-sweep-as-corroboration (doesn't hold).
+
+---
+
+## 2026-06-26 (cont.): claude_review_4e.md (Accept) -- camera-ready fixes
+
+4e = Accept, conditional on three critical + two moderate fixes. All wired:
+- (#1) S3.3 Models: rewrote to describe all 5 decoders (Llama-3 8B/70B, Aya, Mistral-7B, Gemma-7B) +
+  the multilingual-vs-English-centric grouping criterion (documented multilingual emphasis; honest
+  caveat that it's a dissociation not a controlled manipulation). Added jiang2023mistral, gemmateam2024
+  to references.bib.
+- (#2) 70B layer selection: stated we test the three phase zones at proportionally matched depths;
+  70B reproduces the bipartite profile (L1 confounded, L40 null, L56-72 robust); L68 (~85% depth, cf
+  L26/32) is representative. (Verified: I actually ran --layers 1 40 56 60 64 68 72.)
+- (#3) Gemma reversal: added account -- consistent across ALL layers (checked: positive Delta_L L1-L28,
+  not a single-layer artifact); offered tokenizer-efficiency hypothesis (Gemma least-fragmenting of
+  the five) explicitly labeled as hypothesis not mechanism.
+- (moderate) Probe-layer tension: added one sentence -- L26 chosen as the output-prep locus where
+  flattening is causal, NOT peak probe accuracy (type-separability peaks mid-layer; anchor-pull peaks
+  output-prep; out-of-fold correlation confirms L26 direction aligns with anchor-pull). Preempts the
+  "post-hoc L26" worry.
+- (moderate) "three families" -> "four families" (Llama, Cohere/Aya, Mistral, Gemma) in abstract + S3.3.
+
+Builds clean, Conclusion ends page 8, make audit passes, 0 undefined refs. Verdict reached: Accept.
+
+---
+
+## 2026-06-26 (cont.): claude_review_4f.md (ACCEPT) -- camera-ready notes addressed
+
+4f = clean Accept; 3 camera-ready notes (not conditions). All addressed:
+- (#1) Phase-zone table for the 3 new models: new facts_newmodels() -> tab_newmodels.tex (Appendix A,
+  Table 6). Input/Middle/Output matched Delta_L per model. Backs the bipartite claim tabularly:
+  Llama-3-70B (-0.057 ns / -0.001 ns / -0.047**), Mistral (+/ns), Gemma (all +***, reversed).
+- (#2) Mistral/Gemma asymmetry within English-centric: added "not identically... we do not treat
+  English-centricity as a single switch" (Mistral confounded-null vs Gemma reversed).
+- (#3) Gemma tokenizer logical tension: added bridging sentence -- tokenizer coverage is separable
+  from training-data multilinguality (broad subword coverage without multilingual pretraining), so the
+  efficient-tokenizer hypothesis is not in tension with the English-centric grouping.
+Builds clean, Conclusion ends page 8, make audit passes, 0 undefined refs.
+
+FINAL STATUS: Accept reached across rounds 4/4b/4c/4d/4e/4f. Only out-of-scope items remaining are
+the native-speaker panel and formal IAA (user-excluded), scoped as future work.
+
+---
+
+## 2026-06-28: claude_review_5.md (brutal post-Accept stress review) -- addressed
+
+Review 5 = a deliberately hostile re-read (10 points). Much of its force = "disclosure != resolution"
+on items already in the paper. Scope chosen by user: run the two cheap defusing analyses + framing;
+concede #1; revise the title.
+
+New analysis (src/review5_analyses.py, CPU/cached, results/review5_analyses.json):
+- (#2 length) Caliper "power effect" claim was NOT supported by the data (ns cells had npairs 37/46/56,
+  not systematically smaller than sig cells 39-64). Corrected to the honest story: point estimate
+  negative at ALL 12 calipers; the 3 ns cells are all the strictest-frequency tolerance (zipf<=0.75).
+  Added a NONLINEAR length test: covariate-adjusted mixed model (uses all data) significant linear
+  (beta=-0.020, p=0.047) and STRENGTHENS with a quadratic within-language length term
+  (beta=-0.027, p=0.006) -> a curved length-distance relation is not masking the contrast.
+- (#8 domain) Controls are all emotion words; untranslatables span domains. Rebutted with Brysbaert
+  concreteness: groups are concreteness-BALANCED (untr 2.28 vs ctrl 2.25, Welch p=0.66 -- nothing to
+  adjust away); concrete cultural nouns are a SEPARATE tier (category cultural_noun), NOT in the
+  contrast (reviewer conflated them); concreteness-adjusted model directionally intact (beta=-0.018,
+  p=0.076); abstract-only subset dropping the 21 most-concrete untranslatables PRESERVES the effect
+  (Delta_L=-0.037, p=0.019, 25 langs).
+
+Paper edits:
+- Title revised (#9): "...Cultural Flattening in Multilingual LLMs: A Phase-Specific, Steerable Pull
+  Toward a Shared High-Resource Region" -- drops the implied English-specificity (sec 4.4 multi-anchor
+  result already shows English is one pole of a shared high-resource region, not the unique attractor).
+- App. B (sensitivity): replaced the unsupported "power effect" sentence; added nonlinear-length and
+  domain/concreteness paragraphs (all macro-sourced; new facts_review5() -> 13 valrevfive* macros).
+- Limitations: #1 reframed as "Construct validity (our principal limitation)" with explicit circularity
+  acknowledgment (definition partly tracks gloss imprecision) + what defuses it (length+concreteness
+  matching, loanword exclusion, within-word steering that doesn't use the label) + native-speaker panel
+  named as the necessary closing test. #4: native rate is a plurality (0.42) not a majority; causal
+  claim rests on control contrast + dose-response. #10: langdetect error is non-differential (within-word).
+- Already-honest items left as-is (cited in reply): #5 BLEnD null, #6 dissociation, #7 orthogonality
+  (~1% shared variance, "not full independence"), #3 sparsity caveats.
+
+Builds clean (14 pp), Conclusion ends page 8, make audit passes, 0 undefined refs.
+#1 (construct validity) remains the one item not fully closable without the deferred native-speaker IAA.
+
+---
+
+## 2026-06-28 (cont.): Venue change + paper cleanup
+
+- Dropped BlackboxNLP 2026 (workshop). New target: EACL 2027 or COLING 2027 (main track).
+  ACL template already in use; 8-page content limit unchanged. Updated comment header in main.tex.
+- Removed "in progress" from both Limitations ("A native-speaker panel (in progress) is the test...")
+  and Future Work ("a panel (in progress) to confirm..."). Native-speaker validation will only be pursued
+  if a main-track reviewer calls it 100% necessary.
+- Paper still builds clean (14 pp), Conclusion page 8, audit clean, 0 undefined refs.
+
+## 2026-06-28 (cont.): Abstract tightened, Discussion merged, title simplified, steering controls landed
+
+### Structural edits (user-approved)
+- **Title** simplified: dropped mouthful "Pulls Toward a Shared High-Resource Region" suffix.
+  New: "Lost in Translation, or Lost in the Model? / Cultural Flattening in Multilingual LLMs / is Phase-Specific and Causally Steerable".
+  "Shared high-resource region" framing stays in body (cost-of-representation-sharing language in abstract + steering section).
+- **Abstract** tightened: 9 sentences → 4 sentences (~200 words → ~150 words). Preserved:
+  paradox (untranslatables most English-anchored), dataset+metric, output-prep result with model
+  specificity + scale-stability, causal steering. Dropped: opening sentence ("MLLMs homogenize..."),
+  long model list, trailing "establishes" sentence.
+- **Discussion+Conclusion merged** into single §5 Conclusion. Eliminated Discussion section header,
+  absorbed "Why the U-shape?" (bipartite profile mechanistic explanation with citations) and
+  "Intervention implications" (Aya shows data balance insufficient) into Conclusion paragraph.
+  Net: saved one section header + blank lines; Conclusion still on page 8.
+- Fixed stale `\ref{sec:discussion}` → `\ref{sec:conclusion}`.
+
+### Steering controls (review-5b #4a) — SLURM job 12448677 complete
+- Added `src/steering_controls.py` (GPU): tests frequency axis (low-Zipf − high-Zipf states at L26)
+  and training-volume axis (low-resource − high-resource language states at L26) as linguistically-
+  motivated alternative directions against the anchor-distance axis.
+- **Results** (60 words, 21 languages, α=0.04):
+  - `anti_flatten`: 0.367 native rate, 11/21 languages switched
+  - `freq` (frequency axis): **0.000**, 0/21 langs
+  - `volume` (training-volume axis): **0.000**, 0/21 langs
+  - `probe`, `random`: 0.000
+- This directly refutes the reviewer's objection that frequency or data-imbalance (not untranslatability)
+  drives the effect. Only the anchor-distance direction gates output language.
+- Added `facts_steering_controls()` to `build_paper_macros.py`; 7 new `\valsteerCtrl*` macros.
+- Added one sentence to §4.2.2 (Causal Steering) reporting the frequency/volume controls at 0.00.
+- Paper now 13 pp, Conclusion on page 8.
+
+### Pending
+- (closed)
+
+## 2026-06-28 (cont.): Rounds 5b–5e adversarial review — all issues resolved, paper ready for submission
+
+### Reviews addressed (5b → 5e)
+Five rounds of adversarial review completed. Summary of all changes made:
+
+**Production fix (5c):** 7 steering macros were missing (langdetect unavailable on login node).
+Fixed by creating `results/steering_facts_cache.json` and adding a fallback path in
+`facts_steering()`. Macros restored: `\valnativeRateBase` (0.00), `\valnativeRateAnti` (0.42),
+`\valsteerAlpha` (0.04), `\valnativeLangsSwitched` (12), `\valnativeLangsTested` (21),
+`\valfailNonSwitch` (9), `\valfailUndersampled` (7).
+
+**Aya table/text inconsistency (5c/5d):** Table 1 showed "survives" for Aya (p_match=0.059).
+Fixed: table verdict now "adj. only†"; caption and both body-text locations (§4.4.1 and §5
+Conclusion) now consistently say "Aya passes covariate-adjusted (p=0.014), matched marginal."
+Added `\valayaMatchedP` macro (0.059).
+
+**Missed rebuttal commitments (5c):**
+- §3.3 model dissociation: now says "not a controlled manipulation: models also differ in
+  tokenizer, architecture, and post-training (see Limitations)"
+- App B: added "both the concreteness-adjusted model and this threshold were pre-specified
+  before seeing results, not chosen post-hoc"
+- Limitations: added emotion-universality confound paragraph (controls cluster around emotional
+  primitives that may have superior cross-lingual geometry from affective universals, not
+  translatability; concreteness analysis doesn't touch this; non-emotional universals as remedy)
+
+**New observations (5c):**
+- Tokenizer fragmentation correlation: added n=10 caveat and "small sample, treat as indicative"
+- Activation patching: added "no formal significance test on the difference — direction
+  consistent across all four models"
+- L32 footnote: added with Nostalgebraist (2020) logit-lens citation (Belrose 2023 replaced)
+- mBERT MLM anchor rank: added "marginal" qualifier (p=0.0493)
+
+**Citation fix (5d):** Belrose et al. (2023) was incorrect citation for L32 claim.
+Replaced with `nostalgebraist2020` (logit lens, already in references.bib, correct source).
+
+**Cosmetic fixes (5e):**
+- Table 1 caption: removed duplicated "Per-language matched..." sentence
+- `=<0.001` typographic artifact: changed to `$p < 0.001$` in §4.4.1
+
+### Final state
+- 14 pages, Conclusion on page 8, 167 macros, all steering numbers restored
+- 5e reviewer verdict: "The paper is ready for submission."
+- Remaining open questions (future work): native-speaker grounding, downstream validation,
+  non-emotional universal controls for the emotion-universality confound

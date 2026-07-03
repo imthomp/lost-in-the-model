@@ -17,8 +17,8 @@ export HF_HUB_OFFLINE=1
 source .venv/bin/activate
 
 echo ""
-echo "Running: python src/probing.py --model all"
-python src/probing.py --model all
+echo "Running: python src/probing.py --model mbert && xlmr"
+python src/probing.py --model mbert && python src/probing.py --model xlmr
 
 echo ""
 echo "========================================================="
