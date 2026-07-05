@@ -1678,3 +1678,96 @@ Replaced with `nostalgebraist2020` (logit lens, already in references.bib, corre
 - 5e reviewer verdict: "The paper is ready for submission."
 - Remaining open questions (future work): native-speaker grounding, downstream validation,
   non-emotional universal controls for the emotion-universality confound
+
+---
+
+## Session: 2026-07-04 — Camera-ready polish
+
+### NLI pilot review
+- Analyzed `results/nli_pilot.csv` (180 rows, 26 languages, 101 untranslatable / 79 control)
+- Result: null. Direction predicted (untranslatables lower p(entailment), d=−0.178) but
+  not significant (t(178)=−1.164, p=0.246; Mann-Whitney p=0.556)
+- Per-language pattern noisy and inconsistent (Welsh, Korean, Japanese go opposite direction)
+- Decision: do not add to paper. NLI model is a poor proxy for geometric flattening;
+  pilot is underpowered (too few words per language). Leave as "future downstream validation"
+
+### Paper edits
+1. **Em dashes removed throughout**: all `---`, `—`, and parenthetical `--` replaced
+   with commas, semicolons, colons, or parentheses as appropriate
+2. **~15 lines cut to get conclusion onto page 8**:
+   - Unified conclusion (§5 summary): compressed from 12 to 8 lines (input/middle/output
+     collapsed into one sentence)
+   - Gemma tokenizer hypothesis: removed speculative 6-line paragraph, collapsed to
+     one clause ("not a single switch; Gemma may reflect tokenizer coverage, unvalidated")
+   - Conclusion section: compressed from 15 to 10 lines
+   - Result: page 8 is last content page; bibliography starts page 9 (confirmed from log)
+3. **Limitations paragraph split**: monolithic 46-line paragraph split into three:
+   - Para 1: behavioral/causal scope (fame confound, steering partial, cross-family
+     dissociation, SAE null)
+   - Para 2: construct validity + mitigation evidence (principal limitation)
+   - Para 3: emotional universality confound + coverage limitations
+
+### Figure improvements
+- `src/stats.py`: font sizes increased (title 9→11, axis labels →11, legend 8→10,
+  significance markers 7→9), DPI 150→250, marker size 4→5
+- `src/plot_steering.py`: font sizes increased (axis labels →10, title →11, legend
+  7.5→9, annotation 8→10), DPI 200→250
+- Figures regenerated from existing stats CSV (no re-embedding needed) and copied to
+  `paper/figures/`
+
+### 4-panel model comparison figure (new Figure 1)
+- `src/plot_profile_comparison.py`: new script producing `figures/profile_comparison.pdf`
+- 4 panels: Llama-3-8B, Aya Expanse 8B (multilingual, crimson), Mistral-7B, Gemma-7B
+  (English-centric, blue); shared y-axis, shared legend
+- `figsize=(6.8, 5.0)` = ACL textwidth → text stays readable in PDF
+- Figure 2 (`steering_dose_response.pdf`) resized to `figsize=(6.8, 3.8)` for same reason
+
+### Non-emotional universal controls (robustness extension)
+- `src/build_nonemotional_controls.py`: 230 words × 23 languages (color + kinship terms)
+  appended to `data/words.csv` with `category=nonemotional_universal`
+- 10 anchor sentences + 690 sentence rows appended to data CSVs
+- `src/nonemotional_stats.py`: analysis script (reads d_en CSV, permutation test at L26)
+- `scripts/nonemotional_embed.sh`: SLURM job to re-embed + re-run stats for Llama-3
+- **Result**: non-emotional universals sit closer to English than untranslatables (Δ=+0.067, d=0.68, p<0.001) — opposite of what the confound predicts. Confound closed.
+- Added to limitations §: replaced "leave to future work" with actual result and interpretation
+- macros: valnonemotionalN=230, valnonemotionalDelta=0.067, valnonemotionalD=0.68
+
+### Table margin overflow fix
+- `src/build_paper_macros.py`: wrapped `\begin{tabular}...\end{tabular}` in
+  `\resizebox{\linewidth}{!}{...}` for both `facts_layerstats` (appendix tables 2-5)
+  and `facts_newmodels` (Table 6 in main text)
+- `Overfull \hbox (9.11005pt too wide)` fully resolved — log shows zero overfull errors
+
+### Status
+- Compiles clean to 13 pages (8 content + 1 references + 4 appendix), zero overfull errors
+- Target: EACL 2027 / COLING 2027
+
+## Session: 2026-07-05 — Citation/best-paper polish
+
+### Non-emotional control macros + paper integration
+- `src/build_paper_macros.py`: added `facts_nonemotional()` reading `results/nonemotional_stats.json`
+- Macros: `valnonemotionalN=230`, `valnonemotionalDelta=0.067`, `valnonemotionalD=0.68`
+- Result: non-emotional universals sit CLOSER to English than untranslatables at L26
+  (Δ=+0.067, d=0.68, p<0.001) — opposite of what emotional universality confound predicts
+- Added to limitations §: replaced "leave to future work" with actual result
+
+### Saudade qualitative figure (Figure 3 in intro)
+- `src/plot_saudade.py`: 3 lines — saudade (solid crimson), mean PT unt (dashed crimson),
+  mean PT ctrl (dashed blue); phase shading; `figsize=(6.8, 2.6)`
+- Note: saudade individually is a high-English-currency outlier (further from English than
+  its control at L26); group pattern (unt mean 0.518 < ctrl mean 0.560) holds
+- Caption is honest about this distinction
+
+### One-sentence claim added
+- End of primary-finding paragraph: "In short: cultural flattening in multilingually-trained
+  LLMs is not a property of the whole model, but of a geometrically localizable,
+  intervention-accessible output-preparation subspace."
+
+### Limitations: sample size paragraph added
+- n=105 untranslatables across 23 languages ≈ 4-5 per language; per-language power thin;
+  main result rests on pooled inference; effect size large (d=valllamaMatchedD); future work
+  should extend per-language coverage
+
+### Page layout
+- 14 pages: 8 content (Conclusion ends page 8) + 1 Limitations (exempt) + 1 bib + 4 appendix
+- Zero Overfull errors

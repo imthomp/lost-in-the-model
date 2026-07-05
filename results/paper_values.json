@@ -170,13 +170,13 @@
   "failNonSwitch": {
     "desc": "non-switching languages",
     "fmt": "9",
-    "source": "steering_facts_cache.json",
+    "source": "steering_failure_summary.json",
     "value": 9
   },
   "failUndersampled": {
-    "desc": "non-switching languages that are under-sampled",
+    "desc": "non-switching languages that are under-sampled (<=2 words)",
     "fmt": "7",
-    "source": "steering_facts_cache.json",
+    "source": "steering_failure_summary.json",
     "value": 7
   },
   "fdrSurvAya": {
@@ -373,9 +373,9 @@
   },
   "loraCtrlSents": {
     "desc": "English anchor sentences in the control LoRA corpus",
-    "fmt": "125",
+    "fmt": "135",
     "source": "data/anchor_sentences.csv",
-    "value": 125
+    "value": 135
   },
   "loraHoInChange": {
     "desc": "held-out LoRA input-routing Delta_L change",
@@ -427,9 +427,9 @@
   },
   "loraNativeSents": {
     "desc": "native-language sentences in the LoRA training corpus",
-    "fmt": "636",
+    "fmt": "1326",
     "source": "data/sentences.csv",
-    "value": 636
+    "value": 1326
   },
   "loraPplBaseEnglish": {
     "desc": "base perplexity, English probe",
@@ -577,32 +577,32 @@
   },
   "nWordsTotal": {
     "desc": "all words incl. diagnostic tiers",
-    "fmt": "212",
+    "fmt": "442",
     "source": "data/words.csv",
-    "value": 212
+    "value": 442
   },
   "nativeLangsSwitched": {
     "desc": "languages switched to native under anti_flatten at peak",
     "fmt": "12",
-    "source": "steering_facts_cache.json",
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
     "value": 12
   },
   "nativeLangsTested": {
     "desc": "languages in steering set",
     "fmt": "21",
-    "source": "steering_facts_cache.json",
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
     "value": 21
   },
   "nativeRateAnti": {
     "desc": "anti_flatten native-response rate at peak",
     "fmt": "0.42",
-    "source": "steering_facts_cache.json",
-    "value": 0.42
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
+    "value": 0.4166666666666667
   },
   "nativeRateBase": {
     "desc": "baseline native-response rate",
     "fmt": "0.00",
-    "source": "steering_facts_cache.json",
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
     "value": 0.0
   },
   "nliCtrl": {
@@ -622,6 +622,30 @@
     "fmt": "0.36",
     "source": "nli_pilot.csv",
     "value": 0.35764637623762374
+  },
+  "nonemotionalD": {
+    "desc": "abs Cohen d unt vs nonemotional at L26",
+    "fmt": "0.68",
+    "source": "nonemotional_stats",
+    "value": 0.6759
+  },
+  "nonemotionalDelta": {
+    "desc": "abs delta unt vs nonemotional at L26",
+    "fmt": "0.067",
+    "source": "nonemotional_stats",
+    "value": 0.0668
+  },
+  "nonemotionalN": {
+    "desc": "n non-emotional universal controls at L26",
+    "fmt": "230",
+    "source": "nonemotional_stats",
+    "value": 230
+  },
+  "nonemotionalP": {
+    "desc": "permutation p unt vs nonemotional at L26",
+    "fmt": "1.000",
+    "source": "nonemotional_stats",
+    "value": 1.0
   },
   "pLenLlamaLone": {
     "desc": "Llama-3 L1 Delta_L vs anchor-length p",
@@ -890,7 +914,7 @@
   "steerAlpha": {
     "desc": "steering magnitude at the dose-response peak",
     "fmt": "0.04",
-    "source": "steering_facts_cache.json",
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
     "value": 0.04
   },
   "steerCtrlAlpha": {

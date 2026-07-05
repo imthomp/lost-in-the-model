@@ -52,7 +52,7 @@ def main():
     base_rate, _ = native_rate(by[("baseline", 0.0)])
     alphas = sorted({a for (m, a) in by if a > 0})
 
-    fig, ax = plt.subplots(figsize=(5.4, 3.6))
+    fig, ax = plt.subplots(figsize=(6.8, 3.8))
     for mode, (label, color, ls, mk) in STYLE.items():
         xs, ys = [0.0], [base_rate]
         for a in alphas:
@@ -73,20 +73,21 @@ def main():
         pk = int(np.argmax(a_ys))
         ax.annotate(f"peak {a_ys[pk]:.2f} @ $\\alpha$={a_xs[pk]:g}",
                     xy=(a_xs[pk], a_ys[pk]), xytext=(a_xs[pk], a_ys[pk] + 0.18),
-                    ha="center", fontsize=8,
+                    ha="center", fontsize=10,
                     arrowprops=dict(arrowstyle="->", lw=0.8))
 
-    ax.set_xlabel(r"steering magnitude $\alpha$ (fraction of residual norm)")
-    ax.set_ylabel("native-language response rate")
+    ax.set_xlabel(r"steering magnitude $\alpha$ (fraction of residual norm)", fontsize=10)
+    ax.set_ylabel("native-language response rate", fontsize=10)
     ax.set_title("Steering the flattening axis controls output language\n"
-                 "(Llama-3.1-8B-Instruct, 60 untranslatables)")
+                 "(Llama-3.1-8B-Instruct, 60 untranslatables)", fontsize=11)
     ax.set_ylim(-0.03, 1.0)
     ax.axhline(base_rate, color="black", linewidth=0.6, alpha=0.4)
-    ax.legend(fontsize=7.5, loc="upper left", framealpha=0.9)
+    ax.legend(fontsize=9, loc="upper left", framealpha=0.9)
+    ax.tick_params(labelsize=9)
     ax.grid(alpha=0.25)
     fig.tight_layout()
-    out = os.path.join(RESULTS, "steering_dose_response.png")
-    fig.savefig(out, dpi=200, bbox_inches="tight")
+    out = os.path.join(RESULTS, "steering_dose_response.pdf")
+    fig.savefig(out, bbox_inches="tight")
     print(f"baseline native rate = {base_rate:.2f}")
     for mode in STYLE:
         for a in alphas:

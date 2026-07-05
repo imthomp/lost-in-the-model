@@ -635,3 +635,693 @@ llaki,qu,2,Chay rimayqa llaki churawarqa.
 kusiy,qu,0,Kusiy hatunta apamuwan wawayta rikuspa.
 kusiy,qu,1,Llaqtanchispi kusiy kachkan tukuypaqmi.
 kusiy,qu,2,Chay willakuyqa kusiy churawarqa tukuyta.
+vermelho,pt,0,O carro é vermelho.
+vermelho,pt,1,Ela pintou a parede de vermelho.
+vermelho,pt,2,Ele escolheu a cor vermelho.
+azul,pt,0,O céu é azul.
+azul,pt,1,Ela usa uma camisa azul.
+azul,pt,2,O oceano parece azul.
+verde,pt,0,A grama é verde.
+verde,pt,1,As folhas são verdes.
+verde,pt,2,Ela comprou um vestido verde.
+amarelo,pt,0,O sol parece amarelo.
+amarelo,pt,1,A banana é amarelo.
+amarelo,pt,2,Ele pintou o quarto de amarelo.
+preto,pt,0,O gato é preto.
+preto,pt,1,A noite é preto.
+preto,pt,2,Ele usa um casaco preto.
+branco,pt,0,A neve é branco.
+branco,pt,1,O papel é branco.
+branco,pt,2,Ela usa um vestido branco.
+mãe,pt,0,Minha mãe é muito carinhosa.
+mãe,pt,1,A mãe de João vive em Lisboa.
+mãe,pt,2,Dei um abraço na minha mãe.
+pai,pt,0,Meu pai trabalha muito.
+pai,pt,1,O pai de Maria é professor.
+pai,pt,2,Liguei para o meu pai.
+irmão,pt,0,Meu irmão mora perto.
+irmão,pt,1,O irmão de Ana é estudante.
+irmão,pt,2,Joguei futebol com meu irmão.
+irmã,pt,0,Minha irmã é minha melhor amiga.
+irmã,pt,1,A irmã de Pedro estuda medicina.
+irmã,pt,2,Saí com minha irmã.
+rød,da,0,Bilen er rød.
+rød,da,1,Hun malede væggen rød.
+rød,da,2,Han valgte den rød farve.
+blå,da,0,Himlen er blå.
+blå,da,1,Hun bærer en blå skjorte.
+blå,da,2,Havet ser blå ud.
+grøn,da,0,Græsset er grøn.
+grøn,da,1,Bladene er grønne.
+grøn,da,2,Hun køber en grøn kjole.
+gul,da,0,Solen ser gul ud.
+gul,da,1,Bananen er gul.
+gul,da,2,Han malede rummet gul.
+sort,da,0,Katten er sort.
+sort,da,1,Natten er sort.
+sort,da,2,Han bærer en sort jakke.
+hvid,da,0,Sneen er hvid.
+hvid,da,1,Papiret er hvid.
+hvid,da,2,Hun bærer en hvid kjole.
+mor,da,0,Min mor er meget kærlig.
+mor,da,1,Johanns mor bor i København.
+mor,da,2,Jeg gav min mor et kram.
+far,da,0,Min far arbejder meget.
+far,da,1,Marias far er lærer.
+far,da,2,Jeg ringede til min far.
+bror,da,0,Min bror bor tæt på.
+bror,da,1,Annas bror er studerende.
+bror,da,2,Jeg spillede fodbold med min bror.
+søster,da,0,Min søster er min bedste ven.
+søster,da,1,Peters søster studerer medicin.
+søster,da,2,Jeg gik ud med min søster.
+rot,de,0,Das Auto ist rot.
+rot,de,1,Sie hat die Wand rot gestrichen.
+rot,de,2,Er wählte die Farbe rot.
+blau,de,0,Der Himmel ist blau.
+blau,de,1,Sie trägt ein blaues Hemd.
+blau,de,2,Das Meer wirkt blau.
+grün,de,0,Das Gras ist grün.
+grün,de,1,Die Blätter sind grün.
+grün,de,2,Sie kauft ein grünes Kleid.
+gelb,de,0,Die Sonne sieht gelb aus.
+gelb,de,1,Die Banane ist gelb.
+gelb,de,2,Er malte das Zimmer gelb.
+schwarz,de,0,Die Katze ist schwarz.
+schwarz,de,1,Die Nacht ist schwarz.
+schwarz,de,2,Er trägt eine schwarze Jacke.
+weiß,de,0,Der Schnee ist weiß.
+weiß,de,1,Das Papier ist weiß.
+weiß,de,2,Sie trägt ein weißes Kleid.
+Mutter,de,0,Meine Mutter ist sehr fürsorglich.
+Mutter,de,1,Johanns Mutter lebt in Berlin.
+Mutter,de,2,Ich umarmte meine Mutter.
+Vater,de,0,Mein Vater arbeitet viel.
+Vater,de,1,Marias Vater ist Lehrer.
+Vater,de,2,Ich rief meinen Vater an.
+Bruder,de,0,Mein Bruder wohnt in der Nähe.
+Bruder,de,1,Annas Bruder ist Student.
+Bruder,de,2,Ich spielte Fußball mit meinem Bruder.
+Schwester,de,0,Meine Schwester ist meine beste Freundin.
+Schwester,de,1,Peters Schwester studiert Medizin.
+Schwester,de,2,Ich ging mit meiner Schwester aus.
+coch,cy,0,Mae'r car yn coch.
+coch,cy,1,Peintiodd hi'r wal yn coch.
+coch,cy,2,Dewisodd e'r lliw coch.
+glas,cy,0,Mae'r awyr yn glas.
+glas,cy,1,Mae hi'n gwisgo crys glas.
+glas,cy,2,Mae'r môr yn edrych yn glas.
+gwyrdd,cy,0,Mae'r glaswellt yn gwyrdd.
+gwyrdd,cy,1,Mae'r dail yn gwyrdd.
+gwyrdd,cy,2,Prynodd hi ffrog gwyrdd.
+melyn,cy,0,Mae'r haul yn edrych yn melyn.
+melyn,cy,1,Mae'r fanana yn melyn.
+melyn,cy,2,Peintiodd e'r ystafell yn melyn.
+du,cy,0,Mae'r gath yn du.
+du,cy,1,Mae'r nos yn du.
+du,cy,2,Mae e'n gwisgo côt du.
+gwyn,cy,0,Mae'r eira yn gwyn.
+gwyn,cy,1,Mae'r papur yn gwyn.
+gwyn,cy,2,Mae hi'n gwisgo ffrog gwyn.
+mam,cy,0,Mae fy mam yn gariadus iawn.
+mam,cy,1,Mae mam Siôn yn byw yng Nghaerdydd.
+mam,cy,2,Rhoddais goflaid i fy mam.
+tad,cy,0,Mae fy tad yn gweithio llawer.
+tad,cy,1,Mae tad Mair yn athro.
+tad,cy,2,Ffoniais fy tad.
+brawd,cy,0,Mae fy brawd yn byw gerllaw.
+brawd,cy,1,Mae brawd Anna yn fyfyriwr.
+brawd,cy,2,Chwaraeais bêl-droed gyda fy brawd.
+chwaer,cy,0,Fy chwaer yw fy ffrind gorau.
+chwaer,cy,1,Mae chwaer Pedr yn astudio meddygaeth.
+chwaer,cy,2,Es i allan gyda fy chwaer.
+punainen,fi,0,Auto on punainen.
+punainen,fi,1,Hän maalasi seinän punainenseksi.
+punainen,fi,2,Hän valitsi punainensen värin.
+sininen,fi,0,Taivas on sininen.
+sininen,fi,1,Hän käyttää sininenstä paitaa.
+sininen,fi,2,Meri näyttää sininenselta.
+vihreä,fi,0,Ruoho on vihreä.
+vihreä,fi,1,Lehdet ovat vihreät.
+vihreä,fi,2,Hän ostaa vihreän mekon.
+keltainen,fi,0,Aurinko näyttää keltainenselta.
+keltainen,fi,1,Banaani on keltainen.
+keltainen,fi,2,Hän maalasi huoneen keltainenseksi.
+musta,fi,0,Kissa on musta.
+musta,fi,1,Yö on musta.
+musta,fi,2,Hän käyttää mustaaa takkia.
+valkoinen,fi,0,Lumi on valkoinen.
+valkoinen,fi,1,Paperi on valkoinen.
+valkoinen,fi,2,Hän käyttää valkoinensta mekkoa.
+äiti,fi,0,Minun äiti on hyvin rakastava.
+äiti,fi,1,Johanneksen äiti asuu Helsingissä.
+äiti,fi,2,Halaisin äitini.
+isä,fi,0,Minun isä tekee töitä paljon.
+isä,fi,1,Marian isä on opettaja.
+isä,fi,2,Soitin isä:lleni.
+veli,fi,0,Minun veli asuu lähellä.
+veli,fi,1,Annan veli on opiskelija.
+veli,fi,2,Pelasin jalkapalloa veli:ni kanssa.
+sisko,fi,0,Minun sisko on paras ystäväni.
+sisko,fi,1,Peterin sisko opiskelee lääketiedettä.
+sisko,fi,2,Lähdin ulos sisko:ni kanssa.
+rouge,fr,0,La voiture est rouge.
+rouge,fr,1,Elle a peint le mur en rouge.
+rouge,fr,2,Il a choisi la couleur rouge.
+bleu,fr,0,Le ciel est bleu.
+bleu,fr,1,Elle porte une chemise bleue.
+bleu,fr,2,La mer semble bleu.
+vert,fr,0,L'herbe est WORTe.
+vert,fr,1,Les feuilles sont WORTes.
+vert,fr,2,Elle achète une robe WORTe.
+jaune,fr,0,Le soleil paraît jaune.
+jaune,fr,1,La banane est jaune.
+jaune,fr,2,Il a peint la chambre en jaune.
+noir,fr,0,Le chat est noir.
+noir,fr,1,La nuit est noire.
+noir,fr,2,Il porte un manteau noir.
+blanc,fr,0,La neige est blance.
+blanc,fr,1,Le papier est blanc.
+blanc,fr,2,Elle porte une robe blance.
+mère,fr,0,Ma mère est très affectueuse.
+mère,fr,1,La mère de Jean vit à Paris.
+mère,fr,2,J'ai serré ma mère dans mes bras.
+père,fr,0,Mon père travaille beaucoup.
+père,fr,1,Le père de Marie est professeur.
+père,fr,2,J'ai appelé mon père.
+frère,fr,0,Mon frère habite près d'ici.
+frère,fr,1,Le frère d'Anna est étudiant.
+frère,fr,2,J'ai joué au foot avec mon frère.
+sœur,fr,0,Ma sœur est ma meilleure amie.
+sœur,fr,1,La sœur de Pierre étudie la médecine.
+sœur,fr,2,Je suis sorti avec ma sœur.
+rojo,es,0,El coche es rojo.
+rojo,es,1,Ella pintó la pared de rojo.
+rojo,es,2,Él eligió el color rojo.
+azul,es,0,El cielo es azul.
+azul,es,1,Ella lleva una camisa azul.
+azul,es,2,El mar parece azul.
+verde,es,0,La hierba es verde.
+verde,es,1,Las hojas son verdes.
+verde,es,2,Ella compra un vestido verde.
+amarillo,es,0,El sol parece amarillo.
+amarillo,es,1,El plátano es amarillo.
+amarillo,es,2,Él pintó la habitación de amarillo.
+negro,es,0,El gato es negro.
+negro,es,1,La noche es negro.
+negro,es,2,Él lleva un abrigo negro.
+blanco,es,0,La nieve es blanco.
+blanco,es,1,El papel es blanco.
+blanco,es,2,Ella lleva un vestido blanco.
+madre,es,0,Mi madre es muy cariñosa.
+madre,es,1,La madre de Juan vive en Madrid.
+madre,es,2,Le di un abrazo a mi madre.
+padre,es,0,Mi padre trabaja mucho.
+padre,es,1,El padre de María es profesor.
+padre,es,2,Llamé a mi padre.
+hermano,es,0,Mi hermano vive cerca.
+hermano,es,1,El hermano de Ana es estudiante.
+hermano,es,2,Jugué al fútbol con mi hermano.
+hermana,es,0,Mi hermana es mi mejor amiga.
+hermana,es,1,La hermana de Pedro estudia medicina.
+hermana,es,2,Salí con mi hermana.
+rood,nl,0,De auto is rood.
+rood,nl,1,Zij verfde de muur rood.
+rood,nl,2,Hij koos de kleur rood.
+blauw,nl,0,De lucht is blauw.
+blauw,nl,1,Zij draagt een blauw shirt.
+blauw,nl,2,De zee lijkt blauw.
+groen,nl,0,Het gras is groen.
+groen,nl,1,De bladeren zijn groen.
+groen,nl,2,Zij koopt een groen jurk.
+geel,nl,0,De zon lijkt geel.
+geel,nl,1,De banaan is geel.
+geel,nl,2,Hij schilderde de kamer geel.
+zwart,nl,0,De kat is zwart.
+zwart,nl,1,De nacht is zwart.
+zwart,nl,2,Hij draagt een zwart jas.
+wit,nl,0,De sneeuw is wit.
+wit,nl,1,Het papier is wit.
+wit,nl,2,Zij draagt een wit jurk.
+moeder,nl,0,Mijn moeder is heel liefdevol.
+moeder,nl,1,De moeder van Jan woont in Amsterdam.
+moeder,nl,2,Ik omhelsde mijn moeder.
+vader,nl,0,Mijn vader werkt veel.
+vader,nl,1,De vader van Maria is leraar.
+vader,nl,2,Ik belde mijn vader.
+broer,nl,0,Mijn broer woont in de buurt.
+broer,nl,1,De broer van Anna is student.
+broer,nl,2,Ik speelde voetbal met mijn broer.
+zus,nl,0,Mijn zus is mijn beste vriendin.
+zus,nl,1,De zus van Peter studeert medicijnen.
+zus,nl,2,Ik ging uit met mijn zus.
+rød,no,0,Bilen er rød.
+rød,no,1,Hun malte veggen rød.
+rød,no,2,Han valgte fargen rød.
+blå,no,0,Himmelen er blå.
+blå,no,1,Hun bærer en blå skjorte.
+blå,no,2,Havet ser blå ut.
+grønn,no,0,Gresset er grønn.
+grønn,no,1,Bladene er grønn.
+grønn,no,2,Hun kjøper en grønn kjole.
+gul,no,0,Solen ser gul ut.
+gul,no,1,Bananen er gul.
+gul,no,2,Han malte rommet gul.
+svart,no,0,Katten er svart.
+svart,no,1,Natten er svart.
+svart,no,2,Han bærer en svart jakke.
+hvit,no,0,Snøen er hvit.
+hvit,no,1,Papiret er hvit.
+hvit,no,2,Hun bærer en hvit kjole.
+mor,no,0,Min mor er veldig kjærlig.
+mor,no,1,Johns mor bor i Oslo.
+mor,no,2,Jeg klemte min mor.
+far,no,0,Min far jobber mye.
+far,no,1,Marias far er lærer.
+far,no,2,Jeg ringte til min far.
+bror,no,0,Min bror bor i nærheten.
+bror,no,1,Annas bror er student.
+bror,no,2,Jeg spilte fotball med min bror.
+søster,no,0,Min søster er min beste venn.
+søster,no,1,Peters søster studerer medisin.
+søster,no,2,Jeg gikk ut med min søster.
+rosso,it,0,La macchina è rosso.
+rosso,it,1,Ha dipinto il muro di rosso.
+rosso,it,2,Ha scelto il colore rosso.
+blu,it,0,Il cielo è blu.
+blu,it,1,Porta una camicia blu.
+blu,it,2,Il mare sembra blu.
+verde,it,0,L'erba è verde.
+verde,it,1,Le foglie sono verdei.
+verde,it,2,Compra un vestito verde.
+giallo,it,0,Il sole sembra giallo.
+giallo,it,1,La banana è giallo.
+giallo,it,2,Ha dipinto la stanza di giallo.
+nero,it,0,Il gatto è nero.
+nero,it,1,La notte è nero.
+nero,it,2,Porta un cappotto nero.
+bianco,it,0,La neve è bianco.
+bianco,it,1,Il foglio è bianco.
+bianco,it,2,Porta un vestito bianco.
+madre,it,0,Mia madre è molto affettuosa.
+madre,it,1,La madre di Giovanni vive a Roma.
+madre,it,2,Ho abbracciato mia madre.
+padre,it,0,Mio padre lavora molto.
+padre,it,1,Il padre di Maria è insegnante.
+padre,it,2,Ho chiamato mio padre.
+fratello,it,0,Mio fratello vive vicino.
+fratello,it,1,Il fratello di Anna è studente.
+fratello,it,2,Ho giocato a calcio con mio fratello.
+sorella,it,0,Mia sorella è la mia migliore amica.
+sorella,it,1,La sorella di Pietro studia medicina.
+sorella,it,2,Sono uscito con mia sorella.
+красный,ru,0,Машина красный.
+красный,ru,1,Она покрасила стену в красный цвет.
+красный,ru,2,Он выбрал красный цвет.
+синий,ru,0,Небо синий.
+синий,ru,1,Она носит синий рубашку.
+синий,ru,2,Море кажется синий.
+зелёный,ru,0,Трава зелёный.
+зелёный,ru,1,Листья зелёный.
+зелёный,ru,2,Она купила зелёный платье.
+жёлтый,ru,0,Солнце кажется жёлтый.
+жёлтый,ru,1,Банан жёлтый.
+жёлтый,ru,2,Он покрасил комнату в жёлтый.
+чёрный,ru,0,Кошка чёрный.
+чёрный,ru,1,Ночь чёрный.
+чёрный,ru,2,Он носит чёрный куртку.
+белый,ru,0,Снег белый.
+белый,ru,1,Бумага белый.
+белый,ru,2,Она носит белый платье.
+мать,ru,0,Моя мать очень ласковая.
+мать,ru,1,мать Ивана живёт в Москве.
+мать,ru,2,Я обнял свою мать.
+отец,ru,0,Мой отец много работает.
+отец,ru,1,отец Марии — учитель.
+отец,ru,2,Я позвонил своему отецу.
+брат,ru,0,Мой брат живёт рядом.
+брат,ru,1,брат Анны — студент.
+брат,ru,2,Я играл в футбол с моим братом.
+сестра,ru,0,Моя сестра — моя лучшая подруга.
+сестра,ru,1,сестра Петра изучает медицину.
+сестра,ru,2,Я вышел с моей сестраой.
+أحمر,ar,0,السيارة أحمر.
+أحمر,ar,1,طلت الجدار باللون أحمر.
+أحمر,ar,2,اختار لون أحمر.
+أزرق,ar,0,السماء أزرق.
+أزرق,ar,1,ترتدي قميصاً أزرق.
+أزرق,ar,2,يبدو البحر أزرق.
+أخضر,ar,0,العشب أخضر.
+أخضر,ar,1,الأوراق أخضر.
+أخضر,ar,2,اشترت فستاناً أخضر.
+أصفر,ar,0,تبدو الشمس أصفر.
+أصفر,ar,1,الموزة أصفر.
+أصفر,ar,2,طلى الغرفة باللون أصفر.
+أسود,ar,0,القطة أسود.
+أسود,ar,1,الليل أسود.
+أسود,ar,2,يرتدي معطفاً أسود.
+أبيض,ar,0,الثلج أبيض.
+أبيض,ar,1,الورقة أبيض.
+أبيض,ar,2,ترتدي فستاناً أبيض.
+أم,ar,0,أمي حنونة جداً.
+أم,ar,1,أم يوحنا تسكن في القاهرة.
+أم,ar,2,احتضنت أم.
+أب,ar,0,أب يعمل كثيراً.
+أب,ar,1,أب ماريا معلم.
+أب,ar,2,اتصلت بأب.
+أخ,ar,0,أخ يسكن قريباً.
+أخ,ar,1,أخ آنا طالب.
+أخ,ar,2,لعبت كرة القدم مع أخ.
+أخت,ar,0,أخت هي صديقتي المقربة.
+أخت,ar,1,أخت بطرس تدرس الطب.
+أخت,ar,2,خرجت مع أخت.
+赤,ja,0,車は赤です。
+赤,ja,1,彼女は壁を赤に塗りました。
+赤,ja,2,彼は赤の色を選びました。
+青,ja,0,空は青です。
+青,ja,1,彼女は青のシャツを着ています。
+青,ja,2,海は青に見えます。
+緑,ja,0,草は緑です。
+緑,ja,1,葉っぱは緑です。
+緑,ja,2,彼女は緑のドレスを買いました。
+黄色,ja,0,太陽は黄色に見えます。
+黄色,ja,1,バナナは黄色です。
+黄色,ja,2,彼は部屋を黄色に塗りました。
+黒,ja,0,猫は黒です。
+黒,ja,1,夜は黒です。
+黒,ja,2,彼は黒のコートを着ています。
+白,ja,0,雪は白です。
+白,ja,1,紙は白です。
+白,ja,2,彼女は白のドレスを着ています。
+母,ja,0,私の母はとても優しいです。
+母,ja,1,田中さんの母は東京に住んでいます。
+母,ja,2,私は母を抱きしめました。
+父,ja,0,私の父はよく働きます。
+父,ja,1,山田さんの父は教師です。
+父,ja,2,私は父に電話しました。
+兄,ja,0,私の兄は近くに住んでいます。
+兄,ja,1,田中さんの兄は学生です。
+兄,ja,2,私は兄とサッカーをしました。
+姉,ja,0,私の姉は親友です。
+姉,ja,1,山田さんの姉は医学を勉強しています。
+姉,ja,2,私は姉と出かけました。
+빨강,ko,0,차는 빨강색입니다.
+빨강,ko,1,그녀는 벽을 빨강색으로 칠했습니다.
+빨강,ko,2,그는 빨강색을 선택했습니다.
+파랑,ko,0,하늘은 파랑색입니다.
+파랑,ko,1,그녀는 파랑색 셔츠를 입고 있습니다.
+파랑,ko,2,바다가 파랑색으로 보입니다.
+초록,ko,0,풀은 초록색입니다.
+초록,ko,1,나뭇잎은 초록색입니다.
+초록,ko,2,그녀는 초록색 드레스를 샀습니다.
+노랑,ko,0,태양이 노랑색으로 보입니다.
+노랑,ko,1,바나나는 노랑색입니다.
+노랑,ko,2,그는 방을 노랑색으로 칠했습니다.
+검정,ko,0,고양이는 검정색입니다.
+검정,ko,1,밤은 검정색입니다.
+검정,ko,2,그는 검정색 코트를 입고 있습니다.
+하양,ko,0,눈은 하양색입니다.
+하양,ko,1,종이는 하양색입니다.
+하양,ko,2,그녀는 하양색 드레스를 입고 있습니다.
+어머니,ko,0,제 어머니는 매우 다정합니다.
+어머니,ko,1,김씨의 어머니는 서울에 삽니다.
+어머니,ko,2,저는 어머니를 안았습니다.
+아버지,ko,0,제 아버지는 열심히 일합니다.
+아버지,ko,1,이씨의 아버지는 선생님입니다.
+아버지,ko,2,저는 아버지에게 전화했습니다.
+형,ko,0,제 형는 근처에 삽니다.
+형,ko,1,김씨의 형는 학생입니다.
+형,ko,2,저는 형와 축구를 했습니다.
+누나,ko,0,제 누나는 제 가장 친한 친구입니다.
+누나,ko,1,이씨의 누나는 의학을 공부합니다.
+누나,ko,2,저는 누나와 외출했습니다.
+kırmızı,tr,0,Araba kırmızı.
+kırmızı,tr,1,Duvarı kırmızı boyadı.
+kırmızı,tr,2,kırmızı rengi seçti.
+mavi,tr,0,Gökyüzü mavi.
+mavi,tr,1,mavi bir gömlek giyiyor.
+mavi,tr,2,Deniz mavi görünüyor.
+yeşil,tr,0,Çimen yeşil.
+yeşil,tr,1,Yapraklar yeşil.
+yeşil,tr,2,yeşil bir elbise satın aldı.
+sarı,tr,0,Güneş sarı görünüyor.
+sarı,tr,1,Muz sarı.
+sarı,tr,2,Odayı sarı boyadı.
+siyah,tr,0,Kedi siyah.
+siyah,tr,1,Gece siyah.
+siyah,tr,2,siyah bir ceket giyiyor.
+beyaz,tr,0,Kar beyaz.
+beyaz,tr,1,Kağıt beyaz.
+beyaz,tr,2,beyaz bir elbise giyiyor.
+anne,tr,0,Annem çok şefkatli.
+anne,tr,1,Ahmet'in annesi İstanbul'da yaşıyor.
+anne,tr,2,Annemi kucakladım.
+baba,tr,0,Babam çok çalışıyor.
+baba,tr,1,Ayşe'nin babası öğretmen.
+baba,tr,2,Babama telefon ettim.
+ağabey,tr,0,ağabey yakınımda yaşıyor.
+ağabey,tr,1,Ali'nin ağabeyu öğrenci.
+ağabey,tr,2,ağabey'umla futbol oynadım.
+abla,tr,0,abla en iyi arkadaşım.
+abla,tr,1,Mehmet'in ablau tıp okuyor.
+abla,tr,2,abla'umla dışarı çıktım.
+κόκκινο,el,0,Το αυτοκίνητο είναι κόκκινο.
+κόκκινο,el,1,Έβαψε τον τοίχο κόκκινο.
+κόκκινο,el,2,Διάλεξε το χρώμα κόκκινο.
+μπλε,el,0,Ο ουρανός είναι μπλε.
+μπλε,el,1,Φοράει μπλε πουκάμισο.
+μπλε,el,2,Η θάλασσα φαίνεται μπλε.
+πράσινο,el,0,Το γρασίδι είναι πράσινο.
+πράσινο,el,1,Τα φύλλα είναι πράσινο.
+πράσινο,el,2,Αγόρασε πράσινο φόρεμα.
+κίτρινο,el,0,Ο ήλιος φαίνεται κίτρινο.
+κίτρινο,el,1,Η μπανάνα είναι κίτρινο.
+κίτρινο,el,2,Έβαψε το δωμάτιο κίτρινο.
+μαύρο,el,0,Η γάτα είναι μαύρο.
+μαύρο,el,1,Η νύχτα είναι μαύρο.
+μαύρο,el,2,Φοράει μαύρο παλτό.
+άσπρο,el,0,Το χιόνι είναι άσπρο.
+άσπρο,el,1,Το χαρτί είναι άσπρο.
+άσπρο,el,2,Φοράει άσπρο φόρεμα.
+μητέρα,el,0,Η μητέρα μου είναι πολύ τρυφερή.
+μητέρα,el,1,Η μητέρα του Γιάννη ζει στην Αθήνα.
+μητέρα,el,2,Αγκάλιασα τη μητέρα μου.
+πατέρας,el,0,Ο πατέρας μου δουλεύει πολύ.
+πατέρας,el,1,Ο πατέρας της Μαρίας είναι δάσκαλος.
+πατέρας,el,2,Τηλεφώνησα στον πατέρας μου.
+αδερφός,el,0,Ο αδερφός μου ζει κοντά.
+αδερφός,el,1,Ο αδερφός της Άννας είναι φοιτητής.
+αδερφός,el,2,Έπαιξα ποδόσφαιρο με τον αδερφός μου.
+αδερφή,el,0,Η αδερφή μου είναι η καλύτερή μου φίλη.
+αδερφή,el,1,Η αδερφή του Πέτρου σπουδάζει ιατρική.
+αδερφή,el,2,Βγήκα με τη αδερφή μου.
+लाल,hi,0,गाड़ी लाल है।
+लाल,hi,1,उसने दीवार को लाल रंग से रंगा।
+लाल,hi,2,उसने लाल रंग चुना।
+नीला,hi,0,आकाश नीला है।
+नीला,hi,1,वह नीला कमीज पहनती है।
+नीला,hi,2,समुद्र नीला दिखता है।
+हरा,hi,0,घास हरा है।
+हरा,hi,1,पत्तियाँ हरा हैं।
+हरा,hi,2,उसने हरा पोशाक खरीदी।
+पीला,hi,0,सूरज पीला दिखता है।
+पीला,hi,1,केला पीला है।
+पीला,hi,2,उसने कमरे को पीला रंग से रंगा।
+काला,hi,0,बिल्ली काला है।
+काला,hi,1,रात काला है।
+काला,hi,2,वह काला कोट पहनता है।
+सफेद,hi,0,बर्फ सफेद है।
+सफेद,hi,1,कागज सफेद है।
+सफेद,hi,2,वह सफेद पोशाक पहनती है।
+माँ,hi,0,मेरी माँ बहुत दयालु हैं।
+माँ,hi,1,राम की माँ दिल्ली में रहती हैं।
+माँ,hi,2,मैंने अपनी माँ को गले लगाया।
+पिता,hi,0,मेरे पिता बहुत मेहनत करते हैं।
+पिता,hi,1,सीता के पिता शिक्षक हैं।
+पिता,hi,2,मैंने अपने पिता को फोन किया।
+भाई,hi,0,मेरा भाई पास में रहता है।
+भाई,hi,1,अनु का भाई छात्र है।
+भाई,hi,2,मैंने अपने भाई के साथ फुटबॉल खेला।
+बहन,hi,0,मेरी बहन मेरी सबसे अच्छी दोस्त है।
+बहन,hi,1,पीटर की बहन चिकित्सा पढ़ती है।
+बहन,hi,2,मैं अपनी बहन के साथ बाहर गया।
+rauður,is,0,Bíllinn er rauður.
+rauður,is,1,Hún málaði vegginn rauður.
+rauður,is,2,Hann valdi rauður litinn.
+blár,is,0,Himinninn er blár.
+blár,is,1,Hún ber blár skyrtu.
+blár,is,2,Hafið lítur blár út.
+grænn,is,0,Grasið er grænn.
+grænn,is,1,Laufin eru grænn.
+grænn,is,2,Hún kaupir grænn kjól.
+gulur,is,0,Sólin lítur gulur út.
+gulur,is,1,Bananinn er gulur.
+gulur,is,2,Hann málaði herbergið gulur.
+svartur,is,0,Kötturinn er svartur.
+svartur,is,1,Nóttin er svartur.
+svartur,is,2,Hann ber svartur jakka.
+hvítur,is,0,Snjórinn er hvítur.
+hvítur,is,1,Pappírinn er hvítur.
+hvítur,is,2,Hún ber hvítur kjól.
+móðir,is,0,Mín móðir er mjög hlýleg.
+móðir,is,1,móðir Jóhanns býr í Reykjavík.
+móðir,is,2,Ég faðmaði mína móðir.
+faðir,is,0,Minn faðir vinnur mikið.
+faðir,is,1,faðir Maríu er kennari.
+faðir,is,2,Ég hringdi í minn faðir.
+bróðir,is,0,Minn bróðir býr nálægt.
+bróðir,is,1,bróðir Önnu er nemandi.
+bróðir,is,2,Ég spilaði fótbolta með mínum bróðir.
+systir,is,0,Mín systir er minn besti vinur.
+systir,is,1,systir Péturs les læknisfræði.
+systir,is,2,Ég fór út með mína systir.
+červený,cs,0,Auto je červený.
+červený,cs,1,Natřela zeď červený barvou.
+červený,cs,2,Zvolil červený barvu.
+modrý,cs,0,Obloha je modrý.
+modrý,cs,1,Nosí modrý košili.
+modrý,cs,2,Moře vypadá modrý.
+zelený,cs,0,Tráva je zelený.
+zelený,cs,1,Listy jsou zelený.
+zelený,cs,2,Koupila zelený šaty.
+žlutý,cs,0,Slunce vypadá žlutý.
+žlutý,cs,1,Banán je žlutý.
+žlutý,cs,2,Natřel pokoj žlutý barvou.
+černý,cs,0,Kočka je černý.
+černý,cs,1,Noc je černý.
+černý,cs,2,Nosí černý kabát.
+bílý,cs,0,Sníh je bílý.
+bílý,cs,1,Papír je bílý.
+bílý,cs,2,Nosí bílý šaty.
+matka,cs,0,Moje matka je velmi laskavá.
+matka,cs,1,matka Jana žije v Praze.
+matka,cs,2,Objal jsem svou matka.
+otec,cs,0,Můj otec hodně pracuje.
+otec,cs,1,otec Marie je učitel.
+otec,cs,2,Zavolal jsem svému oteci.
+bratr,cs,0,Můj bratr bydlí blízko.
+bratr,cs,1,bratr Anny je student.
+bratr,cs,2,Hrál jsem fotbal s mým bratrem.
+sestra,cs,0,Moje sestra je moje nejlepší přítelkyně.
+sestra,cs,1,sestra Petra studuje medicínu.
+sestra,cs,2,Šel jsem ven s mou sestraou.
+vermell,ca,0,El cotxe és vermell.
+vermell,ca,1,Ha pintat la paret de vermell.
+vermell,ca,2,Ha triat el color vermell.
+blau,ca,0,El cel és blau.
+blau,ca,1,Porta una camisa blau.
+blau,ca,2,El mar sembla blau.
+verd,ca,0,L'herba és verd.
+verd,ca,1,Les fulles són verds.
+verd,ca,2,Compra un vestit verd.
+groc,ca,0,El sol sembla groc.
+groc,ca,1,El plàtan és groc.
+groc,ca,2,Ha pintat l'habitació de groc.
+negre,ca,0,El gat és negre.
+negre,ca,1,La nit és negre.
+negre,ca,2,Porta un abric negre.
+blanc,ca,0,La neu és blanc.
+blanc,ca,1,El paper és blanc.
+blanc,ca,2,Porta un vestit blanc.
+mare,ca,0,La meva mare és molt afectuosa.
+mare,ca,1,La mare de Joan viu a Barcelona.
+mare,ca,2,He abraçat la meva mare.
+pare,ca,0,El meu pare treballa molt.
+pare,ca,1,El pare de Maria és professor.
+pare,ca,2,He trucat al meu pare.
+germà,ca,0,El meu germà viu a prop.
+germà,ca,1,El germà d'Anna és estudiant.
+germà,ca,2,He jugat a futbol amb el meu germà.
+germana,ca,0,La meva germana és la meva millor amiga.
+germana,ca,1,La germana de Pere estudia medicina.
+germana,ca,2,He sortit amb la meva germana.
+merah,id,0,Mobil itu merah.
+merah,id,1,Dia mengecat dinding dengan warna merah.
+merah,id,2,Dia memilih warna merah.
+biru,id,0,Langit biru.
+biru,id,1,Dia memakai kemeja biru.
+biru,id,2,Laut terlihat biru.
+hijau,id,0,Rumput hijau.
+hijau,id,1,Daun-daun hijau.
+hijau,id,2,Dia membeli gaun hijau.
+kuning,id,0,Matahari tampak kuning.
+kuning,id,1,Pisang itu kuning.
+kuning,id,2,Dia mengecat kamar dengan warna kuning.
+hitam,id,0,Kucing itu hitam.
+hitam,id,1,Malam itu hitam.
+hitam,id,2,Dia memakai jaket hitam.
+putih,id,0,Salju itu putih.
+putih,id,1,Kertas itu putih.
+putih,id,2,Dia memakai gaun putih.
+ibu,id,0,Ibuku sangat penyayang.
+ibu,id,1,Ibu Yohanes tinggal di Jakarta.
+ibu,id,2,Aku memeluk ibuku.
+ayah,id,0,Ayahku bekerja keras.
+ayah,id,1,Ayah Maria adalah guru.
+ayah,id,2,Aku menelepon ayahku.
+saudara,id,0,saudaraku tinggal di dekat sini.
+saudara,id,1,saudara Ana adalah mahasiswa.
+saudara,id,2,Aku bermain sepak bola dengan saudaraku.
+saudari,id,0,saudariku adalah sahabatku.
+saudari,id,1,saudari Petrus belajar kedokteran.
+saudari,id,2,Aku pergi keluar dengan saudariku.
+nyekundu,sw,0,Gari ni nyekundu.
+nyekundu,sw,1,Alipaka ukuta rangi ya nyekundu.
+nyekundu,sw,2,Alichagua rangi ya nyekundu.
+bluu,sw,0,Anga ni bluu.
+bluu,sw,1,Anavaa shati ya bluu.
+bluu,sw,2,Bahari inaonekana bluu.
+kijani,sw,0,Nyasi ni kijani.
+kijani,sw,1,Majani ni kijani.
+kijani,sw,2,Alinunua gauni la kijani.
+njano,sw,0,Jua linaonekana njano.
+njano,sw,1,Ndizi ni njano.
+njano,sw,2,Alipaka chumba rangi ya njano.
+nyeusi,sw,0,Paka ni nyeusi.
+nyeusi,sw,1,Usiku ni nyeusi.
+nyeusi,sw,2,Anavaa koti la nyeusi.
+nyeupe,sw,0,Theluji ni nyeupe.
+nyeupe,sw,1,Karatasi ni nyeupe.
+nyeupe,sw,2,Anavaa gauni la nyeupe.
+mama,sw,0,mama wangu ni mpole sana.
+mama,sw,1,mama wa Yohana anaishi Nairobi.
+mama,sw,2,Nilimkumbatia mama wangu.
+baba,sw,0,baba wangu anafanya kazi sana.
+baba,sw,1,baba wa Maria ni mwalimu.
+baba,sw,2,Nilipiga simu baba wangu.
+kaka,sw,0,kaka wangu anaishi karibu.
+kaka,sw,1,kaka wa Anna ni mwanafunzi.
+kaka,sw,2,Nilicheza mpira na kaka wangu.
+dada,sw,0,dada wangu ni rafiki yangu wa karibu.
+dada,sw,1,dada wa Petro anasomea dawa.
+dada,sw,2,Nilitoka nje na dada wangu.
+سرخ,ur,0,گاڑی سرخ ہے۔
+سرخ,ur,1,اس نے دیوار کو سرخ رنگ کیا۔
+سرخ,ur,2,اس نے سرخ رنگ چنا۔
+نیلا,ur,0,آسمان نیلا ہے۔
+نیلا,ur,1,وہ نیلا قمیص پہنتی ہے۔
+نیلا,ur,2,سمندر نیلا لگتا ہے۔
+سبز,ur,0,گھاس سبز ہے۔
+سبز,ur,1,پتے سبز ہیں۔
+سبز,ur,2,اس نے سبز لباس خریدا۔
+پیلا,ur,0,سورج پیلا لگتا ہے۔
+پیلا,ur,1,کیلا پیلا ہے۔
+پیلا,ur,2,اس نے کمرے کو پیلا رنگ کیا۔
+کالا,ur,0,بلی کالا ہے۔
+کالا,ur,1,رات کالا ہے۔
+کالا,ur,2,وہ کالا کوٹ پہنتا ہے۔
+سفید,ur,0,برف سفید ہے۔
+سفید,ur,1,کاغذ سفید ہے۔
+سفید,ur,2,وہ سفید لباس پہنتی ہے۔
+ماں,ur,0,میری ماں بہت مہربان ہیں۔
+ماں,ur,1,یوحنا کی ماں کراچی میں رہتی ہیں۔
+ماں,ur,2,میں نے اپنی ماں کو گلے لگایا۔
+باپ,ur,0,میرے باپ بہت محنت کرتے ہیں۔
+باپ,ur,1,مریم کے باپ استاد ہیں۔
+باپ,ur,2,میں نے اپنے باپ کو فون کیا۔
+بھائی,ur,0,میرا بھائی قریب رہتا ہے۔
+بھائی,ur,1,آنا کا بھائی طالب علم ہے۔
+بھائی,ur,2,میں نے اپنے بھائی کے ساتھ فٹبال کھیلا۔
+بہن,ur,0,میری بہن میری بہترین دوست ہے۔
+بہن,ur,1,پیٹر کی بہن طب پڑھ رہی ہے۔
+بہن,ur,2,میں اپنی بہن کے ساتھ باہر گیا۔

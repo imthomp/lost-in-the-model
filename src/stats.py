@@ -37,11 +37,13 @@ except ImportError:
 
 RESULTS_DIR = "results"
 MODEL_SAFE_NAMES = {
-    "mbert":  "bert-base-multilingual-cased",
-    "xlmr":   "xlm-roberta-large",
-    "llama3": "meta-llama/Meta-Llama-3-8B",
-    "aya":    "CohereForAI/aya-expanse-8b",
-    "llama31":"meta-llama/Llama-3.1-8B",
+    "mbert":   "bert-base-multilingual-cased",
+    "xlmr":    "xlm-roberta-large",
+    "llama3":  "meta-llama/Meta-Llama-3-8B",
+    "aya":     "CohereForAI/aya-expanse-8b",
+    "llama31": "meta-llama/Llama-3.1-8B",
+    "mistral": "mistralai/Mistral-7B-v0.1",
+    "gemma":   "google/gemma-7b",
 }
 
 
@@ -270,7 +272,7 @@ def save_plot(model_key: str, stat_rows: list[dict]):
     ax1.fill_between(layers, ci_lo, ci_hi, alpha=0.25, color="crimson",
                      label="95% bootstrap CI")
     ax1.plot(layers, deltas, color="crimson", linewidth=2, marker="o",
-             markersize=4, label="Δ (unt − ctrl)")
+             markersize=5, label="Δ (unt − ctrl)")
 
     # Significance markers above/below zero line
     for l, d_val, p in zip(layers, deltas, p_vals):
@@ -278,15 +280,16 @@ def save_plot(model_key: str, stat_rows: list[dict]):
             sym = "***" if p < 0.001 else "**" if p < 0.01 else "*"
             offset = 0.003 if d_val >= 0 else -0.006
             ax1.text(l, d_val + offset, sym, ha="center", va="bottom",
-                     fontsize=7, color="crimson")
+                     fontsize=9, color="crimson")
 
-    ax1.set_ylabel("Δ$_L$  (mean d_en: unt − ctrl)")
+    ax1.set_ylabel("Δ$_L$  (mean d_en: unt − ctrl)", fontsize=11)
     ax1.set_title(
         f"Statistical significance of semantic flattening — {model_name}\n"
         f"Δ < 0 = untranslatables closer to English anchor than controls",
-        fontsize=9
+        fontsize=11
     )
-    ax1.legend(fontsize=8)
+    ax1.legend(fontsize=10)
+    ax1.tick_params(labelsize=9)
     ax1.set_xticks(layers)
     ax1.set_xticklabels([])
 
@@ -298,16 +301,17 @@ def save_plot(model_key: str, stat_rows: list[dict]):
                 label="small effect (|d|=0.2)")
     ax2.axhline(-0.5, color="gray",   linewidth=0.6, linestyle="-.",
                 label="medium effect (|d|=0.5)")
-    ax2.set_xlabel("Layer")
-    ax2.set_ylabel("Cohen's d")
-    ax2.set_title("Effect size by layer", fontsize=9)
-    ax2.legend(fontsize=7)
+    ax2.set_xlabel("Layer", fontsize=11)
+    ax2.set_ylabel("Cohen's d", fontsize=11)
+    ax2.set_title("Effect size by layer", fontsize=11)
+    ax2.legend(fontsize=9)
+    ax2.tick_params(labelsize=9)
     ax2.set_xticks(layers)
 
     fig.tight_layout()
     safe = model_name.replace("/", "_")
     out_path = os.path.join(RESULTS_DIR, f"stats_{safe}.png")
-    fig.savefig(out_path, dpi=150, bbox_inches="tight")
+    fig.savefig(out_path, dpi=250, bbox_inches="tight")
     print(f"Plot saved to {out_path}")
     plt.close(fig)
 
@@ -316,7 +320,9 @@ def save_plot(model_key: str, stat_rows: list[dict]):
 
 def main():
     parser = argparse.ArgumentParser(description="Statistical significance for d_en results.")
-    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "aya", "llama31", "both", "all"],
+    parser.add_argument("--model",
+                        choices=["mbert", "xlmr", "llama3", "aya", "llama31",
+                                 "mistral", "gemma", "both", "all"],
                         default="both")
     parser.add_argument("--n-boot", type=int, default=10_000,
                         help="Bootstrap iterations (default: 10000)")
@@ -325,8 +331,8 @@ def main():
     args = parser.parse_args()
 
     models = (["mbert", "xlmr"] if args.model == "both" else
-              ["mbert", "xlmr", "llama3", "aya", "llama31"] if args.model == "all" else
-              [args.model])
+              ["mbert", "xlmr", "llama3", "aya", "llama31", "mistral", "gemma"]
+              if args.model == "all" else [args.model])
     for model_key in models:
         stat_rows = run_stats(model_key, args.n_boot, args.n_perm)
         save_csv(model_key, stat_rows)

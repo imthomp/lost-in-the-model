@@ -133,13 +133,14 @@ def facts_layerstats():
     for label, fname, cap in APPENDIX_MODELS:
         lr = sorted(by_label[label], key=lambda r: int(r["layer"]))
         lines = []
-        lines.append(r"\begin{table}[h]\centering\footnotesize")
+        lines.append(r"\begin{table}[h]\centering\scriptsize\setlength{\tabcolsep}{3pt}")
         lines.append(
             r"\caption{Per-layer $\Delta_L$ for %s: bootstrap mean, 95\%% CI, "
             r"permutation $p$, BH-corrected $q$ ($^{*}q<0.05$), Cohen's $d$.}" % cap)
-        lines.append(r"\begin{tabular}{rrrrrr}")
+        lines.append(r"\resizebox{\linewidth}{!}{%")
+        lines.append(r"\begin{tabular}{rrrrrrr}")
         lines.append(r"\toprule")
-        lines.append(r"L & $\Delta_L$ & 95\% CI & $p$ & $q$ & $d$ \\")
+        lines.append(r"L & $\Delta_L$ & CI$_{\text{lo}}$ & CI$_{\text{hi}}$ & $p$ & $q$ & $d$ \\")
         lines.append(r"\midrule")
         for r in lr:
             L = int(r["layer"])
@@ -149,10 +150,10 @@ def facts_layerstats():
             q = float(r["q_bh"])
             cd = float(r["cohens_d"])
             lines.append(
-                f"{L} & {d:+.3f} & [{lo:+.3f},\\,{hi:+.3f}] & "
+                f"{L} & {d:+.3f} & {lo:+.3f} & {hi:+.3f} & "
                 f"{p:.3f} & {q:.3f}{_qmark(q)} & {cd:+.2f} \\\\")
         lines.append(r"\bottomrule")
-        lines.append(r"\end{tabular}")
+        lines.append(r"\end{tabular}}")
         lines.append(r"\end{table}")
         with open(os.path.join(PAPER, fname), "w") as fh:
             fh.write("\n".join(lines) + "\n")
@@ -650,6 +651,7 @@ def facts_newmodels():
     lines = [r"\begin{table}[t]",
              r"\centering\footnotesize\setlength{\tabcolsep}{5pt}",
              r"\renewcommand{\arraystretch}{0.95}",
+             r"\resizebox{\linewidth}{!}{%",
              r"\begin{tabular}{llll}", r"\toprule",
              r"\textbf{Model} & \textbf{Input} & \textbf{Middle} & "
              r"\textbf{Output prep} \\", r"\midrule"]
@@ -657,7 +659,7 @@ def facts_newmodels():
         rows = read_csv(fname)
         lines.append(f"{name} & {cell(rows, li)} & {cell(rows, lm)} & "
                      f"{cell(rows, lo)} \\\\")
-    lines += [r"\bottomrule", r"\end{tabular}",
+    lines += [r"\bottomrule", r"\end{tabular}}",
               r"\caption{Matched per-language $\Delta_L$ at the three phase zones "
               r"(input, middle, output preparation, at proportionally matched "
               r"depths) for the models added in this version. Llama-3-70B reproduces "
@@ -1264,6 +1266,21 @@ def emit():
         fh.write("\n".join(lines) + "\n")
 
 
+def facts_nonemotional():
+    """Non-emotional universal control robustness check (color + kinship terms)."""
+    path = os.path.join(RESULTS, "nonemotional_stats.json")
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        d = json.load(f)
+    layer = d["layer"]
+    src = "nonemotional_stats"
+    add("nonemotionalN",     d["n_nonemotional"],  src, f"n non-emotional universal controls at L{layer}", fmt=f"{d['n_nonemotional']}")
+    add("nonemotionalDelta", abs(d["delta_nonemot"]), src, f"abs delta unt vs nonemotional at L{layer}",   fmt=f"{abs(d['delta_nonemot']):.3f}")
+    add("nonemotionalD",     abs(d["d_nonemot"]),  src, f"abs Cohen d unt vs nonemotional at L{layer}",   fmt=f"{abs(d['d_nonemot']):.2f}")
+    add("nonemotionalP",     d["p_nonemot"],       src, f"permutation p unt vs nonemotional at L{layer}", fmt=f"{d['p_nonemot']:.3f}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -1277,7 +1294,8 @@ def main():
                facts_anchor_length_corr, facts_probe_ablation,
                facts_patching, facts_misc, facts_steering, facts_lora_ppl,
                facts_heldout, facts_lora_heldout, facts_sensitivity,
-               facts_review5, facts_steering_controls, facts_blend_breakdown, facts_newmodels):
+               facts_review5, facts_steering_controls, facts_blend_breakdown, facts_newmodels,
+               facts_nonemotional):
         try:
             fn()
         except Exception as e:
