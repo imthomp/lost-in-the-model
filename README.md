@@ -7,9 +7,9 @@ This repository accompanies the paper:
 
 Culturally untranslatable words — *saudade*, *Schadenfreude*, *janteloven* — lack a precise English equivalent, yet multilingual LLMs represent them geometrically closer to their English glosses than matched translatable controls. This effect follows a **bipartite layer profile** in multilingually-trained decoders: present at input-routing layers (L1–2) and output-preparation layers (L21–31), absent in concept-encoding middle layers (L10–20). The output-preparation effect is causally steerable: pushing representations away from the English anchor flips the model's explanation of a word from English into its own language.
 
-## Dataset
+## Dataset: LACUNA
 
-The core dataset lives in `data/`:
+**LACUNA** (Lexical Alignment of Culturally UNtranslatable Abstractions) is a matched-pair benchmark of culturally untranslatable words paired with translatable controls across 23 languages. The core dataset lives in `data/`:
 
 | File | Description |
 |---|---|
@@ -137,6 +137,8 @@ results/
 ```
 
 ## Citation
+
+If you use the LACUNA dataset, please cite the paper:
 
 ```bibtex
 @inproceedings{thompson2027lost,

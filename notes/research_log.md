@@ -1771,3 +1771,37 @@ Replaced with `nostalgebraist2020` (logit lens, already in references.bib, corre
 ### Page layout
 - 14 pages: 8 content (Conclusion ends page 8) + 1 Limitations (exempt) + 1 bib + 4 appendix
 - Zero Overfull errors
+
+---
+
+## Session: 2026-07-08 — LACUNA naming, figure fixes, citation boosting
+
+### Benchmark named: LACUNA
+- Full name: Lexical Alignment of Culturally UNtranslatable Abstractions
+- Introduced in §2 subsection heading and first sentence of dataset section
+- README updated: `## Dataset: LACUNA` with one-paragraph description
+- BibTeX citation stub updated with "If you use the LACUNA dataset" note
+
+### Figure 1 (saudade profile) fixes
+- Legend label: `\textit{saudade}` → `$\it{saudade}$` (matplotlib mathtext)
+- Phase labels: moved to `ax.get_xaxis_transform()` (axis-fraction y) so they
+  sit at top of axes and never overlap data lines
+- Legend: moved from `upper right` to `lower right`
+- Height: 2.6 → 2.4 (slight reduction for space recovery, no visual crowding)
+
+### Conclusion overflow fixed (was spilling ~10 lines onto page 9)
+- "Generality and scale" paragraph tightened from ~19 lines to ~8 lines
+- Appendix pointer integrated into the paragraph rather than a standalone sentence
+- Net: ~10 lines recovered; Conclusion now ends cleanly on page 8
+
+### Four citations added
+- `zou2023representation`: Representation Engineering (Zou et al. 2023) — wired into
+  steering section as methodological precedent
+- `li2023inference`: Inference-Time Intervention (Li et al. 2023) — same location
+- `meng2022locating`: ROME locate-then-edit (Meng et al. 2022) — wired into related
+  work alongside Dumas et al.
+- `wierzbicka1997`: Understanding Cultures through Their Key Words — wired into
+  dataset §2 alongside Cassin and Lomas
+
+### Final compile
+- 14 pages, zero Overfull, `[8] (./main.bbl` confirmed — layout intact

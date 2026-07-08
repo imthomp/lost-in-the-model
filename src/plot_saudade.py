@@ -69,14 +69,14 @@ def main():
     unt_mean  = group_mean(by_word, pt_unt, layers)
     ctrl_mean = group_mean(by_word, pt_ctrl, layers)
 
-    fig, ax = plt.subplots(figsize=(6.8, 2.6))
+    fig, ax = plt.subplots(figsize=(6.8, 2.4))
 
-    # Phase shading
-    phase_labels = {"input-routing": "input-routing", "middle": "middle", "output-prep": "output-prep"}
+    # Phase shading — labels at top of axes in axis-fraction y so they never hit data
     for lo, hi, color, label in PHASES:
         ax.axvspan(lo - 0.5, hi + 0.5, color=color, alpha=0.55, zorder=0)
-        ax.text((lo + hi) / 2, 0.745, label, ha="center", va="top",
-                fontsize=7.5, color="#555555", style="italic", zorder=5)
+        ax.text((lo + hi) / 2, 0.97, label, ha="center", va="top",
+                fontsize=7.5, color="#555555", style="italic", zorder=5,
+                transform=ax.get_xaxis_transform())
 
     # Group means
     ax.plot(x, ctrl_mean, color=STEEL, linewidth=1.8, linestyle="--",
@@ -86,7 +86,7 @@ def main():
 
     # Saudade individually
     ax.plot(x, saudade_y, color=CRIMSON, linewidth=2.6, linestyle="-",
-            label=r"\textit{saudade} (individual)", zorder=4)
+            label=r"$\it{saudade}$ (individual)", zorder=4)
 
     # Label saudade at L26
     l26_idx = layers.index(26)
@@ -116,7 +116,7 @@ def main():
     ax.tick_params(labelsize=9)
     ax.grid(alpha=0.15, zorder=1)
 
-    legend = ax.legend(fontsize=8.5, loc="upper right", framealpha=0.9,
+    legend = ax.legend(fontsize=8.5, loc="lower right", framealpha=0.9,
                        edgecolor="#cccccc")
 
     fig.tight_layout()
