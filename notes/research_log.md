@@ -1803,5 +1803,13 @@ Replaced with `nostalgebraist2020` (logit lens, already in references.bib, corre
 - `wierzbicka1997`: Understanding Cultures through Their Key Words — wired into
   dataset §2 alongside Cassin and Lomas
 
+### Bremerman et al. (2026) related work
+- Found concurrent arXiv paper: "Translating the Untranslatable" (USC, arXiv:2606.17354)
+- MT-side complement: introduces ontology of untranslatability types + compensation strategies
+- Key finding: human raters prefer Annotation (explanatory context) over direct translation —
+  output-level signature consistent with our representational flattening result
+- Added `bremerman2026` to references.bib; cited in "Independent work" paragraph alongside Jung et al.
+- Layout: folded into one sentence appended to Jung sentence to stay within page budget
+
 ### Final compile
-- 14 pages, zero Overfull, `[8] (./main.bbl` confirmed — layout intact
+- 14 pages, zero Overfull, `[9] (./main.bbl` confirmed — layout intact
