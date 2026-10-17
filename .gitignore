@@ -35,6 +35,9 @@ results/blend_gen_*.csv
 results/blend_steer_*.csv
 results/blend_correlation_*.csv
 
+# Superseded local snapshots retained for provenance, not publication
+results/archive_prespanfix_*/
+
 # Large datasets (too big for git; re-download from source)
 data/BLEnD/
 data/xlwic_datasets/
