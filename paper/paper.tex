@@ -1,0 +1,274 @@
+% ACL format — use acl.sty from https://github.com/acl-org/acl-style-files
+\documentclass[11pt]{article}
+\usepackage{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{multirow}
+
+\title{Lost in Translation or Lost in the Model?\\
+Probing Cultural Semantic Flattening and Internal Language\\
+Borrowing for Untranslatable Words in Multilingual LMs}
+
+\author{Isaac Thompson \\
+  Brigham Young University \\
+  CS 601R-004: Interpretability and Analysis of Multilingual LMs \\
+  \texttt{it238@byu.edu}}
+
+\begin{document}
+\maketitle
+
+%% ─────────────────────────────────────────────
+\begin{abstract}
+Many languages contain words whose meaning is so culturally embedded that no direct translation equivalent exists---words like \textit{saudade} (Portuguese), \textit{hygge} (Danish), or \textit{hiraeth} (Welsh). We investigate two questions: (1)~Do multilingual language models \textit{flatten} representations of such words toward their English semantic neighbors, erasing cultural specificity? (2)~When processing these words, do models \textit{route} computation through English representations internally? We build a dataset of 50 untranslatable words across 14 languages with matched translatable controls, extract embeddings from mBERT and XLM-R at all layers, and apply probing classifiers and activation patching to analyze both phenomena. We find that flattening---untranslatables sitting geometrically closer to their English anchors than exact-translation controls---is strongest at early layers in both models (mBERT mean $\Delta=-0.079$ at L1, 11/12 languages; XLM-R mean $\Delta=-0.095$ at L1, 12/14 languages) and decreases with depth. A language-of-origin probing classifier shows an \textit{inverted} pattern: untranslatables retain \textit{more} language-specific geometry than controls, indicating that flattening is a pull toward English without full erasing of source-language identity. Activation patching reveals that mBERT routes computation through English representations throughout all layers, while XLM-R's English routing is concentrated in the final six layers.
+\end{abstract}
+
+%% ─────────────────────────────────────────────
+\section{Introduction}
+
+When a multilingual language model encounters \textit{saudade}---a Portuguese word for a melancholic longing for something loved and lost, deeply embedded in Lusophone identity---does it represent that word richly, or collapse it toward the English concept of ``nostalgia''? This question bears on the interlingua hypothesis central to multilingual NLP: the claim that models like mBERT and XLM-R form language-neutral semantic representations \citep{pires2019multilingual}. We argue that \textit{untranslatable words} (lexical gaps) are the hardest test case for this hypothesis, because they encode concepts with no equivalent in English, the dominant language in pretraining data.
+
+We define \textbf{untranslatable words} as lexical items for which no single-word or short-phrase English equivalent exists, because the underlying concept is culturally specific (e.g., \textit{hygge}: Danish cozy togetherness; \textit{toska}: Russian anguished longing; \textit{ubuntu}: Zulu communal humanity). We ask two research questions. By \textbf{semantic flattening} we mean the following: if the model positions a word's representation closer to an English near-equivalent than a word with an \textit{exact} English translation, it is treating a culturally-specific concept as an approximate synonym of an English word---compressing a distinct meaning into a familiar English slot. We measure this geometrically as the cosine distance between a word's contextual embedding and its English anchor at each transformer layer.
+
+\smallskip\noindent
+\textbf{RQ1 (Semantic Flattening):} Do untranslatable words sit closer to English anchor embeddings than matched translatable controls---words from the same language with exact English translations---indicating that the model flattens culturally-specific meaning toward dominant-language geometry?
+
+\smallskip\noindent
+\textbf{RQ2 (Language Borrowing):} When models process untranslatable words, do they route internal computation through English representations, and at which layers?
+
+\smallskip
+RQ1 is \textit{descriptive}: we measure the geometric signature of flattening in embedding space. RQ2 is \textit{causal}: activation patching identifies the layers where English representations exert causal influence on the final embedding. Together they provide a mechanistic account of how multilingual models handle culturally-specific vocabulary.
+
+%% ─────────────────────────────────────────────
+\section{Related Work}
+
+\paragraph{Multilingual representations and the interlingua hypothesis.}
+\citet{pires2019multilingual} demonstrated surprising zero-shot transfer in mBERT, suggesting language-neutral representations. \citet{chi2020finding} confirmed partially shared syntactic subspaces. \citet{wendler2024llamas} showed that Llama-2 converts non-English prompts to English in middle layers---directly motivating our RQ2. \citet{libovicky2020how} found that even mBERT's ``language-neutral'' component is not culturally balanced.
+
+\paragraph{Cultural NLP and Anglocentrism.}
+\citet{havaldar2023multilingual} showed XLM-RoBERTa emotion embeddings are Anglocentric: non-English emotion terms cluster toward English. \citet{choenni2024echoes} demonstrated cultural value bleed-over during fine-tuning. Neither work examines untranslatable words specifically or conducts layer-wise or causal analysis.
+
+\paragraph{Probing and causal methods.}
+\citet{stanczak2022neurons} probed morphosyntactic features across 43 languages, finding shared neuron usage for related languages. \citet{adams2022geometry} identified language-sensitive and neutral axes coexisting in XLM-R. For causal analysis, we use the activation patching paradigm \citep{meng2022locating}. No prior work combines untranslatable words, layer-wise probing, and activation patching in a single study.
+
+%% ─────────────────────────────────────────────
+\section{Dataset}
+\label{sec:dataset}
+
+\paragraph{Words.}
+We compiled 50 untranslatable words across 14 languages: Portuguese (pt), Danish (da), German (de), Welsh (cy), Finnish (fi), French (fr), Spanish (es), Dutch (nl), Norwegian (no), Italian (it), Russian (ru), Japanese (ja), Korean (ko), and Turkish (tr). Words were drawn from the \textit{Dictionary of Untranslatables} \citep{cassin2014dictionary}, linguistics literature, and Wiktionary. Inclusion criterion: no single-word or short-phrase English equivalent, verified against WordNet and Wiktionary.
+
+Each untranslatable is paired with a \textbf{same-language, same-domain translatable control}---a word from the same language and semantic domain with an exact English translation (e.g., \textit{saudade}/longing paired with \textit{tristeza}/sadness). This \textit{within-language matched} design is crucial: controls have exact English translations and yet sit farther from English than untranslatables, making the flattening finding paradoxical (Section~\ref{sec:rq1}).
+
+We also include three boundary conditions:
+\textbf{English controls} (8 words: the same word used as both input and anchor; establishes $d_{\text{en}} \approx 0$ lower bound),
+\textbf{random baseline} (8 deliberately mismatched word–anchor pairs; establishes the upper bound for unrelated pairs), and
+\textbf{cultural nouns} (8 culturally-specific concrete words: \textit{injera}, \textit{brigadeiro}, \textit{stroopwafel}, etc.) included to test whether flattening extends beyond abstract emotional vocabulary. Final dataset: 124 unique words.
+
+\paragraph{Sentences and embeddings.}
+Three usage sentences per word were collected from Wikipedia/OPUS. For each word, we extract contextual embeddings at every layer of mBERT \citep{devlin2019bert} (\texttt{bert-base-multilingual-cased}, 12 layers, 768-dim) and XLM-R \citep{conneau2020unsupervised} (\texttt{xlm-roberta-large}, 24 layers, 1024-dim). Japanese, Korean, and Russian are XLM-R only due to CJK tokenization artifacts in mBERT. Embeddings are averaged over sentence tokens for the target word and over the three sentences.
+
+%% ─────────────────────────────────────────────
+\section{Methods}
+
+\subsection{Semantic Flattening (RQ1)}
+
+For word $w$ with English anchor $a$, we define $d_{\text{en}}(w, l)$ as the cosine distance between the layer-$l$ contextual embedding of $w$ and the embedding of $a$. The \textbf{within-language delta} at layer $l$ for language $L$ is:
+\begin{equation} \label{eq:delta}
+  \Delta_L^{(l)} = \overline{d_{\text{en}}}^{(l)}(\text{unt}_L) - \overline{d_{\text{en}}}^{(l)}(\text{ctrl}_L)
+\end{equation}
+$\Delta_L^{(l)} < 0$ indicates untranslatables sit closer to English than controls at layer $l$---the flattening signature. The within-language design is key: controls are \textit{exact} translations, so $d_{\text{en}}(\text{ctrl}, \text{anchor})$ is the minimum distance achievable between any non-English word and its English equivalent. Untranslatables have only approximate English anchors and should therefore sit \textit{farther} from English than controls. The finding $\Delta < 0$ is paradoxical and cannot be explained by semantic proximity.
+
+\subsection{Probing Classifiers}
+
+We train two linear probing classifiers with leave-one-out cross-validation (LOO-CV) at each layer.
+
+\textbf{Probe 1 (Category):} Binary classification---untranslatable vs.\ control---from the layer-$l$ embedding. Tests whether untranslatables and controls occupy geometrically distinct regions.
+
+\textbf{Probe 2 (Language-of-origin):} Multiclass classification---predict the source language from the embedding. We compare accuracy on untranslatable embeddings vs.\ control embeddings. Prediction: if flattening erases language-specific geometry, untranslatables should be harder to classify by language (\textit{acc}(controls) $>$ \textit{acc}(untranslatables)).
+
+\subsection{Activation Patching (RQ2)}
+
+We implement activation patching via PyTorch \texttt{register\_forward\_hook} to test whether English representations causally influence untranslatable word processing at specific layers. For each word $w$ in language $L$ and each layer $l$:
+
+\begin{enumerate}
+  \item \textbf{Capture:} Run a forward pass on the English anchor sentence; record hidden states at the anchor word's token positions at each layer.
+  \item \textbf{Baseline:} Record $d_{\text{en}}(w)$ from the unpatched forward pass on the native-language sentence (using precomputed values from the d\_en CSV).
+  \item \textbf{Patch:} Register a hook on layer $l$ that replaces hidden states for $w$'s tokens with the captured English anchor states. Run the patched forward pass; record the resulting $d_{\text{en}}^{\text{patched}}$.
+  \item \textbf{Effect:} $\text{patch\_effect}_l = d_{\text{en}}^{\text{baseline}} - d_{\text{en}}^{\text{patched}}$. A \textit{positive} value means the patched representation ended up closer to English---that layer causally contributes to English routing. A \textit{negative} value means the patch \textit{increased} $d_{\text{en}}$: injecting English activations at that layer disrupted the model's normal computation and produced a less English-like final representation.
+\end{enumerate}
+
+We run on 50 untranslatables and 50 controls. Hooks are registered and removed per-layer in a \texttt{finally} block to prevent memory leaks. Both mBERT and XLM-R are evaluated; the XLM-R model path was confirmed to expose encoder layers directly as \texttt{model.encoder.layer[l]} (no \texttt{model.roberta} wrapper).
+
+%% ─────────────────────────────────────────────
+\section{Results}
+
+\subsection{RQ1: Semantic Flattening}
+\label{sec:rq1}
+
+\paragraph{4-condition gradient.}
+The 4-condition gradient is confirmed at layer 1 for both models (Table~\ref{tab:gradient}), following the expected order: English controls $<$ untranslatables $<$ controls $<$ random baseline. This ordering validates our metric: the random baseline is distinguishable from genuine near-miss pairs, and English controls correctly collapse to near-zero.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Condition} & \textbf{mBERT L1} & \textbf{XLM-R L1} \\
+\midrule
+English control    & 0.098             & 0.024 \\
+Untranslatable     & 0.434             & 0.213 \\
+Control            & 0.516             & 0.305 \\
+Random baseline    & 0.699             & 0.368 \\
+\midrule
+$\Delta$ (unt $-$ ctrl) & $-0.083$     & $-0.092$ \\
+\bottomrule
+\end{tabular}
+\caption{Mean $d_{\text{en}}$ by condition at peak flattening layer (L1 for both models). Lower = closer to English. The 4-condition gradient confirms the expected ordering; $\Delta < 0$ confirms flattening.}
+\label{tab:gradient}
+\end{table}
+
+\paragraph{Layer trajectory.}
+Flattening is strongest at layer 1 and decreases monotonically with depth in both models (Figure~\ref{fig:analysis}, Figure~\ref{fig:compare_flattening}). In mBERT, $\Delta$ remains negative at every layer, converging toward zero at L12 ($\Delta = -0.019$). In XLM-R, $\Delta$ transitions from $-0.092$ at L1 to near-zero by L13 and fluctuates around zero in later layers. These layer trajectories are not identical across languages, but the mean pattern is consistent.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\columnwidth]{../results/analysis_bert-base-multilingual-cased.png}
+  \caption{mBERT $d_{\text{en}}$ (cosine distance to English anchor, lower = closer to English) by layer for all five conditions (top) and per-language $\Delta_L^{(l)}$ (untranslatable minus control, Eq.~\ref{eq:delta}) by layer (bottom). A value below the dashed zero line indicates flattening. Untranslatables (red) sit below controls (green) at all layers.}
+  \label{fig:analysis}
+\end{figure}
+
+\paragraph{Per-language breakdown.}
+At L1, mBERT shows $\Delta < 0$ in 11/12 languages (mean $= -0.079$); Welsh is the most strongly flattened ($\Delta = -0.167$), Russian is the lone exception ($\Delta = +0.083$). XLM-R shows $\Delta < 0$ in 12/14 languages (mean $= -0.095$); Italian ($\Delta = -0.247$) and Portuguese ($\Delta = -0.244$) are strongest; Danish ($\Delta = +0.045$) and Korean ($\Delta = +0.146$) are exceptions.
+
+The outlier pattern is \textit{model-dependent}---Russian is the mBERT outlier, while Danish and Korean are the XLM-R outliers. The three languages share no common property (different scripts, different resource levels, different typological families), suggesting the outliers reflect model-specific pretraining or architecture effects rather than any linguistic property of untranslatability.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\columnwidth]{../results/compare_flattening.png}
+  \caption{Per-language $\Delta_L$ at peak flattening layer (L1) for all languages, mBERT and XLM-R compared as grouped bars. Languages are sorted by mBERT effect magnitude. Negative bars indicate flattening; Russian (mBERT) and Danish/Korean (XLM-R) are the model-specific outliers.}
+  \label{fig:compare_flattening}
+\end{figure}
+
+\paragraph{Cultural nouns.}
+The 8 cultural nouns (food/material culture) show a similar pattern to abstract untranslatables: $\Delta < 0$ at early layers, weakening with depth. Flattening is not limited to abstract emotional vocabulary; it extends to culturally-specific concrete nouns as well.
+
+\subsection{Probing Analysis}
+
+\paragraph{Category probe.}
+The binary classifier (untranslatable vs.\ control) achieves above-chance accuracy at every layer in both models (Figure~\ref{fig:probing}). Peak accuracy: mBERT L9--10 $\approx 0.93$; XLM-R L18--19 $\approx 0.98$. Untranslatables and controls occupy geometrically distinct regions throughout the network, with separation strengthening in middle-to-upper layers. This confirms that flattening is partial: even though untranslatables sit closer to English than controls, they remain in a distinct embedding region, not fully collapsed onto controls.
+
+\paragraph{Language-of-origin probe.}
+Contrary to the prediction, the language-of-origin classifier performs \textit{better} on untranslatable embeddings than on control embeddings at nearly every layer---the opposite of the expected flattening-erases-language-geometry result.
+
+At mBERT L6: \textit{acc}(untranslatables) $= 0.791$ vs.\ \textit{acc}(controls) $= 0.698$ (gap $= -0.093$, inverted). At XLM-R L6: $0.900$ vs.\ $0.600$ (gap $= -0.300$, strongly inverted). We interpret this as follows: controls are exact translations---\textit{tristeza} (sadness) and \textit{traurig} (sad) both point to the same English semantic target and converge toward a shared multilingual representation, reducing their language-identity signal. Untranslatables have no precise English target, so the model retains more of their source-language geometry while still compressing them toward the nearest English anchor. Flattening and language-identity retention are not in conflict; they co-occur.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\columnwidth]{../results/probing_bert-base-multilingual-cased.png}
+  \caption{mBERT probing results. Top: category probe accuracy by layer (untranslatable vs.\ control; chance = 0.50). Bottom: language-of-origin accuracy by layer for untranslatables (red) and controls (blue). The inverted gap confirms untranslatables retain more language-specific geometry.}
+  \label{fig:probing}
+\end{figure}
+
+\subsection{RQ2: Activation Patching}
+
+\paragraph{mBERT.}
+Patch effects are positive from L1 through L12 for both categories (Figure~\ref{fig:patch_mbert}), indicating that patching English anchor activations at \textit{any} layer reduces the final-layer $d_{\text{en}}$---the representation becomes more English-like. Effects rise monotonically, peaking near L11--L12 (mean $\approx 0.50$ for controls, $0.49$ for untranslatables). Untranslatables show marginally higher patch effects at L3--L9, consistent with the hypothesis that more-flattened words rely more heavily on English routing in mid-layers.
+
+\paragraph{XLM-R.}
+XLM-R shows a qualitatively different pattern (Figure~\ref{fig:patch_xlmr}). Patch effects are \textit{negative} at L1--L18 for both categories (patching English anchor states \textit{increases} $d_{\text{en}}$---moves the representation farther from English). Effects turn positive only at L19--L24. Untranslatables show more negative effects in early layers than controls.
+
+We interpret this as follows: XLM-R's early layers encode rich non-English syntactic and lexical structure that actively scaffolds the semantic computation happening at late layers. Injecting English activations at early layers disrupts this scaffold, causing the network to produce representations that are less English-like overall. The positive patch effects at L19--L24 confirm that English routing does occur in XLM-R, but it is concentrated in the final six layers. This contrasts with mBERT's more uniform early-routing pattern, consistent with the two models' architectural and pretraining differences (mBERT: 12 layers, trained on Wikipedia; XLM-R: 24 layers, trained on CC-100 with richer multilingual data).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\columnwidth]{../results/patch_bert-base-multilingual-cased.png}
+  \caption{mBERT activation patching results. Top: mean patch effect by layer for untranslatables (red) and controls (blue). Bottom: language $\times$ layer heatmap of patch effects. Positive = patching English anchor reduced $d_{\text{en}}$ (English routing confirmed).}
+  \label{fig:patch_mbert}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\columnwidth]{../results/patch_xlm-roberta-large.png}
+  \caption{XLM-R activation patching results. Negative effects at early layers reflect disruption of non-English scaffolding; positive effects at L19--L24 confirm English routing concentrated at late layers.}
+  \label{fig:patch_xlmr}
+\end{figure}
+
+\paragraph{Cross-model comparison.}
+Figure~\ref{fig:compare_patch} shows depth-normalized patch effects for both models on untranslatables only. mBERT's positive effects throughout, compared to XLM-R's negative-then-positive arc, suggests a fundamental architectural difference in how English routing is organized: shallow and pervasive in mBERT, deep and concentrated in XLM-R.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\columnwidth]{../results/compare_patch_normalized.png}
+  \caption{Depth-normalized patch effects (x-axis = fraction of total depth) for mBERT and XLM-R, untranslatables only. mBERT shows consistent positive effects throughout; XLM-R shows negative effects until $\sim$75\% depth.}
+  \label{fig:compare_patch}
+\end{figure}
+
+%% ─────────────────────────────────────────────
+\subsection{Cross-lingual Analysis}
+
+A secondary question motivates this analysis: do semantically related untranslatables from different languages---\textit{saudade} (pt), \textit{Sehnsucht} (de), \textit{hiraeth} (cy), all from the longing/melancholy cluster---cluster together in embedding space, or does each word collapse independently toward its own English anchor?
+
+To test this, we measure mean pairwise cosine distance within semantic clusters of related untranslatables (e.g., the ``longing/melancholy'' group) and compare to same-anchor controls (e.g., words translating to \textit{sadness} across seven languages), which share an identical English target (Figure~\ref{fig:cross_lingual}). Same-anchor controls maintain low pairwise distances throughout the network: multiple words with the same English translation converge toward the same multilingual representation. Semantically related untranslatables, despite their conceptual kinship, show substantially higher pairwise distances and do not form a compact cross-lingual cluster. This indicates each untranslatable is pulled independently toward its nearest available English attractor rather than coalescing into a shared cross-lingual representation, consistent with the $d_{\text{en}}$ flattening results.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\columnwidth]{../results/cross_lingual_bert-base-multilingual-cased.png}
+  \caption{Mean pairwise cross-lingual cosine distance by layer for all untranslatable pairs (red) vs.\ same-anchor controls (green, sadness cluster). Controls converge tightly; untranslatables from the same semantic cluster do not, indicating each word collapses toward its own English anchor independently.}
+  \label{fig:cross_lingual}
+\end{figure}
+
+%% ─────────────────────────────────────────────
+\section{Discussion}
+
+\paragraph{The flattening paradox.}
+The core finding is that untranslatable words---whose meanings are only approximately captured by English anchors---sit \textit{closer} to those English anchors than exact-translation controls do. This is paradoxical because controls should, by the logic of translation equivalence, sit minimally far from their English counterparts. The fact that untranslatables sit even closer suggests the model is doing more than semantic proximity lookup: it is actively compressing culturally distinct representations toward the nearest available English attractor. One might ask whether this reflects anchor selection bias rather than a genuine effect. The within-language matched design rules this out: every control is drawn from the same language and semantic domain as its paired untranslatable and uses an exact English translation as its anchor---the tightest possible match. The finding $\Delta < 0$ means untranslatables are \textit{closer to approximate anchors} than controls are to \textit{exact anchors}, a reversal that cannot be explained by any property of anchor choice.
+
+\paragraph{Flattening as early-layer phenomenon.}
+The layer trajectory shows that flattening is not a late-layer semantic operation; it is strongest at L1 and decreases with depth. This suggests the model's initial contextualization pass already pulls untranslatable words toward their English neighbors before any higher-level semantic processing has occurred. In mBERT, the effect persists at all layers. In XLM-R, the deeper architecture partially recovers language-specific geometry in middle layers, with only a weak residual signal at L13+. XLM-R is therefore a more culturally-preserving encoder for these words, though the early flattening is comparable to mBERT in magnitude.
+
+\paragraph{Co-occurrence of flattening and language-identity retention.}
+The inverted language-of-origin probe is the most surprising result. Untranslatables retain \textit{more} language-specific geometry than controls---they are easier to classify by language of origin. The explanation is that controls converge toward a shared multilingual semantic target (their exact English translation), blurring language-identity in the process. Untranslatables, having no exact landing point, preserve more of their source-language character. Flattening (pull toward English) and language-identity retention (source-language geometry) are not in conflict; both can occur simultaneously in a representation that is ``close to English but not merged with it.''
+
+\paragraph{English routing is real but architecture-dependent.}
+mBERT causally routes computation through English representations beginning at L1, consistent with its shallower architecture and the conjecture that it forms a pseudo-English interlingua. XLM-R does the same, but only in its final six layers. This suggests XLM-R's additional depth is partly used to encode language-specific structure before converging on a shared semantic representation---a more sophisticated multilingual organization than mBERT's blunt early-routing strategy.
+
+\paragraph{Outliers.}
+The model-specific outliers (Russian in mBERT; Danish and Korean in XLM-R) do not share any linguistic property. They are model artifacts, likely reflecting idiosyncratic pretraining data distributions or tokenization choices, rather than anything about the untranslatability of the words involved. The paper notes them as unexplained exceptions rather than evidence for or against the main hypothesis.
+
+%% ─────────────────────────────────────────────
+\section{Conclusion}
+
+We have presented the first study to combine untranslatable words, layer-wise representation analysis, and activation patching in a single framework. The key findings are:
+
+\begin{enumerate}
+  \item \textbf{Flattening is real and early}: untranslatable words sit closer to English anchors than matched translatable controls at all early layers, in both mBERT and XLM-R.
+  \item \textbf{The effect is paradoxical}: it cannot be attributed to semantic proximity, since exact-translation controls---which are strictly closer to their English anchors semantically---sit farther in embedding space.
+  \item \textbf{Language-identity and flattening coexist}: untranslatables retain more language-of-origin signal than controls despite being flattened toward English, because controls converge toward a shared multilingual target while untranslatables remain ``close but not merged.''
+  \item \textbf{English routing is architecture-dependent}: mBERT routes computation through English representations from the first layer; XLM-R does so only in its final six layers.
+\end{enumerate}
+
+These findings provide evidence against the strong interlingua hypothesis for culturally-specific vocabulary: both models compress untranslatable words toward English geometry rather than encoding them as culturally distinct. XLM-R's deeper architecture partially mitigates this in middle layers, but the initial compression is comparable to mBERT. Future work should examine whether geometric flattening impairs downstream task performance on culturally-grounded tasks, and whether extending the analysis to decoder-based multilingual models (e.g., Qwen~2.5) reveals similar patterns.
+
+%% ─────────────────────────────────────────────
+\section*{Limitations}
+
+We measure \textbf{representational geometry}---cosine distance in hidden-state space---not behavioral understanding. Whether geometric flattening impairs translation quality, culturally-grounded inference, or semantic similarity judgments is outside the scope of this study. With $\sim$50 untranslatables across 14 languages, per-language sample sizes are small (3--5 words per language in some cases), limiting statistical power within individual languages; we treat per-language findings as exploratory. Formal significance testing---bootstrap confidence intervals on $\Delta_L$ and paired permutation tests over the word set---is a natural next step, and aggregate effects (11/12 and 12/14 languages with $\Delta<0$) are reported descriptively pending a larger word list. English anchor words are inherently imprecise approximations of untranslatable concepts; we mitigate this by grounding anchor selection in published lexicographic sources and by using within-language matched controls so that anchor imprecision affects both groups equally.
+
+\paragraph{Attention heads.} Head-level analysis (evaluating $d_{\text{en}}$ per attention head) could reveal head-level specialization; this is noted as future work.
+
+\paragraph{Sparse autoencoders.} SAE decomposition of hidden states would provide richer mechanistic accounts but is beyond the scope of a cosine-distance analysis.
+
+\paragraph{Phrase-level meaning.} Some culturally-specific meanings are better captured by multi-word expressions; extending to phrasal units requires a different anchoring strategy and is left for future work.
+
+\paragraph{Representation engineering.} The LAT (Linear Artificial Tomography) algorithm from representation engineering \citep{zou2023representation} could identify a linear ``cultural distinctiveness'' or ``Englishness'' direction in representation space and measure how untranslatable words project onto it across layers---providing a complementary mechanistic account to the cosine-distance and activation patching analyses here.
+
+\paragraph{Time investment.} I estimate I spent approximately 50 hours on this project across the semester.
+
+%% ─────────────────────────────────────────────
+\bibliography{references}
+
+\end{document}

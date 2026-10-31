@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.95}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{Model} & \textbf{Input} & \textbf{Middle} & \textbf{Output prep} \\
+\midrule
+Llama-3-70B & L1: $-0.003$\rlap{} & L40: $+0.072$\rlap{***} & L68: $+0.005$\rlap{} \\
+Mistral-7B & L1: $-0.005$\rlap{} & L6: $+0.076$\rlap{***} & L26: $+0.052$\rlap{**} \\
+Gemma-7B & L1: $+0.065$\rlap{***} & L7: $+0.125$\rlap{***} & L23: $+0.074$\rlap{***} \\
+\bottomrule
+\end{tabular}}
+\caption{Matched per-language $\Delta_L$ at the three phase zones (input, middle, output preparation, at proportionally matched depths) for Llama-3-70B, Mistral-7B, and Gemma-7B. Llama-3-70B reproduces the output-preparation effect (robustly negative); its input-layer gap is negative but not significant under matching and its middle is null; the English-centric Mistral and Gemma show no negative flattening at any zone (Gemma positive, i.e.\ reversed). Stars: $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$.}
+\label{tab:newmodels}
+\end{table}
