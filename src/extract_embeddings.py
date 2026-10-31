@@ -23,6 +23,8 @@ import sys
 import numpy as np
 from collections import defaultdict
 
+from target_tokens import anchor_key, encode_with_target, load_spans
+
 # ── Constants ─────────────────────────────────────────────────────────────────
 
 MODEL_CONFIGS = {
@@ -94,20 +96,26 @@ def load_words(path: str) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def load_sentences(path: str) -> dict[tuple, list[str]]:
-    """Load sentences.csv → {(word, lang): [sent0, sent1, sent2]}."""
-    sents: dict[tuple, list[str]] = defaultdict(list)
+def load_sentences(path: str) -> dict[tuple, list[tuple[str, str]]]:
+    """Load sentences.csv → {(word, lang): [(sent_idx, sentence), ...]}."""
+    sents: dict[tuple, list] = defaultdict(list)
     with open(path, encoding="utf-8") as f:
         for row in csv.DictReader(f):
+            assert None not in row, f"{path}: unquoted comma in row {row}"
             key = (row["word"], row["lang"])
-            sents[key].append(row["sentence"])
+            sents[key].append((row["sent_idx"], row["sentence"]))
     return dict(sents)
 
 
 def load_anchor_sentences(path: str) -> dict[str, str]:
     """Load anchor_sentences.csv → {anchor_word: english_sentence}."""
+    out = {}
     with open(path, encoding="utf-8") as f:
-        return {row["anchor"]: row["sentence"] for row in csv.DictReader(f)}
+        for row in csv.DictReader(f):
+            assert None not in row, f"{path}: unquoted comma in row {row}"
+            assert row["anchor"] not in out, f"duplicate anchor {row['anchor']!r}"
+            out[row["anchor"]] = row["sentence"]
+    return out
 
 
 # ── Embedding helpers ─────────────────────────────────────────────────────────
@@ -118,26 +126,19 @@ def cosine_distance(a: np.ndarray, b: np.ndarray) -> float:
     return float(1.0 - np.dot(a, b))
 
 
-def embed_in_context(model, tokenizer, sentence: str, target_word: str,
+def embed_in_context(model, tokenizer, sentence: str, span: tuple[int, int],
                      device, num_layers: int) -> np.ndarray:
-    """Return (num_layers, hidden_dim) embedding for target_word in sentence."""
+    """Return (num_layers, hidden_dim): mean over the target word's own subword tokens.
+
+    `span` is the word's character span in the NFC sentence (data/target_spans.csv).
+    Raises if no token overlaps it; there is no whole-sentence fallback.
+    """
     import torch
-    inputs = tokenizer(sentence, return_tensors="pt", truncation=True, max_length=128)
+    inputs, target_indices = encode_with_target(tokenizer, sentence, span)
     inputs = {k: v.to(device) for k, v in inputs.items()}
     with torch.no_grad():
         outputs = model(**inputs, output_hidden_states=True)
     hidden_states = outputs.hidden_states  # tuple of (1, seq_len, hidden_dim), len = num_layers+1
-
-    tokens = tokenizer.convert_ids_to_tokens(inputs["input_ids"][0])
-    word_lower = target_word.lower()
-    # Find subword token indices matching target word
-    target_indices = [
-        i for i, t in enumerate(tokens)
-        if word_lower in t.lower().replace("##", "").replace("▁", "")
-    ]
-    if not target_indices:
-        # Fallback: average over all non-special tokens
-        target_indices = list(range(1, len(tokens) - 1))
 
     return np.stack([
         hidden_states[layer + 1][0, target_indices, :].cpu().numpy().mean(axis=0)
@@ -145,12 +146,13 @@ def embed_in_context(model, tokenizer, sentence: str, target_word: str,
     ])  # (num_layers, hidden_dim)
 
 
-def get_word_embedding(model, tokenizer, sentences: list[str], target_word: str,
-                       device, num_layers: int) -> np.ndarray:
-    """Average embeddings across sentences → (num_layers, hidden_dim)."""
+def get_word_embedding(model, tokenizer, sentences, word: str, lang: str, source: str,
+                       spans: dict, device, num_layers: int) -> np.ndarray:
+    """Average embeddings across the word's sentences → (num_layers, hidden_dim)."""
     embs = [
-        embed_in_context(model, tokenizer, s, target_word, device, num_layers)
-        for s in sentences
+        embed_in_context(model, tokenizer, s, spans[(source, word, lang, str(si))],
+                         device, num_layers)
+        for si, s in sentences
     ]
     return np.mean(embs, axis=0)
 
@@ -158,7 +160,7 @@ def get_word_embedding(model, tokenizer, sentences: list[str], target_word: str,
 # ── Main extraction ───────────────────────────────────────────────────────────
 
 def run_extraction(model_key: str, words: list[dict], sentences: dict,
-                   anchor_sentences: dict) -> tuple[list[dict], dict]:
+                   anchor_sentences: dict, source: str = "sentences") -> tuple[list[dict], dict]:
     """
     Extract d_en values and raw embeddings for one model.
 
@@ -169,6 +171,7 @@ def run_extraction(model_key: str, words: list[dict], sentences: dict,
     import torch
     from transformers import AutoTokenizer, AutoModel, AutoModelForCausalLM
 
+    spans = load_spans()
     cfg = MODEL_CONFIGS[model_key]
     model_name = cfg["name"]
     num_layers = cfg["num_layers"]
@@ -202,7 +205,7 @@ def run_extraction(model_key: str, words: list[dict], sentences: dict,
 
     # Filter words for this model
     if model_key == "mbert":
-        word_list = [w for w in words if w["mbert_ok"] == "1"]
+        word_list = [w for w in words if w.get("mbert_ok", "1") == "1"]
         print(f"[{model_key}] Processing {len(word_list)} words (mbert_ok=1)")
     else:
         # XLM-R and Llama-3 handle all languages
@@ -218,7 +221,7 @@ def run_extraction(model_key: str, words: list[dict], sentences: dict,
             print(f"  WARNING: no sentence for anchor '{anchor}', skipping")
             continue
         anchor_embs[anchor] = embed_in_context(
-            model_obj, tokenizer, anchor_sentences[anchor], anchor,
+            model_obj, tokenizer, anchor_sentences[anchor], spans[anchor_key(anchor)],
             device, num_layers
         )
 
@@ -243,7 +246,7 @@ def run_extraction(model_key: str, words: list[dict], sentences: dict,
 
         word_sents = sentences[key]
         word_emb = get_word_embedding(
-            model_obj, tokenizer, word_sents, word, device, num_layers
+            model_obj, tokenizer, word_sents, word, lang, source, spans, device, num_layers
         )  # (num_layers, hidden_dim)
         raw_embs[key] = word_emb
 
@@ -267,13 +270,14 @@ def run_extraction(model_key: str, words: list[dict], sentences: dict,
 
 
 def save_results(model_key: str, d_en_rows: list[dict], raw_embs: dict,
-                 anchor_embs: dict = None):
+                 anchor_embs: dict = None, out_prefix: str = None):
     os.makedirs(RESULTS_DIR, exist_ok=True)
     model_name = MODEL_CONFIGS[model_key]["name"]
     safe_name = model_name.replace("/", "_")
+    prefix = f"{out_prefix}_" if out_prefix else ""
 
     # d_en CSV
-    csv_path = os.path.join(RESULTS_DIR, f"d_en_{safe_name}.csv")
+    csv_path = os.path.join(RESULTS_DIR, f"d_en_{prefix}{safe_name}.csv")
     if d_en_rows:
         fieldnames = ["word", "lang", "anchor", "category", "model", "layer", "d_en"]
         with open(csv_path, "w", newline="", encoding="utf-8") as f:
@@ -283,7 +287,7 @@ def save_results(model_key: str, d_en_rows: list[dict], raw_embs: dict,
         print(f"[{model_key}] Saved {len(d_en_rows)} rows to {csv_path}")
 
     # raw word embeddings .npz
-    npz_path = os.path.join(RESULTS_DIR, f"embeddings_{safe_name}.npz")
+    npz_path = os.path.join(RESULTS_DIR, f"embeddings_{prefix}{safe_name}.npz")
     if raw_embs:
         np.savez_compressed(
             npz_path,
@@ -293,7 +297,7 @@ def save_results(model_key: str, d_en_rows: list[dict], raw_embs: dict,
 
     # anchor embeddings .npz  (keyed by anchor word, used for probe ablation)
     if anchor_embs:
-        anc_path = os.path.join(RESULTS_DIR, f"embeddings_anchors_{safe_name}.npz")
+        anc_path = os.path.join(RESULTS_DIR, f"embeddings_anchors_{prefix}{safe_name}.npz")
         np.savez_compressed(
             anc_path,
             **{anchor: arr for anchor, arr in anchor_embs.items()}
@@ -310,11 +314,18 @@ def main():
     parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "aya", "llama31", "llama31i", "mistral", "gemma", "llama70", "both", "all"],
                         default="both",
                         help="Which model(s) to run. 'both'=mbert+xlmr, 'all'=all five. (default: both)")
+    parser.add_argument("--words-file", default=None,
+                        help="Override words CSV (default: data/words.csv).")
+    parser.add_argument("--sentences-file", default=None,
+                        help="Override sentences CSV (default: data/sentences.csv).")
+    parser.add_argument("--out-prefix", default=None,
+                        help="Prefix for output filenames, e.g. 'chinese' -> "
+                             "d_en_chinese_<model>.csv (default: no prefix).")
     args = parser.parse_args()
 
     # Load data
-    words_path   = os.path.join(DATA_DIR, "words.csv")
-    sents_path   = os.path.join(DATA_DIR, "sentences.csv")
+    words_path   = args.words_file if args.words_file else os.path.join(DATA_DIR, "words.csv")
+    sents_path   = args.sentences_file if args.sentences_file else os.path.join(DATA_DIR, "sentences.csv")
     anchors_path = os.path.join(DATA_DIR, "anchor_sentences.csv")
 
     for p in [words_path, sents_path, anchors_path]:
@@ -330,10 +341,10 @@ def main():
     from collections import Counter
     cats  = Counter(w["category"] for w in words)
     langs = Counter(w["lang"] for w in words)
-    mbert_words = [w for w in words if w["mbert_ok"] == "1"]
+    mbert_words = [w for w in words if w.get("mbert_ok", "1") == "1"]
     print(f"Loaded {len(words)} words, {len(sentences)} word-sentence groups, "
           f"{len(anchor_sentences)} anchors")
-    print(f"  mbert_ok=1: {len(mbert_words)}  |  XLM-R: {len(words)}")
+    print(f"  mbert_ok=1: {len(mbert_words)}  |  XLM-R/decoder: {len(words)}")
     print(f"  Categories: {dict(cats)}")
     print(f"  Languages:  {dict(langs)}")
 
@@ -347,10 +358,13 @@ def main():
                      [args.model])
 
     for model_key in models_to_run:
+        source = {"sentences.csv": "sentences", "chinese_sentences.csv": "chinese",
+                  "register_sentences.csv": "register"}[os.path.basename(sents_path)]
         d_en_rows, raw_embs, anchor_embs = run_extraction(
-            model_key, words, sentences, anchor_sentences
+            model_key, words, sentences, anchor_sentences, source=source
         )
-        save_results(model_key, d_en_rows, raw_embs, anchor_embs)
+        save_results(model_key, d_en_rows, raw_embs, anchor_embs,
+                     out_prefix=args.out_prefix)
 
     print("\nExtraction complete.")
 

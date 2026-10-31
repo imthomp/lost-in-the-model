@@ -23,6 +23,7 @@ drifted from its experimental source -- the whole point of the exercise.
 import argparse
 import csv
 import json
+import math
 import os
 import sys
 
@@ -57,6 +58,11 @@ def signed3(x):
     return f"{float(x):+.3f}"
 
 
+def sci_tex(p):
+    m, e = f"{float(p):.1e}".split("e")
+    return f"{m}\\times 10^{{{int(e)}}}"
+
+
 # ---------------------------------------------------------------------------
 # Dataset counts  (data/words.csv is the SSOT for these)
 # ---------------------------------------------------------------------------
@@ -87,6 +93,10 @@ def facts_dataset():
     add("nWordsTotal", len(rows), src, "all words incl. diagnostic tiers")
     add("nLangCore", len(langs_core), src,
         "languages with both untranslatable and control")
+    add("perLangUntr", n_untr / len(langs_core), src,
+        "mean untranslatables per core language", fmt=f"{n_untr / len(langs_core):.2f}")
+    add("perLangCtrl", n_ctrl / len(langs_core), src,
+        "mean controls per core language", fmt=f"{n_ctrl / len(langs_core):.2f}")
     add("nLangTotal", len(langs_real), src,
         "languages incl. cultural nouns, excl. English-control tier")
     # LoRA training corpus sizes (native-text vs English-anchor control)
@@ -149,9 +159,11 @@ def facts_layerstats():
             p = float(r["p_perm"])
             q = float(r["q_bh"])
             cd = float(r["cohens_d"])
+            p_str = "$<$0.001" if p < 0.001 else f"{p:.3f}"
+            q_str = "$<$0.001" if q < 0.001 else f"{q:.3f}"
             lines.append(
                 f"{L} & {d:+.3f} & {lo:+.3f} & {hi:+.3f} & "
-                f"{p:.3f} & {q:.3f}{_qmark(q)} & {cd:+.2f} \\\\")
+                f"{p_str} & {q_str}{_qmark(q)} & {cd:+.2f} \\\\")
         lines.append(r"\bottomrule")
         lines.append(r"\end{tabular}}")
         lines.append(r"\end{table}")
@@ -164,6 +176,33 @@ def facts_layerstats():
             if int(r["layer"]) == layer:
                 return r
         raise KeyError(f"{label} L{layer}")
+
+    aya = sorted(by_label["Aya Expanse 8B"], key=lambda r: int(r["layer"]))
+    pos = [int(r["layer"]) for r in aya if float(r["q_bh"]) < 0.05 and float(r["delta"]) > 0]
+    assert pos == list(range(pos[0], pos[-1] + 1)), pos  # prose says a contiguous band
+    src = "stats_fdr_corrected.csv"
+    add("ayaPosFirst", pos[0], src, "first Aya layer with significant positive Delta_L",
+        fmt=str(pos[0]))
+    add("ayaPosLast", pos[-1], src, "last Aya layer with significant positive Delta_L",
+        fmt=str(pos[-1]))
+    add("ayaPosN", len(pos), src, "Aya layers with significant positive Delta_L",
+        fmt=str(len(pos)))
+    ayamaxd = max(float(r["cohens_d"]) for r in aya if int(r["layer"]) in pos)
+    add("ayaPosMaxD", ayamaxd, src, "max Cohen d in Aya positive band",
+        fmt=f"{ayamaxd:.2f}")
+    pin = min(float(r["p_perm"]) for r in aya if int(r["layer"]) in (1, 2))
+    add("ayaInputPmin", pin, src, "smallest Aya L1-2 permutation p",
+        fmt=f"{math.floor(pin * 100) / 100:.2f}")
+
+    drops = [int(r["layer"]) for r in by_label["Llama-3-8B"]
+             if r["sig_raw"] == "1" and r["sig_q05"] == "0"]
+    assert len(drops) == 1, drops
+    add("fdrDropLlama", drops[0], src, "only Llama-3 layer losing significance under BH",
+        fmt=str(drops[0]))
+    outp = [float(cell("Llama-3-8B", L)["p_perm"]) for L in range(21, 32)]
+    add("llamaOutPmax", max(outp), src, "largest permutation p across Llama-3 L21-31",
+        fmt=f"{max(outp):.3f}")
+    assert min(outp) == 0.0  # 10k perms, none as extreme -> reported as p<10^-4
 
     l1 = cell("Llama-3-8B", 1)
     add("llamaLoneDelta", float(l1["delta"]), "stats_fdr_corrected.csv",
@@ -182,6 +221,12 @@ def facts_layerstats():
         "Llama-3 output-prep peak Delta_L", fmt=signed3(peak["delta"]))
     add("llamaPeakD", float(peak["cohens_d"]), "stats_fdr_corrected.csv",
         "Llama-3 output-prep peak Cohen d", fmt=f"{float(peak['cohens_d']):.2f}")
+    # L32 reversal (read-out layer) — cited in footnote
+    l32 = cell("Llama-3-8B", 32)
+    add("llamaLthirtytwoD", float(l32["cohens_d"]), "stats_fdr_corrected.csv",
+        "Llama-3 L32 Cohen d (read-out reversal)", fmt=f"{float(l32['cohens_d']):+.2f}")
+    add("llamaLthirtytwoDeltas", float(l32["delta"]), "stats_fdr_corrected.csv",
+        "Llama-3 L32 Delta_L (read-out reversal)", fmt=signed3(l32["delta"]))
 
     # peak |d| per model for the encoder-comparison sentence
     # (macro names must be letters only: no digits/underscores)
@@ -246,7 +291,7 @@ def facts_matched():
         ("mBERT", 11, "L11 (out)", "confounded", False),
         ("XLM-R", 18, "L18 (out)", "reversed ($+$)", False),
     ]
-    disp = {"Llama-3.1": "Llama-3-8B", "Llama-70B": "Llama-3-70B", "Aya": "Aya",
+    disp = {"Llama-3.1": "Llama-3.1-8B", "Llama-70B": "Llama-3-70B", "Aya": "Aya",
             "Mistral": "Mistral-7B", "Gemma": "Gemma-7B", "mBERT": "mBERT", "XLM-R": "XLM-R"}
 
     def pfmt(p):
@@ -274,14 +319,28 @@ def facts_matched():
     lines += [r"\bottomrule", r"\end{tabular}",
               r"\caption{Per-language matched (caliper) and covariate-adjusted "
               r"significance at each model's output-preparation layer. "
-              r"Flattening survives both controls in Llama-3 8B and 70B; Aya passes "
+              r"Flattening survives both controls in Llama-3.1-8B and Llama-3-70B; Aya passes "
               r"the covariate-adjusted test but the matched permutation is marginal "
-              r"($p=.059$, $^\dagger$). English-centric decoders (Mistral, Gemma) and "
+              r"($p=\valayaMatchedP$, $^\dagger$). English-centric decoders (Mistral, Gemma) and "
               r"encoders are confounded or reversed. ``$+$'' = positive "
               r"(anti-flattening) sign.}",
               r"\label{tab:matched}", r"\end{table}"]
     with open(os.path.join(PAPER, "tab_matched.tex"), "w") as fh:
         fh.write("\n".join(lines) + "\n")
+
+    # Inuktitut-exclusion sensitivity (its sentences are English-framed)
+    for model, layer, tag in [("Llama-3.1", 26, "Llama"), ("Llama-70B", 68, "LlamaBig"),
+                              ("Aya", 30, "Aya")]:
+        fn = MATCHED_FILES[model].replace(".csv", "_excl-iu.csv")
+        if not os.path.exists(os.path.join(RESULTS, fn)):
+            continue
+        ex = read_csv(fn)
+        orig_m = _matched_lookup(data[model], layer, "matched")["p_perm"]
+        ex_m = _matched_lookup(ex, layer, "matched")["p_perm"]
+        ex_a = float(_matched_lookup(ex, layer, "adjusted")["p_perm"])
+        assert orig_m == ex_m, f"{model}: paper says iu is outside the matched set"
+        add(f"iuExclAdjP{tag}", ex_a, fn, "covariate-adjusted p excluding Inuktitut",
+            fmt=("$<$0.001" if ex_a < 0.001 else f"{ex_a:.3f}"))
 
     # abstract / headline: Llama-3.1 matched L26
     l26 = _matched_lookup(data["Llama-3.1"], 26, "matched")
@@ -320,6 +379,10 @@ def facts_matched():
         "decoders with confound-robust output-prep flattening (Llama-3 8B/70B, Aya)", fmt="3")
     add("nDecodersNoFlatten", 2, "stats_matched_*.csv",
         "English-centric decoders without flattening (Mistral, Gemma)", fmt="2")
+    add("modelScaleRange", 10, "model sizes (7B, 70B)",
+        "parameter scale range across evaluated decoders (70B/7B)", fmt="10")
+    add("llamaScaleRange", 8.75, "model sizes (8B, 70B)",
+        "Llama-3 scale range (70B/8B)", fmt="8.75")
 
 
 # ---------------------------------------------------------------------------
@@ -393,6 +456,20 @@ def facts_subword():
         "Pearson r: per-lang Delta_L vs anchor subword count", fmt=signed3(r))
     add("subwordP", float(p), src, "subword correlation p", fmt=f"{p:.3f}")
     add("nMonoBert", len(rows), src, "n language-specific BERTs", fmt=str(len(rows)))
+    mono = read_csv("monolingual_compare.csv")
+    assert len(mono) == len(rows)
+    n_more = sum(1 for r in mono if float(r["delta_diff"]) < 0)
+    add("nMonoMoreFlat", n_more, "monolingual_compare.csv", "monolingual BERTs flatter than mBERT", fmt=str(n_more))
+
+    cvs = []
+    for m in ("bert-base-multilingual-cased", "xlm-roberta-large", "meta-llama_Meta-Llama-3-8B"):
+        sv = read_csv(f"sent_variation_{m}.csv")
+        assert {r["layer"] for r in sv} == {"6"}
+        cvs.append(100 * np.mean([float(r["cv"]) for r in sv]))
+    add("sentCVlo", min(cvs), "sent_variation_*.csv", "lowest model-mean CV (pct) at L6",
+        fmt=f"{min(cvs):.0f}")
+    add("sentCVhi", max(cvs), "sent_variation_*.csv", "highest model-mean CV (pct) at L6",
+        fmt=f"{max(cvs):.0f}")
 
 
 # ---------------------------------------------------------------------------
@@ -483,6 +560,36 @@ def facts_steering():
     add("nativeLangsTested", n_langs_tested, src,
         "languages in steering set", fmt=str(n_langs_tested))
 
+    # Inference on the 60-word headline itself: peak vs baseline, Bonferroni over
+    # the alpha grid because the peak alpha is chosen post hoc.
+    from scipy.stats import fisher_exact, binomtest
+    rb, nb, _ = native_rate(by[("baseline", 0.0)])
+    ra, na, _ = native_rate(by[("anti_flatten", apeak)])
+    kb, ka = round(rb * nb), round(ra * na)
+    p_peak = fisher_exact([[ka, na - ka], [kb, nb - kb]], alternative="greater")[1]
+    p_peak_bonf = min(1.0, p_peak * len(alphas))
+    ci = binomtest(ka, na).proportion_ci(method="exact")
+    add("headlineNativeK", ka, src, "native responses at peak alpha (60-word run)", fmt=str(ka))
+    add("headlineN", na, src, "scored generations at peak alpha (60-word run)", fmt=str(na))
+    add("headlineNalphas", len(alphas), src, "alpha values in the dose-response grid",
+        fmt=str(len(alphas)))
+    add("headlineFisherPbonf", p_peak_bonf, src,
+        "Fisher exact p, peak anti_flatten vs baseline, Bonferroni x n_alpha",
+        fmt=sci_tex(p_peak_bonf))
+    add("headlineCIlo", ci.low, src, "Clopper-Pearson 95% CI low, peak native rate",
+        fmt=f"{ci.low:.2f}")
+    add("headlineCIhi", ci.high, src, "Clopper-Pearson 95% CI high, peak native rate",
+        fmt=f"{ci.high:.2f}")
+    excl = sum(len(by[k]) for k in by if k[1] == apeak) - sum(
+        native_rate(by[k])[1] for k in by if k[1] == apeak)
+    tot = sum(len(by[k]) for k in by if k[1] == apeak)
+    add("steerExclPct", 100 * excl / tot, src,
+        "pct of generations at peak alpha excluded as too short/undetectable",
+        fmt=f"{100 * excl / tot:.0f}")
+    r3 = 300.0 / nb
+    add("ruleOfThreePct", r3, src, "rule-of-three 95% upper bound (pct) for 0/n controls",
+        fmt=f"{r3:.0f}")
+
     # steering-failure breakdown (steering_failure_summary.json)
     fpath = os.path.join(RESULTS, "steering_failure_summary.json")
     if os.path.exists(fpath):
@@ -494,6 +601,10 @@ def facts_steering():
             "steering_failure_summary.json",
             "non-switching languages that are under-sampled (<=2 words)",
             fmt=str(int(fs["n_undersampled_nonswitch"])))
+        assert sorted(fs["resistant_langs"]) == ["ko", "ru"], fs["resistant_langs"]
+        for lg, nm in [("ru", "Ru"), ("ko", "Ko"), ("ja", "Ja"), ("el", "El"), ("ar", "Ar")]:
+            add(f"steerFrac{nm}", fs["per_lang"][lg], "steering_failure_summary.json",
+                f"native/total words switched at peak alpha ({lg})", fmt=fs["per_lang"][lg])
 
 
 # ---------------------------------------------------------------------------
@@ -522,6 +633,21 @@ def facts_lora():
         "Llama English-control LoRA change at L6", fmt=signed3(enL6))
     add("loraLlamaRatioLsix", round(natL6 / enL6), src,
         "Llama native-vs-English LoRA L6 change ratio", fmt=f"{round(natL6/enL6)}")
+
+    ls = json.load(open(os.path.join(RESULTS, "lora_significance.json")))
+    src2 = "lora_significance.json"
+    add("loraBaseNpThousand", ls["base_n_p001_out"], src2,
+        "L21-31 layers with p<0.001 before LoRA", fmt=str(ls["base_n_p001_out"]))
+    add("loraNativeNsig", ls["native_n_sig_out"], src2,
+        "L21-31 layers still p<0.05 after native LoRA", fmt=str(ls["native_n_sig_out"]))
+    add("loraNativeMinP", ls["native_min_p_out"], src2,
+        "smallest L21-31 p after native LoRA", fmt=f"{ls['native_min_p_out']:.3f}")
+    l6 = ls["l6_native_vs_en"]
+    add("loraEnVsNativeP", l6["p_perm"], src2,
+        "per-language sign-flip p, native vs English LoRA change at L6",
+        fmt=("<10^{-4}" if l6["p_perm"] < 1e-4 else f"={l6['p_perm']:.4f}"))
+    add("loraEnVsNativeNlang", l6["n_lang"], src2, "languages in L6 LoRA comparison",
+        fmt=str(l6["n_lang"]))
 
     # Aya Expanse native LoRA
     aya = read_csv("lora_aya_delta_comparison.csv")
@@ -662,9 +788,10 @@ def facts_newmodels():
     lines += [r"\bottomrule", r"\end{tabular}}",
               r"\caption{Matched per-language $\Delta_L$ at the three phase zones "
               r"(input, middle, output preparation, at proportionally matched "
-              r"depths) for the models added in this version. Llama-3-70B reproduces "
-              r"the bipartite profile (input confounded under matching, middle null, "
-              r"output preparation robustly negative); the English-centric Mistral "
+              r"depths) for Llama-3-70B, Mistral-7B, and Gemma-7B. Llama-3-70B "
+              r"reproduces the output-preparation effect (robustly negative); its "
+              r"input-layer gap is negative but not significant under matching and "
+              r"its middle is null; the English-centric Mistral "
               r"and Gemma show no negative flattening at any zone (Gemma positive, "
               r"i.e.\ reversed). Stars: $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$.}",
               r"\label{tab:newmodels}", r"\end{table}"]
@@ -751,6 +878,8 @@ def facts_review5():
         "concreteness-adjusted category p", fmt=f"{ca['p']:.3f}")
 
     ab = s["abstract_subset"]
+    add("revfiveConcThresh", float(ab["ctrl_p90_concreteness"]), src,
+        "90th-pct control concreteness threshold for abstract subset", fmt=f"{ab['ctrl_p90_concreteness']:.2f}")
     add("revfiveAbsDrop", int(ab["n_untr_dropped"]), src,
         "most-concrete untranslatables dropped", fmt=str(int(ab["n_untr_dropped"])))
     add("revfiveAbsDelta", float(ab["mean"]), src,
@@ -825,7 +954,7 @@ def facts_anchor_length_corr():
 
 # ---------------------------------------------------------------------------
 # Probe ablation summary (probe_ablation_summary.json, emitted by
-# probe_ablation.py on cached Llama-3.1-8B-Instruct L26 embeddings, CPU)
+# probe_ablation.py on cached Llama-3.1-8B (base) L26 embeddings, CPU)
 # ---------------------------------------------------------------------------
 def facts_probe_ablation():
     path = os.path.join(RESULTS, "probe_ablation_summary.json")
@@ -861,6 +990,23 @@ def facts_probe_ablation():
     add("ablUntrShift", float(s["den_change_untr"]), src,
         "untranslatable d_en change after ablation",
         fmt=f"{s['den_change_untr']:+.4f}")
+    assert s["model"] == "meta-llama_Llama-3.1-8B", s["model"]
+    add("ablP", float(s["p_ablation_paired"]), src,
+        "paired t-test p, per-language Delta_L before vs after ablation",
+        fmt=("<10^{-4}" if s["p_ablation_paired"] < 1e-4 else f"{s['p_ablation_paired']:.3f}"))
+    add("probeNullPupper", float(s["null_p_upper"]), src,
+        "upper bound on null p for probe angle (0 of N random pairs as extreme)",
+        fmt=sci_tex(s["null_p_upper"]).replace("5.0\\times ", "5\\times "))
+    add("probeTrainAcc", float(s["train_acc"]), src, "in-sample probe training accuracy",
+        fmt=f"{s['train_acc']:.2f}".rstrip("0").rstrip(".") if s["train_acc"] < 1 else "1.0")
+    add("ablNlangs", int(s["n_langs_ablation"]), src,
+        "languages entering the ablation paired test", fmt=str(s["n_langs_ablation"]))
+    add("probeProjUntr", float(s["proj_probe_untr"]), src,
+        "mean |projection| of untranslatables onto probe direction",
+        fmt=f"{s['proj_probe_untr']:.2f}")
+    add("probeProjCtrl", float(s["proj_probe_ctrl"]), src,
+        "mean |projection| of controls onto probe direction",
+        fmt=f"{s['proj_probe_ctrl']:.2f}")
 
 
 def facts_patching():
@@ -1200,20 +1346,23 @@ AUDIT_ALLOWED = {
     "0.05": "p/q significance threshold", "0.01": "significance threshold",
     "0.001": "significance threshold", "0.0001": "significance threshold",
     "0.00": "literal zero (steered controls)", "1.0": "in-sample acc / zipf caliper",
-    "0.02": "steering alpha grid point", "0.81": "external: Jung et al. AUC",
+    "0.02": "steering alpha grid point", "0.03": "steering alpha onset grid point",
+    "0.81": "external: Jung et al. AUC",
+    "0.5": "chance-level AUC (definition, not data)",
+    "0.08": "steering alpha-sweep grid endpoint (experimental design parameter)",
+    "4.2": "section cross-reference (§4.2.3) — structural, not a data literal",
 }
-# Unsourced data literals we have explicitly decided to leave for now (each needs
-# its producing script patched to emit a summary). Audit lists but tolerates these.
+# Integer-style claims (fractions k/n, percentages, p<10^k bounds) scanned by the
+# audit's second pass. Keys are the literal as it appears in main.tex.
+AUDIT_ALLOWED_INT = {
+    "95\\%": "confidence level", "90\\%": "TOST confidence level",
+    "94\\%": "external: Jung et al. (cited)", "10\\%": "LoRA warmup hyperparameter",
+    "85\\%": "design: L68/80 depth", "81\\%": "design: L26/32 depth",
+    "0\\%": "rule-of-three lower bound (0/n)",
+    "10^{-4}": "resolution floor of the 10,000-permutation tests",
+}
+# Unsourced data literals explicitly tracked. Drive this list to zero.
 AUDIT_KNOWN_TODO = {
-    "0.58": "judge fidelity delta (cultural_fidelity_analyze)",
-    "0.03": "judge fidelity delta", "0.07": "judge fidelity delta",
-    "0.12": "cross-sectional fidelity rho (Llama)", "0.21": "fidelity p",
-    "0.28": "cross-sectional fidelity rho (Aya)", "0.004": "fidelity p",
-    "0.54": "alt-anchor robustness r (mBERT)", "0.69": "alt-anchor r (XLM-R)",
-    "0.77": "alt-anchor robustness r (Llama-3.1, decoder, L26)",
-    "0.01": "steering alpha-sweep grid endpoint", "0.08": "steering alpha-sweep grid endpoint",
-    "1.92": "Aya tokenizer pieces/anchor", "0.098": "NRC DBS gradient",
-    "0.124": "NRC DBS gradient", "0.146": "NRC DBS gradient",
 }
 
 
@@ -1236,6 +1385,15 @@ def audit_literals():
             if key in AUDIT_ALLOWED or key in AUDIT_KNOWN_TODO:
                 continue
             new.append((ln, num, line.strip()[:80]))
+    int_pat = re.compile(r"(?<![A-Za-z0-9\\.{/])(\d+/\d+(?![\d/])|\d+\\%|10\^\{-?\d+\})")
+    for ln, line in enumerate(lines, 1):
+        s = re.sub(r"\\val[A-Za-z]+", "", line)
+        s = re.sub(r"\\(cite[a-z]*|ref|label|input|includegraphics|url)\b\s*"
+                   r"(\[[^\]]*\])?(\{[^}]*\})?", "", s)
+        for lit in int_pat.findall(s):
+            if lit in AUDIT_ALLOWED_INT or lit in AUDIT_KNOWN_TODO:
+                continue
+            new.append((ln, lit, line.strip()[:80]))
     print(f"\n=== SSOT literal audit of paper/main.tex ===")
     print(f"allowed (legitimately literal): {len(AUDIT_ALLOWED)} patterns; "
           f"known-TODO (unsourced, tracked): {len(AUDIT_KNOWN_TODO)} patterns")
@@ -1275,10 +1433,467 @@ def facts_nonemotional():
         d = json.load(f)
     layer = d["layer"]
     src = "nonemotional_stats"
+    ne_langs = {r["lang"] for r in csv.DictReader(open(os.path.join(ROOT, "data", "words.csv")))
+                if r["category"] == "nonemotional_universal"}
+    add("nonemotionalNlang", len(ne_langs), "data/words.csv",
+        "languages with non-emotional universal controls", fmt=str(len(ne_langs)))
     add("nonemotionalN",     d["n_nonemotional"],  src, f"n non-emotional universal controls at L{layer}", fmt=f"{d['n_nonemotional']}")
     add("nonemotionalDelta", abs(d["delta_nonemot"]), src, f"abs delta unt vs nonemotional at L{layer}",   fmt=f"{abs(d['delta_nonemot']):.3f}")
     add("nonemotionalD",     abs(d["d_nonemot"]),  src, f"abs Cohen d unt vs nonemotional at L{layer}",   fmt=f"{abs(d['d_nonemot']):.2f}")
-    add("nonemotionalP",     d["p_nonemot"],       src, f"permutation p unt vs nonemotional at L{layer}", fmt=f"{d['p_nonemot']:.3f}")
+    add("nonemotionalP",     d["p_nonemot"],       src, f"permutation p unt vs nonemotional at L{layer}", fmt=("<0.001" if d["p_nonemot"] < 0.001 else f'{d["p_nonemot"]:.3f}'))
+
+
+def facts_discourse_density():
+    """Discourse density: English-discourse saturation as covariate for Δ_L."""
+    path = os.path.join(RESULTS, "discourse_density_summary.json")
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        d = json.load(f)
+    src = "discourse_density_summary.json"
+    # Nested structure from discourse_density_stats.py:
+    # d["spearman_untranslatables"]["rho"], d["thin_protected_split"]["thin_mean_delta"], etc.
+    sp = d.get("spearman_untranslatables", {})
+    mm = d.get("mixed_model", {})
+    tp = d.get("thin_protected_split", {})
+    add("discDensityRho",     sp.get("rho", float("nan")),             src, "Spearman rho: wiki density vs Δ_L (untranslatables)", fmt=f"{sp.get('rho', 0):+.3f}")
+    add("discDensityP",       sp.get("p",   float("nan")),             src, "Spearman p: wiki density vs Δ_L",                     fmt=f"{sp.get('p', 1):.3f}")
+    add("discThinN",          tp.get("thin_n", 0),                     src, "N thin untranslatables (low wiki density)",            fmt=f"{tp.get('thin_n', 0)}")
+    add("discProtectedN",     tp.get("protected_n", 0),                src, "N protected untranslatables (high wiki density)",      fmt=f"{tp.get('protected_n', 0)}")
+    add("discThinDelta",      tp.get("thin_mean_delta",   float("nan")),src, "Thin-split mean Δ_L at L26",                         fmt=f"{tp.get('thin_mean_delta', 0):.3f}")
+    add("discProtectedDelta", tp.get("protected_mean_delta", float("nan")), src, "Protected-split mean Δ_L at L26",               fmt=f"{tp.get('protected_mean_delta', 0):.3f}")
+    add("discSplitP",         tp.get("mannwhitney_p", float("nan")),   src, "Mann-Whitney p: thin vs protected Δ_L",               fmt=f"{tp.get('mannwhitney_p', 1):.3f}")
+    if mm and "wiki_density_coef" in mm:
+        add("discLmeWikiCoef", mm["wiki_density_coef"], src, "LME β: log_wiki_density on Δ_L", fmt=f"{mm['wiki_density_coef']:+.4f}")
+        add("discLmeWikiP",    mm["wiki_density_p"],    src, "LME p: log_wiki_density on Δ_L", fmt=f"{mm['wiki_density_p']:.3f}")
+
+
+def facts_probe_nonlinear():
+    """Linear vs. nonlinear probe AUC at key layers."""
+    path = os.path.join(RESULTS, "probe_nonlinear_llama3.csv")
+    if not os.path.exists(path):
+        return
+    import csv as _csv
+    rows = []
+    with open(path) as f:
+        rows = list(_csv.DictReader(f))
+    src = "probe_nonlinear_llama3.csv"
+
+    def get(layer, probe_type, field):
+        for r in rows:
+            if int(r["layer"]) == layer and r["probe_type"] == probe_type:
+                v = r[field]
+                return float(v) if v else float("nan")
+        return float("nan")
+
+    # LaTeX command names must be all letters — no underscores, no digits in middle
+    layer_name = {1: "Lone", 2: "Ltwo", 26: "Ltwentysix"}
+    probe_name = {"linear_svm": "Lin", "rbf_svm": "Rbf", "mlp": "Mlp"}
+    for layer in (1, 2, 26):
+        for probe in ("linear_svm", "rbf_svm", "mlp"):
+            tag = f"probeNL{probe_name[probe]}{layer_name[layer]}"
+            val = get(layer, probe, "auc_mean")
+            add(tag, val, src, f"AUC {probe} at L{layer}", fmt=f"{val:.3f}" if val == val else "nan")
+
+    rbf1 = get(1, "rbf_svm", "auc_mean")
+    add("probeNLRbfLoneFlip", 1 - rbf1, src, "1 - RBF AUC at L1 (label-inverted AUC)",
+        fmt=f"{1 - rbf1:.2f}")
+
+    # Key claim: nonlinear gap at L1 (inaccessibility test)
+    lin_l1  = get(1, "linear_svm", "auc_mean")
+    mlp_l1  = get(1, "mlp",        "auc_mean")
+    lin_l26 = get(26, "linear_svm", "auc_mean")
+    mlp_l26 = get(26, "mlp",        "auc_mean")
+    if all(v == v for v in (lin_l1, mlp_l1, lin_l26, mlp_l26)):
+        add("probeNLGapLone",        mlp_l1  - lin_l1,  src, "MLP-linear AUC gap at L1",  fmt=f"{mlp_l1 - lin_l1:+.3f}")
+        add("probeNLGapLtwentysix", mlp_l26 - lin_l26, src, "MLP-linear AUC gap at L26", fmt=f"{mlp_l26 - lin_l26:+.3f}")
+
+
+def facts_register():
+    """Register-word profile flatness test."""
+    path = os.path.join(RESULTS, "register_analysis_summary.json")
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        d = json.load(f)
+    src = "register_analysis_summary.json"
+    add("registerNWords",          d["n_register_words"],             src, "N register-marking words in analysis")
+    add("registerDeltaLtwentysix", d["register_mean_delta_l26"],   src, "Register mean Δ_L at L26",      fmt=f"{d['register_mean_delta_l26']:.3f}")
+    add("registerUntDeltaLtwentysix", d["untranslatable_mean_delta_l26"], src, "Untranslatable mean Δ_L at L26 (from register analysis)", fmt=f"{d['untranslatable_mean_delta_l26']:.3f}")
+    add("registerFriedmanP",       d["friedman_p"],                src, "Friedman p: register profile flatness",  fmt=f"{d['friedman_p']:.3f}")
+    add("registerVsUntMWP",        d["mannwhitney_p"],             src, "Mann-Whitney p: unt > register at L26",  fmt=f"{d['mannwhitney_p']:.3f}")
+
+
+def facts_random_baseline():
+    """Absolute d_en vs random-pair baseline (addresses methods-skeptic's differentiation confound)."""
+    path = os.path.join(RESULTS, "random_baseline_summary.json")
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        d = json.load(f)
+    src = "random_baseline_summary.json"
+    llama = d.get("llama3", {})
+    for layer_key, layer_label in [("L26", "Ltwentysix"), ("L1", "Lone")]:
+        layer = llama.get(layer_key, {})
+        if not layer:
+            continue
+        untr = layer.get("untranslatable", {}).get("mean", float("nan"))
+        ctrl = layer.get("control", {}).get("mean", float("nan"))
+        rb   = layer.get("random_baseline_mean", float("nan"))
+        ub   = layer.get("untr_below_baseline", float("nan"))
+        ca   = layer.get("ctrl_above_baseline", float("nan"))
+        add(f"rbaseUntr{layer_label}",  untr, src, f"Llama-3 L{layer_key[1:]} untranslatable mean d_en", fmt=f"{untr:.3f}")
+        add(f"rbaseCtrl{layer_label}",  ctrl, src, f"Llama-3 L{layer_key[1:]} control mean d_en",        fmt=f"{ctrl:.3f}")
+        add(f"rbaseRand{layer_label}",  rb,   src, f"Llama-3 L{layer_key[1:]} random baseline d_en",     fmt=f"{rb:.3f}")
+        add(f"rbaseUntrBelow{layer_label}", ub, src, f"Llama-3 L{layer_key[1:]} untr below baseline",    fmt=f"{ub:+.3f}")
+        add(f"rbaseCtrlAbove{layer_label}", ca, src, f"Llama-3 L{layer_key[1:]} ctrl above baseline",    fmt=f"{ca:+.3f}")
+
+
+def facts_instruct_profile():
+    """Llama-3.1-8B-Instruct matched profile (verifies steering model has same L26 zone)."""
+    path = os.path.join(RESULTS, "instruct_profile_summary.json")
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        d = json.load(f)
+    src = "instruct_profile_summary.json"
+    ms = d.get("matched_stats", {})
+    l26 = ms.get("L26", {})
+    add("instructLtwentysixDelta", l26.get("mean_delta", float("nan")), src,
+        "Llama-3.1-8B-Instruct L26 matched mean Delta_L", fmt=f"{l26.get('mean_delta', 0):+.3f}")
+    add("instructLtwentysixP", l26.get("p_perm", float("nan")), src,
+        "Llama-3.1-8B-Instruct L26 matched permutation p",
+        fmt=f"{l26.get('p_perm', 1):.3f}")
+    add("instructLtwentysixD", l26.get("cohens_d", float("nan")), src,
+        "Llama-3.1-8B-Instruct L26 Cohen d", fmt=f"{l26.get('cohens_d', 0):+.2f}")
+
+
+def facts_equivalence_tests():
+    """TOST equivalence-test CIs for all key null claims (stats-pedant response)."""
+    path = os.path.join(RESULTS, "equivalence_tests_summary.json")
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        d = json.load(f)
+    src = "equivalence_tests_summary.json"
+
+    def ci_fmt(lo, hi):
+        return f"[{lo:+.3f}, {hi:+.3f}]"
+
+    for key, macro_base in [
+        ("middle_llama3_L6",  "equivMiddleLlamaCIlo",   ),
+        ("mistral_L26",       "equivMistralCIlo",        ),
+        ("gemma_L23",         "equivGemmaCIlo",          ),
+        ("mbert_L6",          "equivMbertCIlo",          ),
+        ("xlmr_L18",          "equivXlmrCIlo",           ),
+    ]:
+        entry = d.get(key, {})
+        if "ci90_lo" not in entry:
+            continue
+        lo = entry["ci90_lo"]; hi = entry["ci90_hi"]; mn = entry.get("mean", float("nan"))
+        # strip "CIlo" suffix to get base name
+        base = macro_base[:-2]  # e.g. "equivMiddleLlamaCI"
+        add(base + "lo", lo, src, f"90% CI lower bound for {key}", fmt=f"{lo:+.3f}")
+        add(base + "hi", hi, src, f"90% CI upper bound for {key}", fmt=f"{hi:+.3f}")
+        add(base + "mean", mn, src, f"Mean Delta_L for {key}", fmt=f"{mn:+.3f}")
+
+    # Discourse density rho CI
+    entry = d.get("disc_density_rho", {})
+    if "ci90_lo" in entry:
+        add("equivDiscRhoCIlo", entry["ci90_lo"], src, "Disc. density rho 90% CI lower", fmt=f"{entry['ci90_lo']:+.3f}")
+        add("equivDiscRhoCIhi", entry["ci90_hi"], src, "Disc. density rho 90% CI upper", fmt=f"{entry['ci90_hi']:+.3f}")
+
+
+def facts_fidelity_cross_section():
+    """Cross-sectional Spearman rho: per-word d_en at L26 vs judge fidelity."""
+    import csv
+    from scipy import stats as sc
+
+    out = {}
+    for model_tag, den_file, judge_file in [
+        ("llama", "d_en_meta-llama_Llama-3.1-8B.csv", "cultural_judge_llama31-instruct.csv"),
+        ("aya",   "d_en_CohereForAI_aya-expanse-8b.csv", "cultural_judge_aya-expanse.csv"),
+    ]:
+        den_path = os.path.join(RESULTS, den_file)
+        jdg_path = os.path.join(RESULTS, judge_file)
+        if not os.path.exists(den_path) or not os.path.exists(jdg_path):
+            continue
+
+        den26 = {}
+        with open(den_path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if int(r["layer"]) == 26:
+                    key = (r["word"], r["lang"])
+                    den26.setdefault(key, []).append(float(r["d_en"]))
+        den26 = {k: float(np.mean(v)) for k, v in den26.items()}
+
+        fid_map = {}
+        with open(jdg_path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["condition"] == "native" and r.get("raw_ok", "1") == "1" and r["category"] == "untranslatable":
+                    key = (r["word"], r["lang"])
+                    fid_map.setdefault(key, []).append(float(r["cultural_fidelity"]))
+        fid_map = {k: float(np.mean(v)) for k, v in fid_map.items()}
+
+        keys = sorted(set(den26) & set(fid_map))
+        xs = np.array([den26[k] for k in keys])
+        ys = np.array([fid_map[k] for k in keys])
+        rho, p = sc.spearmanr(xs, ys)
+        out[model_tag] = {"rho": float(rho), "p": float(p), "n": len(keys)}
+
+    if not out:
+        return
+    src = "fidelity_cross_section_summary.json"
+    with open(os.path.join(RESULTS, src), "w") as f:
+        json.dump(out, f, indent=2)
+
+    for tag, vals in out.items():
+        rho, p = vals["rho"], vals["p"]
+        add(f"fidelity{tag.capitalize()}Rho", rho, src,
+            f"Cross-sectional fidelity Spearman rho ({tag})", fmt=f"{rho:+.2f}")
+        add(f"fidelity{tag.capitalize()}P",   p,   src,
+            f"Cross-sectional fidelity p-value ({tag})",
+            fmt=f"{p:.2f}" if p >= 0.05 else (f"{p:.3f}" if p >= 0.001 else f"{p:.4f}"))
+
+
+def facts_anchor_sensitivity():
+    """Pearson r between d_en with original vs alternative anchors."""
+    import csv
+
+    out = {}
+    for model_tag, fname, layer in [
+        ("mbert",  "anchor_sensitivity_bert-base-multilingual-cased.csv", 6),
+        ("xlmr",   "anchor_sensitivity_xlm-roberta-large.csv",            6),
+        ("llama",  "anchor_sensitivity_meta-llama_Llama-3.1-8B.csv",      26),
+    ]:
+        path = os.path.join(RESULTS, fname)
+        if not os.path.exists(path):
+            continue
+        orig, alt = {}, {}
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if int(r["layer"]) != layer:
+                    continue
+                w = r["word"]
+                if r["anchor_type"] == "original":
+                    orig.setdefault(w, []).append(float(r["d_en"]))
+                else:
+                    alt.setdefault(w, []).append(float(r["d_en"]))
+        orig = {w: float(np.mean(v)) for w, v in orig.items()}
+        alt  = {w: float(np.mean(v)) for w, v in alt.items()}
+        words = sorted(set(orig) & set(alt))
+        if len(words) < 5:
+            continue
+        from scipy.stats import pearsonr
+        r_val, p_val = pearsonr([orig[w] for w in words], [alt[w] for w in words])
+        out[model_tag] = {"r": float(r_val), "p": float(p_val), "n": len(words), "layer": layer}
+
+    if not out:
+        return
+    src = "anchor_sensitivity_summary.json"
+    with open(os.path.join(RESULTS, src), "w") as f:
+        json.dump(out, f, indent=2)
+
+    tag_map = {"mbert": "Mbert", "xlmr": "Xlmr", "llama": "Llama"}
+    for tag, vals in out.items():
+        label = tag_map.get(tag, tag.capitalize())
+        add(f"anchorSens{label}R", vals["r"], src,
+            f"Anchor sensitivity Pearson r ({tag})", fmt=f"{vals['r']:.2f}")
+        add(f"anchorSens{label}P", vals["p"], src,
+            f"Anchor sensitivity p-value ({tag})", fmt=f"{vals['p']:.3f}")
+        add(f"anchorSens{label}N", vals.get("n", ""), src,
+            f"Anchor sensitivity n words ({tag})", fmt=f"{vals.get('n', '')}")
+
+
+def facts_nonlatin_robustness():
+    """M2: non-Latin-script word count and Latin-only per-language mean delta robustness."""
+    NON_LATIN_LANGS = {"ru", "ar", "hi", "ur", "th", "ja", "ko", "am"}
+    words_path = os.path.join(ROOT, "data", "words.csv")
+    words_rows = list(csv.DictReader(open(words_path)))
+    n_untr_nlt = sum(1 for r in words_rows if r["category"] == "untranslatable"
+                     and r.get("lang", "") in NON_LATIN_LANGS)
+    n_ctrl_nlt = sum(1 for r in words_rows if r["category"] == "control"
+                     and r.get("lang", "") in NON_LATIN_LANGS)
+
+    den_path = os.path.join(RESULTS, "d_en_meta-llama_Meta-Llama-3-8B.csv")
+    if not os.path.exists(den_path):
+        return
+    d_en_rows = list(csv.DictReader(open(den_path)))
+    rows26 = [r for r in d_en_rows if int(r["layer"]) == 26]
+
+    # Per-language mean delta, full sample
+    from collections import defaultdict
+    by_lang_full = defaultdict(lambda: {"u": [], "c": []})
+    for r in rows26:
+        key = "u" if r["category"] == "untranslatable" else "c" if r["category"] == "control" else None
+        if key:
+            by_lang_full[r["lang"]][key].append(float(r["d_en"]))
+    full_deltas = [np.mean(d["u"]) - np.mean(d["c"])
+                   for d in by_lang_full.values() if d["u"] and d["c"]]
+
+    # Latin-script-only (exclude non-Latin-script language rows)
+    by_lang_lat = defaultdict(lambda: {"u": [], "c": []})
+    for r in rows26:
+        if r.get("lang", "") in NON_LATIN_LANGS:
+            continue
+        key = "u" if r["category"] == "untranslatable" else "c" if r["category"] == "control" else None
+        if key:
+            by_lang_lat[r["lang"]][key].append(float(r["d_en"]))
+    lat_deltas = [np.mean(d["u"]) - np.mean(d["c"])
+                  for d in by_lang_lat.values() if d["u"] and d["c"]]
+
+    src = "d_en_meta-llama_Meta-Llama-3-8B.csv + data/words.csv"
+    add("nNonLatinUntr", n_untr_nlt, src,
+        "untranslatable words in non-Latin-script languages", fmt=str(n_untr_nlt))
+    add("nNonLatinCtrl", n_ctrl_nlt, src,
+        "control words in non-Latin-script languages", fmt=str(n_ctrl_nlt))
+    add("latinOnlyDeltaLang", float(np.mean(lat_deltas)), src,
+        "Llama-3 L26 per-language mean Δ_L, Latin-script languages only",
+        fmt=f"{np.mean(lat_deltas):+.3f}")
+    add("fullDeltaLang", float(np.mean(full_deltas)), src,
+        "Llama-3 L26 per-language mean Δ_L, full sample",
+        fmt=f"{np.mean(full_deltas):+.3f}")
+
+
+def facts_synset_delta_corr():
+    """M4: within-untranslatables Spearman rho of anchor polysemy vs d_en at L26."""
+    conf_rows = [r for r in read_csv("lexical_confounds.csv")
+                 if r["category"] == "untranslatable"
+                 and r.get("anchor_n_synsets", "") not in ("", "nan", None)]
+    synsets = {(r["word"], r["lang"]): float(r["anchor_n_synsets"]) for r in conf_rows}
+
+    den_path = os.path.join(RESULTS, "d_en_meta-llama_Meta-Llama-3-8B.csv")
+    if not os.path.exists(den_path):
+        return
+    den26 = {}
+    for r in csv.DictReader(open(den_path)):
+        if int(r["layer"]) == 26 and r["category"] == "untranslatable":
+            k = (r["word"], r["lang"])
+            den26.setdefault(k, []).append(float(r["d_en"]))
+    den26 = {k: float(np.mean(v)) for k, v in den26.items()}
+
+    keys = sorted(set(synsets) & set(den26))
+    if len(keys) < 10:
+        return
+    xs = np.array([synsets[k] for k in keys])
+    ys = np.array([den26[k] for k in keys])
+    rho, p = spearmanr(xs, ys)
+
+    src = "lexical_confounds.csv + d_en_meta-llama_Meta-Llama-3-8B.csv"
+    add("synsetDeltaRho", float(rho), src,
+        "Spearman rho: anchor synset count vs Δ_L at L26 (untranslatables)",
+        fmt=f"{rho:+.3f}")
+    add("synsetDeltaP", float(p), src,
+        "p for anchor synset count vs Δ_L correlation", fmt=f"{p:.3f}")
+    add("synsetDeltaN", len(keys), src,
+        "N untranslatables in synset-delta correlation", fmt=str(len(keys)))
+
+
+def facts_native_prompt_steering():
+    """P2 native-language prompt test: does model default to English on native prompts?"""
+    path = os.path.join(RESULTS, "native_prompt_steering.json")
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        d = json.load(f)
+    rates = d.get("rates", {})
+    if not rates:
+        return
+    src = "native_prompt_steering.json"
+    nb  = rates["native_prompt_baseline"]
+    ns  = rates["native_prompt_steered"]
+    eb  = rates["english_prompt_baseline"]
+    es  = rates["english_prompt_steered"]
+    add("nativePromptBaselineRate", nb, src, "Native rate on native-language prompts, no steering", fmt=f"{nb:.3f}")
+    add("nativePromptSteeredRate",  ns, src, "Native rate on native-language prompts, anti-flatten steering", fmt=f"{ns:.3f}")
+    add("nativePromptEngBaseRate",  eb, src, "Native rate on English prompts, no steering", fmt=f"{eb:.3f}")
+    add("nativePromptEngSteeredRate", es, src, "Native rate on English prompts, anti-flatten steering", fmt=f"{es:.3f}")
+    add("nativePromptFailureRate", 1.0 - nb, src, "English-default rate on native-language prompts (1 - baseline)", fmt=f"{1.0 - nb:.3f}")
+    add("nativePromptN", d.get("n_words", 105), src, "N words in native-prompt steering test", fmt=str(d.get("n_words", 105)))
+
+
+def facts_control_axis_specificity():
+    """P1 axis-specificity: control-word axis vs untranslatable axis steering rates."""
+    path = os.path.join(RESULTS, "control_axis_steering.json")
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        d = json.load(f)
+    conds = d.get("conditions", {})
+    if not conds:
+        return
+    src = "control_axis_steering.json"
+    rate_A = conds["untr_axis_on_untr"]["native_rate"]
+    rate_B = conds["ctrl_axis_on_untr"]["native_rate"]
+    rate_C = conds["untr_axis_on_ctrl"]["native_rate"]
+    rate_base = conds["baseline_untr"]["native_rate"]
+    cos = d.get("mean_cos_axes", 0.0)
+    add("ctrlAxisUntrRate",  rate_A, src, "Native rate: untr axis on untr prompts (all 105 words)", fmt=f"{rate_A:.3f}")
+    add("ctrlAxisCtrlRate",  rate_B, src, "Native rate: ctrl axis on untr prompts (KEY specificity test)", fmt=f"{rate_B:.3f}")
+    add("ctrlAxisOnCtrl",    rate_C, src, "Native rate: untr axis on ctrl prompts", fmt=f"{rate_C:.3f}")
+    add("ctrlAxisBaseline",  rate_base, src, "Native rate: baseline (no steering)", fmt=f"{rate_base:.3f}")
+    add("ctrlAxisCos",       cos,    src, "Mean |cos| between untr and ctrl steering axes L21-31", fmt=f"{cos:.3f}")
+    n_untr = d.get("n_untr", 105)
+    n_ctrl = d.get("n_ctrl", 83)
+    add("ctrlAxisNUntr", n_untr, src, "N untranslatable words in axis specificity test", fmt=str(n_untr))
+    add("ctrlAxisNCtrl", n_ctrl, src, "N control words in axis specificity test", fmt=str(n_ctrl))
+
+
+def facts_chinese():
+    """Chinese word Δ_L vs. litm-3 predictions."""
+    path = os.path.join(RESULTS, "chinese_analysis_summary.json")
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        d = json.load(f)
+    src = "chinese_analysis_summary.json"
+    for model_key, stats in d.items():
+        # LaTeX command names: all letters only
+        tag = model_key.replace("-", "").replace("3", "three").replace("_", "")
+        add(f"zhHighDelta{tag}",  stats["high_pred_mean_delta"], src, f"High-density Chinese Δ_L at L26 ({model_key})", fmt=f"{stats['high_pred_mean_delta']:.3f}")
+        add(f"zhLowDelta{tag}",   stats["low_pred_mean_delta"],  src, f"Low-density Chinese Δ_L at L26 ({model_key})",  fmt=f"{stats['low_pred_mean_delta']:.3f}")
+        add(f"zhSplitD{tag}",     stats["cohens_d"],             src, f"Cohen d high vs low ({model_key})",             fmt=f"{stats['cohens_d']:+.3f}")
+        add(f"zhSplitP{tag}",     stats["mannwhitney_p"],        src, f"Mann-Whitney p high vs low ({model_key})",      fmt=f"{stats['mannwhitney_p']:.3f}")
+        add(f"zhSpearmanRho{tag}", stats["spearman_rho"], src, f"Spearman rho pred vs Δ_L ({model_key})", fmt=f"{stats['spearman_rho']:+.3f}")
+        add(f"zhSpearmanP{tag}",   stats["spearman_p"],   src, f"Spearman p pred vs Δ_L ({model_key})",   fmt=f"{stats['spearman_p']:.3f}")
+
+
+def facts_steering_inference():
+    """Formal inference for causal steering: Fisher exact, bootstrap CI, clustered test, register TOST."""
+    path = os.path.join(RESULTS, "steering_inference.json")
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        d = json.load(f)
+    src = "steering_inference.json"
+
+    nr = d["native_rates"]
+    add("steerFisherP",     d["fisher_exact_baseline_vs_antiflatten"]["p"],  src, "Fisher exact p: baseline vs anti_flatten",   fmt=f'{d["fisher_exact_baseline_vs_antiflatten"]["p"]:.2e}')
+    add("steerFisherCtrlP", d["fisher_exact_ctrl_vs_antiflatten"]["p"],      src, "Fisher exact p: ctrl_axis vs anti_flatten",  fmt=f'{d["fisher_exact_ctrl_vs_antiflatten"]["p"]:.2e}')
+    ci = d["bootstrap_ci_antiflatten"]
+    add("steerCIlo",  ci["ci_95_lo"], src, "Bootstrap 95% CI lower bound on anti_flatten native rate", fmt=f'{ci["ci_95_lo"]:.3f}')
+    add("steerCIhi",  ci["ci_95_hi"], src, "Bootstrap 95% CI upper bound on anti_flatten native rate", fmt=f'{ci["ci_95_hi"]:.3f}')
+    cl = d["language_clustered"]
+    add("steerClustP",     cl["p_sign_flip"],           src, "Language-clustered sign-flip permutation p",          fmt=("<0.001" if cl["p_sign_flip"] < 0.001 else f'{cl["p_sign_flip"]:.4f}'))
+    add("steerClustMean",  cl["mean_per_lang_rate"],    src, "Mean per-language anti_flatten native rate",          fmt=f'{cl["mean_per_lang_rate"]:.3f}')
+    add("steerClustNLangs",cl["n_langs"],               src, "N languages in clustered test",                       fmt=str(cl["n_langs"]))
+    add("steerClustSwitch",cl["langs_with_any_switch"], src, "Languages with at least one native switch",           fmt=str(cl["langs_with_any_switch"]))
+
+    dist = d["output_distribution"]["anti_flatten"]
+    add("steerDistNative",    dist.get("native", 0),    src, "anti_flatten output: native count",    fmt=str(dist.get("native", 0)))
+    add("steerDistOther",     dist.get("other", 0),     src, "anti_flatten output: other count",     fmt=str(dist.get("other", 0)))
+    add("steerDistEnglish",   dist.get("english", 0),   src, "anti_flatten output: english count",   fmt=str(dist.get("english", 0)))
+    add("steerDistUndet",     dist.get("undetected", 0),src, "anti_flatten output: undetected count",fmt=str(dist.get("undetected", 0)))
+    add("steerNWords",        d["n_words"],              src, "N words in steering experiment",       fmt=str(d["n_words"]))
+
+    if d.get("register_tost"):
+        tost = d["register_tost"]
+        add("regTostDelta",   tost["delta_threshold"],   src, "Register TOST delta threshold",        fmt=f'{tost["delta_threshold"]:.2f}')
+        add("regTostP",       tost["p_tost"],            src, "Register TOST p_tost",                 fmt=f'{tost["p_tost"]:.4f}')
+        add("regTostEquiv",   int(tost["equivalence_at_05"]), src, "Register TOST equivalent at 0.05 (0/1)", fmt=("Yes" if tost["equivalence_at_05"] else "No"))
+        add("regTostObsDiff", tost["observed_diff"],     src, "Register TOST observed mean diff",     fmt=f'{tost["observed_diff"]:.4f}')
+        add("regMeanDen",     tost["register_mean_d_en"],src, "Register words mean d_en at L26",      fmt=f'{tost["register_mean_d_en"]:.4f}')
+        add("untrMeanDen",    tost["untr_mean_d_en"],    src, "Untranslatable words mean d_en at L26",fmt=f'{tost["untr_mean_d_en"]:.4f}')
 
 
 def main():
@@ -1295,7 +1910,15 @@ def main():
                facts_patching, facts_misc, facts_steering, facts_lora_ppl,
                facts_heldout, facts_lora_heldout, facts_sensitivity,
                facts_review5, facts_steering_controls, facts_blend_breakdown, facts_newmodels,
-               facts_nonemotional):
+               facts_nonemotional,
+               facts_discourse_density, facts_probe_nonlinear,
+               facts_register, facts_chinese,
+               facts_random_baseline, facts_instruct_profile,
+               facts_equivalence_tests,
+               facts_fidelity_cross_section, facts_anchor_sensitivity,
+               facts_nonlatin_robustness, facts_synset_delta_corr,
+               facts_native_prompt_steering, facts_control_axis_specificity,
+               facts_steering_inference):
         try:
             fn()
         except Exception as e:

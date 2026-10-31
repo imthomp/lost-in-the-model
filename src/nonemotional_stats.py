@@ -52,7 +52,7 @@ def delta_at_layer(rows, layer, cat_a="untranslatable", cat_b="nonemotional_univ
     for i in range(n_perm):
         rng.shuffle(combined)
         perm_deltas[i] = np.mean(combined[:n_a]) - np.mean(combined[n_a:])
-    p = float(np.mean(perm_deltas <= delta))
+    p = float(np.mean(perm_deltas >= delta))
     # Cohen's d
     pooled_sd = float(np.std(np.concatenate([a, b]), ddof=1))
     d = delta / pooled_sd if pooled_sd > 0 else float("nan")

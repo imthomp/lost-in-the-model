@@ -225,9 +225,9 @@ def covariate_adjusted(rows, feats, layer):
         return None
 
 
-def run(model_key, layers, sweep=False):
+def run(model_key, layers, sweep=False, exclude=()):
     safe = MODEL_SAFE[model_key]
-    rows = load_rows(safe)
+    rows = [r for r in load_rows(safe) if r["lang"] not in exclude]
     feats = word_features(rows)
     kept = match_subset(feats)
     n_unt_kept = sum(1 for k in kept if feats[k]["category"] == "untranslatable")
@@ -280,7 +280,8 @@ def run(model_key, layers, sweep=False):
                          "n_lang": "", "mean": adj["beta"], "ci_lo": "", "ci_hi": "",
                          "p_perm": adj["p"], "n_neg": "", "cohens_d": ""})
 
-    path = os.path.join(RESULTS_DIR, f"stats_matched_{safe}.csv")
+    suffix = f"_excl-{'-'.join(sorted(exclude))}" if exclude else ""
+    path = os.path.join(RESULTS_DIR, f"stats_matched_{safe}{suffix}.csv")
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["model", "layer", "set", "n_lang", "mean",
                                           "ci_lo", "ci_hi", "p_perm", "n_neg", "cohens_d"])
@@ -293,13 +294,15 @@ def main():
     ap.add_argument("--model", default="all")
     ap.add_argument("--layers", type=int, nargs="*", default=None)
     ap.add_argument("--sweep", action="store_true", help="all layers")
+    ap.add_argument("--exclude-langs", nargs="*", default=[],
+                    help="drop these languages (sensitivity check; writes *_excl-<langs>.csv)")
     args = ap.parse_args()
     keys = list(MODEL_SAFE) if args.model == "all" else [args.model]
     for k in keys:
         if not os.path.exists(os.path.join(RESULTS_DIR, f"d_en_{MODEL_SAFE[k]}.csv")):
             print(f"[skip] no d_en for {k}"); continue
         layers = args.layers if args.layers is not None else DEFAULT_LAYERS[k]
-        run(k, layers, sweep=args.sweep)
+        run(k, layers, sweep=args.sweep, exclude=tuple(args.exclude_langs))
 
 
 if __name__ == "__main__":

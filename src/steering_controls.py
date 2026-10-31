@@ -36,6 +36,7 @@ Output: results/steering_controls.json
 import csv
 import json
 import os
+import sys
 
 import numpy as np
 
@@ -188,14 +189,17 @@ def compute_all_directions(model, tok, words, controls, sents, anc, device):
     y = np.array([1]*len(untr_l26) + [0]*len(ctrl_l26))
     sc = StandardScaler().fit(X)
     clf = LogisticRegression(C=1.0, max_iter=1000).fit(sc.transform(X), y)
-    probe = clf.coef_[0] / (sc.scale_ + 1e-8)
-    probe = probe / (np.linalg.norm(probe) + 1e-8)
+    probe_raw = clf.coef_[0] / (sc.scale_ + 1e-8)
+    probe_raw = probe_raw / (np.linalg.norm(probe_raw) + 1e-8)
     a = dirs[PROBE_LAYER]
-    probe = probe - (probe @ a) * a
+    cos_probe_anchor_raw = float(abs(np.dot(probe_raw, a)))
+    angle_probe_anchor_deg = float(np.degrees(np.arccos(np.clip(cos_probe_anchor_raw, 0, 1))))
+    print(f"  |cos(probe_raw, anchor)| = {cos_probe_anchor_raw:.4f}  angle = {angle_probe_anchor_deg:.1f}°")
+    probe = probe_raw - (probe_raw @ a) * a
     probe = probe / (np.linalg.norm(probe) + 1e-8)
     print(f"  |cos(probe, anchor)| after orth = {abs(float(probe @ a)):.3f}")
 
-    return dirs, freq_dir, volume_dir, probe
+    return dirs, freq_dir, volume_dir, probe, angle_probe_anchor_deg
 
 
 def steer_and_generate(model, tok, words, sents, dirs, freq_dir, volume_dir, probe, device):
@@ -292,8 +296,17 @@ def main():
     print(f"{len(words)} untranslatables, {len(ctrl)} controls")
 
     print("Computing directions ...")
-    dirs, freq_dir, volume_dir, probe = compute_all_directions(
+    dirs, freq_dir, volume_dir, probe, angle_probe_anchor = compute_all_directions(
         model, tok, words, ctrl, sents, anc, device)
+
+    if "--angle-only" in sys.argv:
+        path = os.path.join(RESULTS_DIR, "steering_probe_angle.json")
+        json.dump({"model": GEN_MODEL, "layer": PROBE_LAYER + 1, "n_words": len(words),
+                   "n_ctrl": len(ctrl), "angle_probe_anchor_deg": angle_probe_anchor,
+                   "cos_probe_anchor": float(np.cos(np.radians(angle_probe_anchor)))},
+                  open(path, "w"), indent=2)
+        print(f"Saved {path}")
+        return
 
     print(f"\nGenerating under {len(words)} words × 6 conditions (alpha={ALPHA}) ...")
     results = steer_and_generate(model, tok, words, sents, dirs,
@@ -315,7 +328,9 @@ def main():
         print(f"  {cond:15s}  native_rate={native_rate:.3f}  "
               f"langs_switched={n_switched}/{len(by_lang)}")
 
-    out = {"alpha": ALPHA, "n_words": len(words), "summary": summary,
+    out = {"alpha": ALPHA, "n_words": len(words),
+           "angle_probe_anchor_deg": angle_probe_anchor,
+           "summary": summary,
            "per_word": {k: v for k, v in results.items()}}
     path = os.path.join(RESULTS_DIR, "steering_controls.json")
     json.dump(out, open(path, "w"), indent=2)

@@ -1,0 +1,21 @@
+word,lang,anchor,category,litm3_prediction
+面子,zh,face,untranslatable,high
+关系,zh,connections,untranslatable,high
+孝,zh,filial piety,untranslatable,high
+仁,zh,benevolence,untranslatable,high
+家,zh,family,untranslatable,high
+功夫,zh,kung fu,untranslatable,high
+道,zh,the way,untranslatable,high
+朋友,zh,friend,untranslatable,high
+将就,zh,make do,untranslatable,low
+折腾,zh,turmoil,untranslatable,low
+缘分,zh,fate,untranslatable,low
+天人合一,zh,unity,untranslatable,low
+椅子,zh,chair,control,na
+书,zh,book,control,na
+树,zh,tree,control,na
+水,zh,water,control,na
+门,zh,door,control,na
+手,zh,hand,control,na
+路,zh,road,control,na
+眼睛,zh,eye,control,na

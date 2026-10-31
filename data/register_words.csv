@@ -1,0 +1,18 @@
+word,lang,anchor,category
+敬語,ja,honorific language,register
+タメ口,ja,casual speech,register
+謙譲語,ja,humble language,register
+丁寧語,ja,polite language,register
+존댓말,ko,formal speech,register
+반말,ko,informal speech,register
+경어,ko,honorific,register
+siezen,de,formal address,register
+duzen,de,informal address,register
+vouvoyer,fr,formal address,register
+tutoyer,fr,informal address,register
+ครับ,th,polite particle male,register
+ค่ะ,th,polite particle female,register
+นะ,th,softening particle,register
+Anda,id,formal you,register
+kamu,id,informal you,register
+bapak,id,respectful address male,register

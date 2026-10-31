@@ -292,19 +292,19 @@ def run(layer_1indexed, safe=MODEL_SAFE_DEFAULT):
         # not at 90 deg exactly; they concentrate just below it. Quantify how far
         # the observed angle sits from that random-pair baseline so "near-
         # orthogonal" is anchored to the right null, not to 90 deg.
-        d = X.shape[1]
+        dim = X.shape[1]
         rng_null = np.random.default_rng(0)
         Nn = 200000
-        Ra = rng_null.standard_normal((Nn, d)); Ra /= np.linalg.norm(Ra, axis=1, keepdims=True)
-        Rb = rng_null.standard_normal((Nn, d)); Rb /= np.linalg.norm(Rb, axis=1, keepdims=True)
+        Ra = rng_null.standard_normal((Nn, dim)); Ra /= np.linalg.norm(Ra, axis=1, keepdims=True)
+        Rb = rng_null.standard_normal((Nn, dim)); Rb /= np.linalg.norm(Rb, axis=1, keepdims=True)
         null_cos = np.abs(np.sum(Ra * Rb, axis=1))
         null_ang = np.degrees(np.arccos(np.clip(null_cos, 0.0, 1.0)))
         null_angle_mean = float(null_ang.mean())
         null_angle_std = float(null_ang.std())
-        angle_z = float(cos_pa / (1.0 / np.sqrt(d)))   # sigma below orthogonal
+        angle_z = float(cos_pa / (1.0 / np.sqrt(dim)))   # sigma below orthogonal
         shared_var_pct = float(cos_pa ** 2 * 100.0)
         null_p = float(np.mean(null_cos >= cos_pa))     # 0 if none exceed
-        print(f"  null (random pairs, d={d}): angle mean={null_angle_mean:.2f} deg "
+        print(f"  null (random pairs, d={dim}): angle mean={null_angle_mean:.2f} deg "
               f"std={null_angle_std:.2f}; observed is {angle_z:.1f} sigma below orthogonal, "
               f"p<{max(null_p,1.0/Nn):.0e}; shared variance={shared_var_pct:.2f}%")
 
@@ -319,6 +319,13 @@ def run(layer_1indexed, safe=MODEL_SAFE_DEFAULT):
             "angle_z_sigma": angle_z, "shared_var_pct": shared_var_pct,
             "dL_before_ablation": float(mean_orig),
             "dL_after_ablation": float(mean_abl),
+            "p_ablation_paired": float(p_abl),
+            "train_acc": float(train_acc),
+            "null_p_upper": float(max(null_p, 1.0 / Nn)),
+            "proj_probe_untr": float(untr_proj),
+            "proj_probe_ctrl": float(ctrl_proj),
+            "n_langs_ablation": len(delta_orig_vals),
+            "p_den_change_untr_vs_ctrl": float(p_dc),
             "den_change_untr": float(d_change[y == 1].mean()),
             "den_change_ctrl": float(d_change[y == 0].mean()),
         }
