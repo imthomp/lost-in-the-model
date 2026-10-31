@@ -1,0 +1,63 @@
+{
+  "n_words": 105,
+  "alpha_steering": 0.04,
+  "output_distribution": {
+    "anti_flatten": {
+      "other": 57,
+      "native": 27,
+      "english": 15,
+      "undetected": 6
+    },
+    "baseline": {
+      "english": 105
+    },
+    "ctrl_axis": {
+      "english": 95,
+      "other": 8,
+      "native": 2
+    }
+  },
+  "native_counts": {
+    "baseline": 0,
+    "anti_flatten": 27,
+    "ctrl_axis": 2
+  },
+  "native_rates": {
+    "baseline": 0.0,
+    "anti_flatten": 0.2571428571428571,
+    "ctrl_axis": 0.01904761904761905
+  },
+  "fisher_exact_baseline_vs_antiflatten": {
+    "p": 1.0928593734438765e-09,
+    "note": "one-sided: H1 = baseline native rate < anti_flatten native rate"
+  },
+  "fisher_exact_ctrl_vs_antiflatten": {
+    "p": 1.5346612119541388e-07,
+    "note": "one-sided: H1 = ctrl_axis native rate < untr_axis native rate"
+  },
+  "bootstrap_ci_antiflatten": {
+    "rate": 0.2571428571428571,
+    "ci_95_lo": 0.17142857142857143,
+    "ci_95_hi": 0.34285714285714286,
+    "n_boot": 10000
+  },
+  "language_clustered": {
+    "n_langs": 28,
+    "langs_with_any_switch": 15,
+    "mean_per_lang_rate": 0.2086309523809524,
+    "p_sign_flip": 0.0,
+    "note": "sign-flip permutation on per-language native rates (10k permutations)"
+  },
+  "register_tost": {
+    "n_register": 17,
+    "n_untranslatable": 105,
+    "observed_diff": 0.012244716526610633,
+    "delta_threshold": 0.08,
+    "p_lower": 0.0018,
+    "p_upper": 0.0137,
+    "p_tost": 0.0137,
+    "equivalence_at_05": true,
+    "register_mean_d_en": 0.6023954117647059,
+    "untr_mean_d_en": 0.5901506952380953
+  }
+}

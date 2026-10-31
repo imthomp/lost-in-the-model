@@ -1,0 +1,8 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "layer": 26,
+  "n_words": 60,
+  "n_ctrl": 77,
+  "angle_probe_anchor_deg": 84.47955310745544,
+  "cos_probe_anchor": 0.0962009690678468
+}

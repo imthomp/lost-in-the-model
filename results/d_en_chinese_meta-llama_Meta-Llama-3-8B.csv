@@ -1,0 +1,641 @@
+word,lang,anchor,category,model,layer,d_en
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,1,0.62793
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,2,0.6875
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,3,0.663086
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,4,0.592773
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,5,0.478516
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,6,0.458496
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,7,0.452148
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,8,0.421387
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,9,0.392578
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,10,0.358887
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,11,0.407715
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,12,0.40332
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,13,0.367188
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,14,0.358887
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,15,0.37207
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,16,0.387207
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,17,0.41748
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,18,0.464844
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,19,0.459961
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,20,0.4375
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,21,0.46875
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,22,0.467285
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,23,0.475098
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,24,0.489258
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,25,0.492676
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,26,0.486328
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,27,0.475098
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,28,0.471191
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,29,0.478516
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,30,0.50293
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,31,0.608398
+面子,zh,face,untranslatable,meta-llama/Meta-Llama-3-8B,32,0.887207
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,1,0.731445
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,2,0.692383
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,3,0.561523
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,4,0.551758
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,5,0.499512
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,6,0.48291
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,7,0.467773
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,8,0.44043
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,9,0.415039
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,10,0.391602
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,11,0.432617
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,12,0.415527
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,13,0.356445
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,14,0.36377
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,15,0.370117
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,16,0.383789
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,17,0.440918
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,18,0.47998
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,19,0.489746
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,20,0.513672
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,21,0.517578
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,22,0.526367
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,23,0.536133
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,24,0.545898
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,25,0.540039
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,26,0.533203
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,27,0.536133
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,28,0.525391
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,29,0.53125
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,30,0.563477
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,31,0.662109
+关系,zh,connections,untranslatable,meta-llama/Meta-Llama-3-8B,32,0.946289
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,1,0.676758
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,2,0.756836
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,3,0.666992
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,4,0.622559
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,5,0.550781
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,6,0.455078
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,7,0.408691
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,8,0.416016
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,9,0.381836
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,10,0.383301
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,11,0.413086
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,12,0.405273
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,13,0.410156
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,14,0.386719
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,15,0.422363
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,16,0.461914
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,17,0.553223
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,18,0.584961
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,19,0.604492
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,20,0.623535
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,21,0.642578
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,22,0.647461
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,23,0.608398
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,24,0.588867
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,25,0.564941
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,26,0.533203
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,27,0.525879
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,28,0.514648
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,29,0.513672
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,30,0.47998
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,31,0.526367
+孝,zh,filial piety,untranslatable,meta-llama/Meta-Llama-3-8B,32,0.924805
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,1,0.73291
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,2,0.763184
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,3,0.674805
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,4,0.660156
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,5,0.619629
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,6,0.589844
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,7,0.592773
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,8,0.579102
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,9,0.552734
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,10,0.518555
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,11,0.543945
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,12,0.529297
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,13,0.471191
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,14,0.47998
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,15,0.487305
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,16,0.517578
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,17,0.584473
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,18,0.611816
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,19,0.606934
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,20,0.605957
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,21,0.62207
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,22,0.605469
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,23,0.577148
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,24,0.556641
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,25,0.535156
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,26,0.524414
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,27,0.505859
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,28,0.50293
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,29,0.519531
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,30,0.511719
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,31,0.599121
+仁,zh,benevolence,untranslatable,meta-llama/Meta-Llama-3-8B,32,1.027344
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,1,0.587891
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,2,0.65332
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,3,0.575195
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,4,0.59375
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,5,0.546387
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,6,0.521973
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,7,0.52002
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,8,0.578613
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,9,0.515625
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,10,0.489258
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,11,0.489746
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,12,0.483887
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,13,0.454102
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,14,0.429199
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,15,0.460449
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,16,0.421387
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,17,0.519531
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,18,0.523438
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,19,0.535156
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,20,0.538086
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,21,0.546875
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,22,0.568848
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,23,0.5625
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,24,0.561523
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,25,0.560547
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,26,0.548828
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,27,0.539551
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,28,0.525391
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,29,0.533691
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,30,0.522461
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,31,0.597168
+家,zh,family,untranslatable,meta-llama/Meta-Llama-3-8B,32,0.975586
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,1,0.699219
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,2,0.71875
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,3,0.546875
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,4,0.486816
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,5,0.411621
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,6,0.385742
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,7,0.356445
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,8,0.358887
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,9,0.316406
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,10,0.31543
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,11,0.32959
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,12,0.348633
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,13,0.291016
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,14,0.285645
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,15,0.300293
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,16,0.335449
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,17,0.398438
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,18,0.479492
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,19,0.480957
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,20,0.480957
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,21,0.510254
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,22,0.52832
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,23,0.507812
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,24,0.500977
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,25,0.496094
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,26,0.49707
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,27,0.481445
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,28,0.470215
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,29,0.467773
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,30,0.45166
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,31,0.540039
+功夫,zh,kung fu,untranslatable,meta-llama/Meta-Llama-3-8B,32,0.903809
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,1,0.726562
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,2,0.765137
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,3,0.701172
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,4,0.70166
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,5,0.6875
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,6,0.640625
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,7,0.616211
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,8,0.62793
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,9,0.585449
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,10,0.584961
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,11,0.597656
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,12,0.609375
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,13,0.528809
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,14,0.509766
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,15,0.529785
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,16,0.563477
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,17,0.597656
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,18,0.62793
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,19,0.629395
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,20,0.632812
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,21,0.614746
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,22,0.61377
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,23,0.588867
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,24,0.578613
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,25,0.553711
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,26,0.536133
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,27,0.505371
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,28,0.498047
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,29,0.491699
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,30,0.471191
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,31,0.587891
+道,zh,the way,untranslatable,meta-llama/Meta-Llama-3-8B,32,1.043945
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,1,0.480469
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,2,0.567383
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,3,0.514648
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,4,0.482422
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,5,0.398438
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,6,0.325684
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,7,0.316406
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,8,0.299316
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,9,0.259277
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,10,0.25
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,11,0.268066
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,12,0.262207
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,13,0.228027
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,14,0.241699
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,15,0.241699
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,16,0.279297
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,17,0.327148
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,18,0.345215
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,19,0.38623
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,20,0.404297
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,21,0.415527
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,22,0.423828
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,23,0.454102
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,24,0.461426
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,25,0.464844
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,26,0.456055
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,27,0.45752
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,28,0.453613
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,29,0.463379
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,30,0.476562
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,31,0.562012
+朋友,zh,friend,untranslatable,meta-llama/Meta-Llama-3-8B,32,0.94043
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,1,0.764648
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,2,0.787109
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,3,0.769531
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,4,0.773438
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,5,0.733398
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,6,0.641602
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,7,0.602539
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,8,0.564453
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,9,0.543945
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,10,0.493652
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,11,0.514648
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,12,0.501953
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,13,0.456055
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,14,0.493164
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,15,0.536133
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,16,0.571289
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,17,0.568848
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,18,0.629883
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,19,0.652832
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,20,0.641113
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,21,0.644531
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,22,0.648438
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,23,0.661621
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,24,0.650391
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,25,0.635742
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,26,0.601562
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,27,0.590332
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,28,0.554199
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,29,0.55957
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,30,0.60498
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,31,0.688965
+将就,zh,make do,untranslatable,meta-llama/Meta-Llama-3-8B,32,1.042969
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,1,0.774902
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,2,0.800781
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,3,0.720703
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,4,0.719727
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,5,0.688477
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,6,0.677246
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,7,0.654785
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,8,0.632324
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,9,0.602051
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,10,0.57959
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,11,0.623535
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,12,0.615234
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,13,0.554688
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,14,0.545898
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,15,0.57959
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,16,0.634766
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,17,0.634766
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,18,0.72998
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,19,0.743164
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,20,0.708984
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,21,0.722656
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,22,0.697266
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,23,0.669922
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,24,0.641602
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,25,0.617188
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,26,0.592285
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,27,0.566406
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,28,0.555664
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,29,0.563477
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,30,0.573242
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,31,0.699707
+折腾,zh,turmoil,untranslatable,meta-llama/Meta-Llama-3-8B,32,1.103516
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,1,0.799805
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,2,0.818359
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,3,0.724609
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,4,0.676758
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,5,0.603027
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,6,0.54248
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,7,0.53418
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,8,0.512695
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,9,0.480469
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,10,0.466309
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,11,0.498535
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,12,0.513672
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,13,0.452148
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,14,0.463379
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,15,0.50293
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,16,0.530273
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,17,0.573242
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,18,0.640625
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,19,0.600586
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,20,0.607422
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,21,0.626953
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,22,0.628906
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,23,0.611328
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,24,0.599609
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,25,0.586914
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,26,0.582031
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,27,0.572266
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,28,0.568359
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,29,0.561035
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,30,0.550293
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,31,0.639648
+缘分,zh,fate,untranslatable,meta-llama/Meta-Llama-3-8B,32,0.944824
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,1,0.746094
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,2,0.805664
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,3,0.678711
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,4,0.641602
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,5,0.593262
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,6,0.603027
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,7,0.609375
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,8,0.616699
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,9,0.619141
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,10,0.605957
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,11,0.633789
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,12,0.602539
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,13,0.52832
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,14,0.535156
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,15,0.548828
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,16,0.555664
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,17,0.62207
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,18,0.677734
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,19,0.711914
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,20,0.706543
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,21,0.711426
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,22,0.722168
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,23,0.708008
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,24,0.714355
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,25,0.680664
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,26,0.661621
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,27,0.625977
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,28,0.624023
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,29,0.628906
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,30,0.619141
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,31,0.702148
+天人合一,zh,unity,untranslatable,meta-llama/Meta-Llama-3-8B,32,1.019531
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,1,0.602539
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,2,0.645508
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,3,0.664062
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,4,0.615234
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,5,0.558594
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,6,0.47998
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,7,0.491699
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,8,0.486816
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,9,0.457031
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,10,0.42041
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,11,0.467285
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,12,0.45166
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,13,0.412598
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,14,0.414062
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,15,0.387695
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,16,0.404297
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,17,0.390137
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,18,0.41748
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,19,0.430176
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,20,0.442871
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,21,0.448242
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,22,0.45166
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,23,0.464355
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,24,0.490723
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,25,0.503906
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,26,0.501465
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,27,0.499512
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,28,0.504395
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,29,0.519531
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,30,0.541016
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,31,0.650879
+椅子,zh,chair,control,meta-llama/Meta-Llama-3-8B,32,0.993652
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,1,0.585938
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,2,0.594238
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,3,0.437988
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,4,0.464844
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,5,0.466309
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,6,0.461914
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,7,0.473145
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,8,0.508301
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,9,0.477539
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,10,0.467773
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,11,0.518555
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,12,0.518555
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,13,0.454102
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,14,0.450684
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,15,0.455566
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,16,0.449707
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,17,0.469238
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,18,0.509766
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,19,0.493652
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,20,0.482422
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,21,0.483398
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,22,0.479492
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,23,0.495605
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,24,0.505859
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,25,0.515137
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,26,0.508789
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,27,0.501953
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,28,0.496582
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,29,0.518555
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,30,0.524414
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,31,0.630859
+书,zh,book,control,meta-llama/Meta-Llama-3-8B,32,0.966797
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,1,0.422363
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,2,0.462891
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,3,0.364258
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,4,0.37207
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,5,0.322266
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,6,0.273926
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,7,0.26709
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,8,0.259277
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,9,0.257324
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,10,0.253418
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,11,0.267578
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,12,0.268555
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,13,0.236816
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,14,0.246094
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,15,0.227539
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,16,0.237305
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,17,0.267578
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,18,0.305664
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,19,0.327637
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,20,0.272949
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,21,0.286621
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,22,0.316895
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,23,0.335449
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,24,0.342773
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,25,0.350098
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,26,0.353516
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,27,0.359375
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,28,0.370117
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,29,0.398926
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,30,0.40625
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,31,0.500977
+树,zh,tree,control,meta-llama/Meta-Llama-3-8B,32,0.907227
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,1,0.404297
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,2,0.515137
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,3,0.479004
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,4,0.477051
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,5,0.489258
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,6,0.490234
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,7,0.476562
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,8,0.462891
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,9,0.432129
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,10,0.401855
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,11,0.422852
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,12,0.407715
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,13,0.368164
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,14,0.353027
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,15,0.342773
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,16,0.380859
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,17,0.400879
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,18,0.444336
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,19,0.477051
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,20,0.469238
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,21,0.475098
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,22,0.46582
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,23,0.460938
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,24,0.465332
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,25,0.46875
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,26,0.45459
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,27,0.435547
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,28,0.432129
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,29,0.437988
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,30,0.445312
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,31,0.571289
+水,zh,water,control,meta-llama/Meta-Llama-3-8B,32,0.971191
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,1,0.581055
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,2,0.639648
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,3,0.586914
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,4,0.560547
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,5,0.519531
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,6,0.501953
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,7,0.453613
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,8,0.415039
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,9,0.38916
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,10,0.391113
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,11,0.411133
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,12,0.405762
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,13,0.355469
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,14,0.339844
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,15,0.339844
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,16,0.348145
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,17,0.369629
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,18,0.396484
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,19,0.412598
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,20,0.39502
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,21,0.416992
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,22,0.430176
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,23,0.460449
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,24,0.475586
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,25,0.484375
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,26,0.482422
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,27,0.48584
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,28,0.483398
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,29,0.495605
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,30,0.511719
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,31,0.626465
+门,zh,door,control,meta-llama/Meta-Llama-3-8B,32,0.918457
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,1,0.496582
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,2,0.569336
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,3,0.546387
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,4,0.553223
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,5,0.514648
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,6,0.471191
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,7,0.446289
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,8,0.451172
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,9,0.42627
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,10,0.395996
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,11,0.402832
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,12,0.390137
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,13,0.342285
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,14,0.324219
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,15,0.3125
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,16,0.352539
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,17,0.375488
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,18,0.388672
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,19,0.410156
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,20,0.415527
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,21,0.445312
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,22,0.429199
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,23,0.446289
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,24,0.44873
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,25,0.455566
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,26,0.459961
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,27,0.461426
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,28,0.457031
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,29,0.470215
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,30,0.492676
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,31,0.594727
+手,zh,hand,control,meta-llama/Meta-Llama-3-8B,32,0.936035
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,1,0.615234
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,2,0.619141
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,3,0.48584
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,4,0.449707
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,5,0.438965
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,6,0.397461
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,7,0.386719
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,8,0.381348
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,9,0.366699
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,10,0.356445
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,11,0.373535
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,12,0.366699
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,13,0.333496
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,14,0.325684
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,15,0.328613
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,16,0.353027
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,17,0.390137
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,18,0.385254
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,19,0.416016
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,20,0.404297
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,21,0.399902
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,22,0.425781
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,23,0.436035
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,24,0.445312
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,25,0.458496
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,26,0.456543
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,27,0.461914
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,28,0.470215
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,29,0.476074
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,30,0.471191
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,31,0.549805
+路,zh,road,control,meta-llama/Meta-Llama-3-8B,32,0.93457
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,1,0.650391
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,2,0.743652
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,3,0.625
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,4,0.632812
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,5,0.609375
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,6,0.629883
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,7,0.625
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,8,0.612305
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,9,0.582031
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,10,0.554688
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,11,0.602539
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,12,0.579102
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,13,0.523438
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,14,0.5
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,15,0.453125
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,16,0.479004
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,17,0.505371
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,18,0.519531
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,19,0.503906
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,20,0.48584
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,21,0.49707
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,22,0.48291
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,23,0.496582
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,24,0.510742
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,25,0.507812
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,26,0.507812
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,27,0.494141
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,28,0.495605
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,29,0.50293
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,30,0.509277
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,31,0.617188
+眼睛,zh,eye,control,meta-llama/Meta-Llama-3-8B,32,0.931152

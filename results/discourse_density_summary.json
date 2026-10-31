@@ -1,0 +1,25 @@
+{
+  "layer": 26,
+  "spearman_untranslatables": {
+    "n": 105,
+    "rho": 0.007036021248611107,
+    "p": 0.9432102550268624
+  },
+  "mixed_model": {
+    "wiki_density_coef": -0.0015684365545149063,
+    "wiki_density_p": 0.518164826430505,
+    "aic": NaN,
+    "n": 442
+  },
+  "thin_protected_split": {
+    "median_split_threshold": 0.0,
+    "thin_n": 76,
+    "thin_mean_delta": 0.5923237236842105,
+    "thin_sd_delta": 0.125777904739913,
+    "protected_n": 29,
+    "protected_mean_delta": 0.5844558620689654,
+    "protected_sd_delta": 0.13849739559199667,
+    "mannwhitney_u": 1126.5,
+    "mannwhitney_p": 0.8634301511903848
+  }
+}

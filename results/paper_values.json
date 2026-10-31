@@ -1,27 +1,39 @@
 {
   "ablCtrlShift": {
     "desc": "control d_en increase after ablation",
-    "fmt": "+0.009",
+    "fmt": "+0.014",
     "source": "probe_ablation_summary.json",
-    "value": 0.008643173875299526
+    "value": 0.013738575689337621
   },
   "ablDLafter": {
     "desc": "mean Delta_L after probe-direction ablation",
-    "fmt": "-0.042",
+    "fmt": "+0.013",
     "source": "probe_ablation_summary.json",
-    "value": -0.041640387361974576
+    "value": 0.013186115803117331
   },
   "ablDLbefore": {
     "desc": "mean Delta_L before probe-direction ablation",
-    "fmt": "-0.034",
+    "fmt": "+0.028",
     "source": "probe_ablation_summary.json",
-    "value": -0.03350802510683762
+    "value": 0.027558776495726488
+  },
+  "ablNlangs": {
+    "desc": "languages entering the ablation paired test",
+    "fmt": "26",
+    "source": "probe_ablation_summary.json",
+    "value": 26
+  },
+  "ablP": {
+    "desc": "paired t-test p, per-language Delta_L before vs after ablation",
+    "fmt": "<10^{-4}",
+    "source": "probe_ablation_summary.json",
+    "value": 4.146467152064292e-28
   },
   "ablUntrShift": {
     "desc": "untranslatable d_en change after ablation",
-    "fmt": "+0.0006",
+    "fmt": "-0.0005",
     "source": "probe_ablation_summary.json",
-    "value": 0.0006240885022037975
+    "value": -0.0004599580027470666
   },
   "anchorEnFartherPct": {
     "desc": "pct of word-anchor pairs where English anchor is farther",
@@ -47,41 +59,59 @@
     "source": "anchor_lang_meta-llama_Llama-3.1-8B.csv",
     "value": 1.6686898636363634
   },
-  "ayaLthreezeroDelta": {
-    "desc": "Aya L30 Delta_L",
-    "fmt": "-0.129",
-    "source": "stats_fdr_corrected.csv",
-    "value": -0.129285
+  "anchorSensLlamaN": {
+    "desc": "Anchor sensitivity n words (llama)",
+    "fmt": "43",
+    "source": "anchor_sensitivity_summary.json",
+    "value": 43
   },
-  "ayaLthreezeroP": {
-    "desc": "Aya L30 permutation p",
-    "fmt": "<0.0001",
-    "source": "stats_fdr_corrected.csv",
-    "value": 0.0
+  "anchorSensLlamaP": {
+    "desc": "Anchor sensitivity p-value (llama)",
+    "fmt": "0.000",
+    "source": "anchor_sensitivity_summary.json",
+    "value": 1.4583233301239112e-09
   },
-  "ayaLtwonineDelta": {
-    "desc": "Aya L29 Delta_L",
-    "fmt": "-0.094",
-    "source": "stats_fdr_corrected.csv",
-    "value": -0.093974
+  "anchorSensLlamaR": {
+    "desc": "Anchor sensitivity Pearson r (llama)",
+    "fmt": "0.77",
+    "source": "anchor_sensitivity_summary.json",
+    "value": 0.7710131289892302
   },
-  "ayaLtwonineP": {
-    "desc": "Aya L29 permutation p",
-    "fmt": "<0.0001",
-    "source": "stats_fdr_corrected.csv",
-    "value": 0.0
+  "anchorSensMbertN": {
+    "desc": "Anchor sensitivity n words (mbert)",
+    "fmt": "43",
+    "source": "anchor_sensitivity_summary.json",
+    "value": 43
   },
-  "ayaMatchedP": {
-    "desc": "Aya matched L30 caliper permutation p",
-    "fmt": "0.059",
-    "source": "stats_matched_CohereForAI_aya-expanse-8b.csv",
-    "value": 0.0595
+  "anchorSensMbertP": {
+    "desc": "Anchor sensitivity p-value (mbert)",
+    "fmt": "0.000",
+    "source": "anchor_sensitivity_summary.json",
+    "value": 0.00020953523822627132
   },
-  "ayaMatchedPadj": {
-    "desc": "Aya matched L30 covariate-adjusted p",
-    "fmt": "0.014",
-    "source": "stats_matched_CohereForAI_aya-expanse-8b.csv",
-    "value": 0.013858844899004378
+  "anchorSensMbertR": {
+    "desc": "Anchor sensitivity Pearson r (mbert)",
+    "fmt": "0.54",
+    "source": "anchor_sensitivity_summary.json",
+    "value": 0.5363419701086507
+  },
+  "anchorSensXlmrN": {
+    "desc": "Anchor sensitivity n words (xlmr)",
+    "fmt": "43",
+    "source": "anchor_sensitivity_summary.json",
+    "value": 43
+  },
+  "anchorSensXlmrP": {
+    "desc": "Anchor sensitivity p-value (xlmr)",
+    "fmt": "0.000",
+    "source": "anchor_sensitivity_summary.json",
+    "value": 2.8125913527185205e-07
+  },
+  "anchorSensXlmrR": {
+    "desc": "Anchor sensitivity Pearson r (xlmr)",
+    "fmt": "0.69",
+    "source": "anchor_sensitivity_summary.json",
+    "value": 0.691619271687089
   },
   "betaCatLlama": {
     "desc": "Llama-3 L1 category coef, language-FE cluster-robust",
@@ -127,9 +157,9 @@
   },
   "calNSig": {
     "desc": "caliper settings significant at p<0.05",
-    "fmt": "9",
+    "fmt": "4",
     "source": "sensitivity_matched.json",
-    "value": 9
+    "value": 4
   },
   "calNTotal": {
     "desc": "caliper settings swept",
@@ -142,6 +172,48 @@
     "fmt": "0.41",
     "source": "lexical_confounds_summary.json",
     "value": 0.41026630948750903
+  },
+  "ctrlAxisBaseline": {
+    "desc": "Native rate: baseline (no steering)",
+    "fmt": "0.000",
+    "source": "control_axis_steering.json",
+    "value": 0.0
+  },
+  "ctrlAxisCos": {
+    "desc": "Mean |cos| between untr and ctrl steering axes L21-31",
+    "fmt": "0.761",
+    "source": "control_axis_steering.json",
+    "value": 0.7614916400475935
+  },
+  "ctrlAxisCtrlRate": {
+    "desc": "Native rate: ctrl axis on untr prompts (KEY specificity test)",
+    "fmt": "0.019",
+    "source": "control_axis_steering.json",
+    "value": 0.01904761904761905
+  },
+  "ctrlAxisNCtrl": {
+    "desc": "N control words in axis specificity test",
+    "fmt": "83",
+    "source": "control_axis_steering.json",
+    "value": 83
+  },
+  "ctrlAxisNUntr": {
+    "desc": "N untranslatable words in axis specificity test",
+    "fmt": "105",
+    "source": "control_axis_steering.json",
+    "value": 105
+  },
+  "ctrlAxisOnCtrl": {
+    "desc": "Native rate: untr axis on ctrl prompts",
+    "fmt": "0.205",
+    "source": "control_axis_steering.json",
+    "value": 0.20481927710843373
+  },
+  "ctrlAxisUntrRate": {
+    "desc": "Native rate: untr axis on untr prompts (all 105 words)",
+    "fmt": "0.257",
+    "source": "control_axis_steering.json",
+    "value": 0.2571428571428571
   },
   "dbsCtrl": {
     "desc": "mean DBS controls",
@@ -167,6 +239,162 @@
     "source": "decoder_anchor_rank.csv",
     "value": 0.8968051156043598
   },
+  "discDensityP": {
+    "desc": "Spearman p: wiki density vs \u0394_L",
+    "fmt": "0.943",
+    "source": "discourse_density_summary.json",
+    "value": 0.9432102550268624
+  },
+  "discDensityRho": {
+    "desc": "Spearman rho: wiki density vs \u0394_L (untranslatables)",
+    "fmt": "+0.007",
+    "source": "discourse_density_summary.json",
+    "value": 0.007036021248611107
+  },
+  "discLmeWikiCoef": {
+    "desc": "LME \u03b2: log_wiki_density on \u0394_L",
+    "fmt": "-0.0016",
+    "source": "discourse_density_summary.json",
+    "value": -0.0015684365545149063
+  },
+  "discLmeWikiP": {
+    "desc": "LME p: log_wiki_density on \u0394_L",
+    "fmt": "0.518",
+    "source": "discourse_density_summary.json",
+    "value": 0.518164826430505
+  },
+  "discProtectedDelta": {
+    "desc": "Protected-split mean \u0394_L at L26",
+    "fmt": "0.584",
+    "source": "discourse_density_summary.json",
+    "value": 0.5844558620689654
+  },
+  "discProtectedN": {
+    "desc": "N protected untranslatables (high wiki density)",
+    "fmt": "29",
+    "source": "discourse_density_summary.json",
+    "value": 29
+  },
+  "discSplitP": {
+    "desc": "Mann-Whitney p: thin vs protected \u0394_L",
+    "fmt": "0.863",
+    "source": "discourse_density_summary.json",
+    "value": 0.8634301511903848
+  },
+  "discThinDelta": {
+    "desc": "Thin-split mean \u0394_L at L26",
+    "fmt": "0.592",
+    "source": "discourse_density_summary.json",
+    "value": 0.5923237236842105
+  },
+  "discThinN": {
+    "desc": "N thin untranslatables (low wiki density)",
+    "fmt": "76",
+    "source": "discourse_density_summary.json",
+    "value": 76
+  },
+  "equivDiscRhoCIhi": {
+    "desc": "Disc. density rho 90% CI upper",
+    "fmt": "+0.168",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.1682988512416973
+  },
+  "equivDiscRhoCIlo": {
+    "desc": "Disc. density rho 90% CI lower",
+    "fmt": "-0.155",
+    "source": "equivalence_tests_summary.json",
+    "value": -0.15459361261069515
+  },
+  "equivGemmaCIhi": {
+    "desc": "90% CI upper bound for gemma_L23",
+    "fmt": "+0.105",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.10451725769230767
+  },
+  "equivGemmaCIlo": {
+    "desc": "90% CI lower bound for gemma_L23",
+    "fmt": "+0.044",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.04351981230769231
+  },
+  "equivGemmaCImean": {
+    "desc": "Mean Delta_L for gemma_L23",
+    "fmt": "+0.074",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.07396963205128203
+  },
+  "equivMbertCIhi": {
+    "desc": "90% CI upper bound for mbert_L6",
+    "fmt": "+0.050",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.05047854999999997
+  },
+  "equivMbertCIlo": {
+    "desc": "90% CI lower bound for mbert_L6",
+    "fmt": "+0.005",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.005073381140350884
+  },
+  "equivMbertCImean": {
+    "desc": "Mean Delta_L for mbert_L6",
+    "fmt": "+0.027",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.027115184210526312
+  },
+  "equivMiddleLlamaCIhi": {
+    "desc": "90% CI upper bound for middle_llama3_L6",
+    "fmt": "+0.135",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.1352366791666667
+  },
+  "equivMiddleLlamaCIlo": {
+    "desc": "90% CI lower bound for middle_llama3_L6",
+    "fmt": "+0.074",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.07351146185897439
+  },
+  "equivMiddleLlamaCImean": {
+    "desc": "Mean Delta_L for middle_llama3_L6",
+    "fmt": "+0.105",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.10455925000000003
+  },
+  "equivMistralCIhi": {
+    "desc": "90% CI upper bound for mistral_L26",
+    "fmt": "+0.075",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.07544972
+  },
+  "equivMistralCIlo": {
+    "desc": "90% CI lower bound for mistral_L26",
+    "fmt": "+0.029",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.029062200961538467
+  },
+  "equivMistralCImean": {
+    "desc": "Mean Delta_L for mistral_L26",
+    "fmt": "+0.052",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.05165527307692308
+  },
+  "equivXlmrCIhi": {
+    "desc": "90% CI upper bound for xlmr_L18",
+    "fmt": "+0.052",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.05245793000000001
+  },
+  "equivXlmrCIlo": {
+    "desc": "90% CI lower bound for xlmr_L18",
+    "fmt": "+0.025",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.02490518599358974
+  },
+  "equivXlmrCImean": {
+    "desc": "Mean Delta_L for xlmr_L18",
+    "fmt": "+0.039",
+    "source": "equivalence_tests_summary.json",
+    "value": 0.03851790641025642
+  },
   "failNonSwitch": {
     "desc": "non-switching languages",
     "fmt": "9",
@@ -179,29 +407,29 @@
     "source": "steering_failure_summary.json",
     "value": 7
   },
-  "fdrSurvAya": {
-    "desc": "Aya Expanse 8B layers surviving q<0.05",
-    "fmt": "25/32",
-    "source": "stats_fdr_corrected.csv",
-    "value": "25/32"
+  "fidelityAyaP": {
+    "desc": "Cross-sectional fidelity p-value (aya)",
+    "fmt": "0.003",
+    "source": "fidelity_cross_section_summary.json",
+    "value": 0.0034892514102159438
   },
-  "fdrSurvLlamathree": {
-    "desc": "Llama-3-8B layers surviving q<0.05",
-    "fmt": "18/32",
-    "source": "stats_fdr_corrected.csv",
-    "value": "18/32"
+  "fidelityAyaRho": {
+    "desc": "Cross-sectional fidelity Spearman rho (aya)",
+    "fmt": "-0.28",
+    "source": "fidelity_cross_section_summary.json",
+    "value": -0.2826070716542666
   },
-  "fdrSurvMbert": {
-    "desc": "mBERT layers surviving q<0.05",
-    "fmt": "11/12",
-    "source": "stats_fdr_corrected.csv",
-    "value": "11/12"
+  "fidelityLlamaP": {
+    "desc": "Cross-sectional fidelity p-value (llama)",
+    "fmt": "0.017",
+    "source": "fidelity_cross_section_summary.json",
+    "value": 0.016727984541068042
   },
-  "fdrSurvXlmr": {
-    "desc": "XLM-R Large layers surviving q<0.05",
-    "fmt": "20/24",
-    "source": "stats_fdr_corrected.csv",
-    "value": "20/24"
+  "fidelityLlamaRho": {
+    "desc": "Cross-sectional fidelity Spearman rho (llama)",
+    "fmt": "-0.23",
+    "source": "fidelity_cross_section_summary.json",
+    "value": -0.23306179412881312
   },
   "freqCtrl": {
     "desc": "control anchor mean Zipf freq",
@@ -220,6 +448,48 @@
     "fmt": "3.63",
     "source": "lexical_confounds.csv",
     "value": 3.6279220779220784
+  },
+  "fullDeltaLang": {
+    "desc": "Llama-3 L26 per-language mean \u0394_L, full sample",
+    "fmt": "+0.029",
+    "source": "d_en_meta-llama_Meta-Llama-3-8B.csv + data/words.csv",
+    "value": 0.028538295535714273
+  },
+  "headlineCIhi": {
+    "desc": "Clopper-Pearson 95% CI high, peak native rate",
+    "fmt": "0.55",
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
+    "value": 0.551162202245988
+  },
+  "headlineCIlo": {
+    "desc": "Clopper-Pearson 95% CI low, peak native rate",
+    "fmt": "0.29",
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
+    "value": 0.2906806664704227
+  },
+  "headlineFisherPbonf": {
+    "desc": "Fisher exact p, peak anti_flatten vs baseline, Bonferroni x n_alpha",
+    "fmt": "7.5\\times 10^{-9}",
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
+    "value": 7.4610340385804e-09
+  },
+  "headlineN": {
+    "desc": "scored generations at peak alpha (60-word run)",
+    "fmt": "60",
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
+    "value": 60
+  },
+  "headlineNalphas": {
+    "desc": "alpha values in the dose-response grid",
+    "fmt": "6",
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
+    "value": 6
+  },
+  "headlineNativeK": {
+    "desc": "native responses at peak alpha (60-word run)",
+    "fmt": "25",
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
+    "value": 25
   },
   "heldoutNTrain": {
     "desc": "train words used to fit steering axis",
@@ -245,89 +515,35 @@
     "source": "heldout_steering_summary.json",
     "value": 0.0
   },
-  "llamaBigMatchedDelta": {
-    "desc": "Llama-3-70B matched L68 Delta_L",
-    "fmt": "-0.047",
-    "source": "stats_matched_meta-llama_Meta-Llama-3-70B.csv",
-    "value": -0.047201233333333356
+  "instructLtwentysixD": {
+    "desc": "Llama-3.1-8B-Instruct L26 Cohen d",
+    "fmt": "-0.44",
+    "source": "instruct_profile_summary.json",
+    "value": -0.43651014483875056
   },
-  "llamaBigMatchedP": {
-    "desc": "Llama-3-70B matched L68 permutation p",
-    "fmt": "0.002",
-    "source": "stats_matched_meta-llama_Meta-Llama-3-70B.csv",
-    "value": 0.0018
+  "instructLtwentysixDelta": {
+    "desc": "Llama-3.1-8B-Instruct L26 matched mean Delta_L",
+    "fmt": "-0.028",
+    "source": "instruct_profile_summary.json",
+    "value": -0.02820830256410258
   },
-  "llamaBigMatchedPadj": {
-    "desc": "Llama-3-70B matched L68 covariate-adjusted p",
-    "fmt": "$<$0.001",
-    "source": "stats_matched_meta-llama_Meta-Llama-3-70B.csv",
-    "value": 3.3561631211918704e-05
+  "instructLtwentysixP": {
+    "desc": "Llama-3.1-8B-Instruct L26 matched permutation p",
+    "fmt": "0.040",
+    "source": "instruct_profile_summary.json",
+    "value": 0.0399
   },
-  "llamaLoneD": {
-    "desc": "Llama-3 L1 Cohen d",
-    "fmt": "-0.73",
-    "source": "stats_fdr_corrected.csv",
-    "value": -0.731326
-  },
-  "llamaLoneDelta": {
-    "desc": "Llama-3 L1 Delta_L",
-    "fmt": "-0.094",
-    "source": "stats_fdr_corrected.csv",
-    "value": -0.093974
-  },
-  "llamaLtwoD": {
-    "desc": "Llama-3 L2 Cohen d",
-    "fmt": "-0.62",
-    "source": "stats_fdr_corrected.csv",
-    "value": -0.61826
-  },
-  "llamaMatchedD": {
-    "desc": "Llama-3.1 matched L26 Cohen d",
-    "fmt": "-0.57",
-    "source": "stats_matched_meta-llama_Llama-3.1-8B.csv",
-    "value": -0.5662599194569834
-  },
-  "llamaMatchedDelta": {
-    "desc": "Llama-3.1 matched L26 Delta_L",
-    "fmt": "-0.040",
-    "source": "stats_matched_meta-llama_Llama-3.1-8B.csv",
-    "value": -0.03952567564102562
-  },
-  "llamaMatchedP": {
-    "desc": "Llama-3.1 matched L26 permutation p",
-    "fmt": "0.005",
-    "source": "stats_matched_meta-llama_Llama-3.1-8B.csv",
-    "value": 0.0051
-  },
-  "llamaMatchedPadj": {
-    "desc": "Llama-3.1 matched L26 covariate-adjusted p",
-    "fmt": "0.047",
-    "source": "stats_matched_meta-llama_Llama-3.1-8B.csv",
-    "value": 0.04698549287442915
-  },
-  "llamaPeakD": {
-    "desc": "Llama-3 output-prep peak Cohen d",
-    "fmt": "-0.46",
-    "source": "stats_fdr_corrected.csv",
-    "value": -0.460085
-  },
-  "llamaPeakDelta": {
-    "desc": "Llama-3 output-prep peak Delta_L",
-    "fmt": "-0.048",
-    "source": "stats_fdr_corrected.csv",
-    "value": -0.048254
-  },
-  "llamaPeakLayer": {
-    "desc": "Llama-3 output-prep peak layer",
-    "fmt": "27",
-    "source": "stats_fdr_corrected.csv",
-    "value": 27
+  "latinOnlyDeltaLang": {
+    "desc": "Llama-3 L26 per-language mean \u0394_L, Latin-script languages only",
+    "fmt": "+0.035",
+    "source": "d_en_meta-llama_Meta-Llama-3-8B.csv + data/words.csv",
+    "value": 0.034925858730158715
   },
   "loanMeanAfter": {
     "desc": "matched Delta_L after loanword exclusion",
-    "fmt": "-0.045",
+    "fmt": "+0.021",
     "source": "sensitivity_matched.json",
-    "value": -0.04467613141025639
+    "value": 0.021061823717948715
   },
   "loanNExcl": {
     "desc": "loanwords excluded",
@@ -337,9 +553,9 @@
   },
   "loanPAfter": {
     "desc": "matched p after loanword exclusion",
-    "fmt": "0.0012",
+    "fmt": "0.1299",
     "source": "sensitivity_matched.json",
-    "value": 0.0012
+    "value": 0.1299
   },
   "loraAyaConceptChange": {
     "desc": "Aya native-LoRA mean change concept layers L5-20",
@@ -371,11 +587,29 @@
     "source": "lora_aya_delta_comparison.csv",
     "value": -0.007797
   },
+  "loraBaseNpThousand": {
+    "desc": "L21-31 layers with p<0.001 before LoRA",
+    "fmt": "7",
+    "source": "lora_significance.json",
+    "value": 7
+  },
   "loraCtrlSents": {
     "desc": "English anchor sentences in the control LoRA corpus",
-    "fmt": "135",
+    "fmt": "154",
     "source": "data/anchor_sentences.csv",
-    "value": 135
+    "value": 154
+  },
+  "loraEnVsNativeNlang": {
+    "desc": "languages in L6 LoRA comparison",
+    "fmt": "26",
+    "source": "lora_significance.json",
+    "value": 26
+  },
+  "loraEnVsNativeP": {
+    "desc": "per-language sign-flip p, native vs English LoRA change at L6",
+    "fmt": "<10^{-4}",
+    "source": "lora_significance.json",
+    "value": 0.0
   },
   "loraHoInChange": {
     "desc": "held-out LoRA input-routing Delta_L change",
@@ -424,6 +658,18 @@
     "fmt": "4",
     "source": "lora_control_delta_comparison.csv",
     "value": 4
+  },
+  "loraNativeMinP": {
+    "desc": "smallest L21-31 p after native LoRA",
+    "fmt": "0.015",
+    "source": "lora_significance.json",
+    "value": 0.0152
+  },
+  "loraNativeNsig": {
+    "desc": "L21-31 layers still p<0.05 after native LoRA",
+    "fmt": "2",
+    "source": "lora_significance.json",
+    "value": 2
   },
   "loraNativeSents": {
     "desc": "native-language sentences in the LoRA training corpus",
@@ -503,12 +749,6 @@
     "source": "mlm_anchor_test_xlm-roberta-large.csv",
     "value": 17057
   },
-  "matchedNlang": {
-    "desc": "matched analysis n languages",
-    "fmt": "26",
-    "source": "stats_matched_meta-llama_Llama-3.1-8B.csv",
-    "value": 26
-  },
   "nCtrl": {
     "desc": "control words",
     "fmt": "83",
@@ -520,18 +760,6 @@
     "fmt": "8",
     "source": "data/words.csv",
     "value": 8
-  },
-  "nDecodersFlatten": {
-    "desc": "decoders with confound-robust output-prep flattening (Llama-3 8B/70B, Aya)",
-    "fmt": "3",
-    "source": "stats_matched_*.csv",
-    "value": 3
-  },
-  "nDecodersNoFlatten": {
-    "desc": "English-centric decoders without flattening (Mistral, Gemma)",
-    "fmt": "2",
-    "source": "stats_matched_*.csv",
-    "value": 2
   },
   "nEnglishControl": {
     "desc": "english_control diagnostic words",
@@ -563,6 +791,24 @@
     "source": "subword_coverage.csv",
     "value": 10
   },
+  "nMonoMoreFlat": {
+    "desc": "monolingual BERTs flatter than mBERT",
+    "fmt": "7",
+    "source": "monolingual_compare.csv",
+    "value": 7
+  },
+  "nNonLatinCtrl": {
+    "desc": "control words in non-Latin-script languages",
+    "fmt": "23",
+    "source": "d_en_meta-llama_Meta-Llama-3-8B.csv + data/words.csv",
+    "value": 23
+  },
+  "nNonLatinUntr": {
+    "desc": "untranslatable words in non-Latin-script languages",
+    "fmt": "28",
+    "source": "d_en_meta-llama_Meta-Llama-3-8B.csv + data/words.csv",
+    "value": 28
+  },
   "nRandomBaseline": {
     "desc": "random_baseline diagnostic words",
     "fmt": "8",
@@ -592,6 +838,42 @@
     "fmt": "21",
     "source": "mediation_gen_mediation_llama31-instruct.jsonl",
     "value": 21
+  },
+  "nativePromptBaselineRate": {
+    "desc": "Native rate on native-language prompts, no steering",
+    "fmt": "0.933",
+    "source": "native_prompt_steering.json",
+    "value": 0.9333333333333333
+  },
+  "nativePromptEngBaseRate": {
+    "desc": "Native rate on English prompts, no steering",
+    "fmt": "0.000",
+    "source": "native_prompt_steering.json",
+    "value": 0.0
+  },
+  "nativePromptEngSteeredRate": {
+    "desc": "Native rate on English prompts, anti-flatten steering",
+    "fmt": "0.257",
+    "source": "native_prompt_steering.json",
+    "value": 0.2571428571428571
+  },
+  "nativePromptFailureRate": {
+    "desc": "English-default rate on native-language prompts (1 - baseline)",
+    "fmt": "0.067",
+    "source": "native_prompt_steering.json",
+    "value": 0.06666666666666665
+  },
+  "nativePromptN": {
+    "desc": "N words in native-prompt steering test",
+    "fmt": "105",
+    "source": "native_prompt_steering.json",
+    "value": 105
+  },
+  "nativePromptSteeredRate": {
+    "desc": "Native rate on native-language prompts, anti-flatten steering",
+    "fmt": "0.905",
+    "source": "native_prompt_steering.json",
+    "value": 0.9047619047619048
   },
   "nativeRateAnti": {
     "desc": "anti_flatten native-response rate at peak",
@@ -625,15 +907,15 @@
   },
   "nonemotionalD": {
     "desc": "abs Cohen d unt vs nonemotional at L26",
-    "fmt": "0.68",
+    "fmt": "1.05",
     "source": "nonemotional_stats",
-    "value": 0.6759
+    "value": 1.0524
   },
   "nonemotionalDelta": {
     "desc": "abs delta unt vs nonemotional at L26",
-    "fmt": "0.067",
+    "fmt": "0.112",
     "source": "nonemotional_stats",
-    "value": 0.0668
+    "value": 0.1117
   },
   "nonemotionalN": {
     "desc": "n non-emotional universal controls at L26",
@@ -641,11 +923,17 @@
     "source": "nonemotional_stats",
     "value": 230
   },
+  "nonemotionalNlang": {
+    "desc": "languages with non-emotional universal controls",
+    "fmt": "23",
+    "source": "data/words.csv",
+    "value": 23
+  },
   "nonemotionalP": {
     "desc": "permutation p unt vs nonemotional at L26",
-    "fmt": "1.000",
+    "fmt": "<0.001",
     "source": "nonemotional_stats",
-    "value": 1.0
+    "value": 0.0
   },
   "pLenLlamaLone": {
     "desc": "Llama-3 L1 Delta_L vs anchor-length p",
@@ -695,29 +983,17 @@
     "source": "patch_effects_meta-llama_Meta-Llama-3-8B.csv",
     "value": 0.5182422200000001
   },
-  "peakAbsDAya": {
-    "desc": "Aya Expanse 8B peak |Cohen d|",
-    "fmt": "0.84",
-    "source": "stats_fdr_corrected.csv",
-    "value": 0.84117
+  "perLangCtrl": {
+    "desc": "mean controls per core language",
+    "fmt": "2.96",
+    "source": "data/words.csv",
+    "value": 2.9642857142857144
   },
-  "peakAbsDLlamathree": {
-    "desc": "Llama-3-8B peak |Cohen d|",
-    "fmt": "0.73",
-    "source": "stats_fdr_corrected.csv",
-    "value": 0.731326
-  },
-  "peakAbsDMbert": {
-    "desc": "mBERT peak |Cohen d|",
-    "fmt": "0.42",
-    "source": "stats_fdr_corrected.csv",
-    "value": 0.415851
-  },
-  "peakAbsDXlmr": {
-    "desc": "XLM-R Large peak |Cohen d|",
-    "fmt": "0.63",
-    "source": "stats_fdr_corrected.csv",
-    "value": 0.62844
+  "perLangUntr": {
+    "desc": "mean untranslatables per core language",
+    "fmt": "3.75",
+    "source": "data/words.csv",
+    "value": 3.75
   },
   "pretrainP": {
     "desc": "pretraining-volume correlation p",
@@ -733,15 +1009,15 @@
   },
   "probeAccGroup": {
     "desc": "probe leave-languages-out acc",
-    "fmt": "0.832",
+    "fmt": "0.897",
     "source": "probe_heldout.csv",
-    "value": 0.8324
+    "value": 0.8971
   },
   "probeAccStrat": {
     "desc": "probe held-out stratified-CV acc",
-    "fmt": "0.889",
+    "fmt": "0.873",
     "source": "probe_heldout.csv",
-    "value": 0.8889
+    "value": 0.8725
   },
   "probeAngle": {
     "desc": "angle (deg) probe vs alignment direction",
@@ -751,21 +1027,21 @@
   },
   "probeAngleSigma": {
     "desc": "sigma by which observed angle falls below orthogonal null",
-    "fmt": "6.7",
+    "fmt": "6.4",
     "source": "probe_ablation_summary.json",
-    "value": 6.68
+    "value": 6.384461554280161
   },
   "probeControlAcc": {
     "desc": "probe Hewitt-Liang control-task acc",
-    "fmt": "0.510",
+    "fmt": "0.513",
     "source": "probe_heldout.csv",
-    "value": 0.5096
+    "value": 0.5128
   },
   "probeCos": {
     "desc": "|cos| probe vs exact-translation alignment direction",
     "fmt": "0.10",
     "source": "probe_ablation_summary.json",
-    "value": 0.10432689537834608
+    "value": 0.09975721178562752
   },
   "probeMajority": {
     "desc": "probe majority-class baseline",
@@ -773,35 +1049,251 @@
     "source": "data/words.csv",
     "value": 0.5585106382978723
   },
+  "probeNLGapLone": {
+    "desc": "MLP-linear AUC gap at L1",
+    "fmt": "+0.046",
+    "source": "probe_nonlinear_llama3.csv",
+    "value": 0.046499999999999986
+  },
+  "probeNLGapLtwentysix": {
+    "desc": "MLP-linear AUC gap at L26",
+    "fmt": "+0.014",
+    "source": "probe_nonlinear_llama3.csv",
+    "value": 0.014100000000000001
+  },
+  "probeNLLinLone": {
+    "desc": "AUC linear_svm at L1",
+    "fmt": "0.806",
+    "source": "probe_nonlinear_llama3.csv",
+    "value": 0.8062
+  },
+  "probeNLLinLtwentysix": {
+    "desc": "AUC linear_svm at L26",
+    "fmt": "0.929",
+    "source": "probe_nonlinear_llama3.csv",
+    "value": 0.9292
+  },
+  "probeNLLinLtwo": {
+    "desc": "AUC linear_svm at L2",
+    "fmt": "0.852",
+    "source": "probe_nonlinear_llama3.csv",
+    "value": 0.852
+  },
+  "probeNLMlpLone": {
+    "desc": "AUC mlp at L1",
+    "fmt": "0.853",
+    "source": "probe_nonlinear_llama3.csv",
+    "value": 0.8527
+  },
+  "probeNLMlpLtwentysix": {
+    "desc": "AUC mlp at L26",
+    "fmt": "0.943",
+    "source": "probe_nonlinear_llama3.csv",
+    "value": 0.9433
+  },
+  "probeNLMlpLtwo": {
+    "desc": "AUC mlp at L2",
+    "fmt": "0.893",
+    "source": "probe_nonlinear_llama3.csv",
+    "value": 0.8927
+  },
+  "probeNLRbfLone": {
+    "desc": "AUC rbf_svm at L1",
+    "fmt": "0.237",
+    "source": "probe_nonlinear_llama3.csv",
+    "value": 0.2367
+  },
+  "probeNLRbfLoneFlip": {
+    "desc": "1 - RBF AUC at L1 (label-inverted AUC)",
+    "fmt": "0.76",
+    "source": "probe_nonlinear_llama3.csv",
+    "value": 0.7633
+  },
+  "probeNLRbfLtwentysix": {
+    "desc": "AUC rbf_svm at L26",
+    "fmt": "0.872",
+    "source": "probe_nonlinear_llama3.csv",
+    "value": 0.8718
+  },
+  "probeNLRbfLtwo": {
+    "desc": "AUC rbf_svm at L2",
+    "fmt": "0.661",
+    "source": "probe_nonlinear_llama3.csv",
+    "value": 0.6615
+  },
   "probeNullAngle": {
     "desc": "random-pair baseline angle (deg) in residual dim",
     "fmt": "89.3",
     "source": "probe_ablation_summary.json",
-    "value": 89.29
+    "value": 89.28613525611755
+  },
+  "probeNullPupper": {
+    "desc": "upper bound on null p for probe angle (0 of N random pairs as extreme)",
+    "fmt": "5\\times 10^{-6}",
+    "source": "probe_ablation_summary.json",
+    "value": 5e-06
   },
   "probeOofP": {
     "desc": "out-of-fold correlation p",
-    "fmt": "0.002",
+    "fmt": "0.007",
     "source": "probe_heldout.csv",
-    "value": 0.002113
+    "value": 0.007194
   },
   "probeOofRho": {
     "desc": "out-of-fold probe-prob vs Delta_L Spearman rho",
-    "fmt": "-0.223",
+    "fmt": "+0.195",
     "source": "probe_heldout.csv",
-    "value": -0.2228
+    "value": 0.1954
+  },
+  "probeProjCtrl": {
+    "desc": "mean |projection| of controls onto probe direction",
+    "fmt": "2.60",
+    "source": "probe_ablation_summary.json",
+    "value": 2.6026905639934186
+  },
+  "probeProjUntr": {
+    "desc": "mean |projection| of untranslatables onto probe direction",
+    "fmt": "0.29",
+    "source": "probe_ablation_summary.json",
+    "value": 0.2916597476696226
   },
   "probeSelectivity": {
     "desc": "probe selectivity (real-control)",
-    "fmt": "0.38",
+    "fmt": "0.36",
     "source": "probe_heldout.csv",
-    "value": 0.3793
+    "value": 0.3597
   },
   "probeSharedVar": {
     "desc": "shared variance (pct) between probe and alignment directions",
-    "fmt": "1.1",
+    "fmt": "1.0",
     "source": "probe_ablation_summary.json",
-    "value": 1.09
+    "value": 0.9951501303242541
+  },
+  "probeTrainAcc": {
+    "desc": "in-sample probe training accuracy",
+    "fmt": "1.0",
+    "source": "probe_ablation_summary.json",
+    "value": 1.0
+  },
+  "rbaseCtrlAboveLone": {
+    "desc": "Llama-3 L1 ctrl above baseline",
+    "fmt": "+0.054",
+    "source": "random_baseline_summary.json",
+    "value": 0.0543115837605741
+  },
+  "rbaseCtrlAboveLtwentysix": {
+    "desc": "Llama-3 L26 ctrl above baseline",
+    "fmt": "+0.029",
+    "source": "random_baseline_summary.json",
+    "value": 0.029044701743142776
+  },
+  "rbaseCtrlLone": {
+    "desc": "Llama-3 L1 control mean d_en",
+    "fmt": "0.723",
+    "source": "random_baseline_summary.json",
+    "value": 0.7231503975903614
+  },
+  "rbaseCtrlLtwentysix": {
+    "desc": "Llama-3 L26 control mean d_en",
+    "fmt": "0.642",
+    "source": "random_baseline_summary.json",
+    "value": 0.6421545421686746
+  },
+  "rbaseRandLone": {
+    "desc": "Llama-3 L1 random baseline d_en",
+    "fmt": "0.669",
+    "source": "random_baseline_summary.json",
+    "value": 0.6688388138297873
+  },
+  "rbaseRandLtwentysix": {
+    "desc": "Llama-3 L26 random baseline d_en",
+    "fmt": "0.613",
+    "source": "random_baseline_summary.json",
+    "value": 0.6131098404255318
+  },
+  "rbaseUntrBelowLone": {
+    "desc": "Llama-3 L1 untr below baseline",
+    "fmt": "+0.043",
+    "source": "random_baseline_summary.json",
+    "value": 0.042932013829787286
+  },
+  "rbaseUntrBelowLtwentysix": {
+    "desc": "Llama-3 L26 untr below baseline",
+    "fmt": "+0.023",
+    "source": "random_baseline_summary.json",
+    "value": 0.02295914518743658
+  },
+  "rbaseUntrLone": {
+    "desc": "Llama-3 L1 untranslatable mean d_en",
+    "fmt": "0.626",
+    "source": "random_baseline_summary.json",
+    "value": 0.6259068
+  },
+  "rbaseUntrLtwentysix": {
+    "desc": "Llama-3 L26 untranslatable mean d_en",
+    "fmt": "0.590",
+    "source": "random_baseline_summary.json",
+    "value": 0.5901506952380953
+  },
+  "regMeanDen": {
+    "desc": "Register words mean d_en at L26",
+    "fmt": "0.6024",
+    "source": "steering_inference.json",
+    "value": 0.6023954117647059
+  },
+  "regTostDelta": {
+    "desc": "Register TOST delta threshold",
+    "fmt": "0.08",
+    "source": "steering_inference.json",
+    "value": 0.08
+  },
+  "regTostEquiv": {
+    "desc": "Register TOST equivalent at 0.05 (0/1)",
+    "fmt": "Yes",
+    "source": "steering_inference.json",
+    "value": 1
+  },
+  "regTostObsDiff": {
+    "desc": "Register TOST observed mean diff",
+    "fmt": "0.0122",
+    "source": "steering_inference.json",
+    "value": 0.012244716526610633
+  },
+  "regTostP": {
+    "desc": "Register TOST p_tost",
+    "fmt": "0.0137",
+    "source": "steering_inference.json",
+    "value": 0.0137
+  },
+  "registerDeltaLtwentysix": {
+    "desc": "Register mean \u0394_L at L26",
+    "fmt": "0.602",
+    "source": "register_analysis_summary.json",
+    "value": 0.6024
+  },
+  "registerFriedmanP": {
+    "desc": "Friedman p: register profile flatness",
+    "fmt": "0.000",
+    "source": "register_analysis_summary.json",
+    "value": 0.0
+  },
+  "registerNWords": {
+    "desc": "N register-marking words in analysis",
+    "fmt": "17",
+    "source": "register_analysis_summary.json",
+    "value": 17
+  },
+  "registerUntDeltaLtwentysix": {
+    "desc": "Untranslatable mean \u0394_L at L26 (from register analysis)",
+    "fmt": "0.590",
+    "source": "register_analysis_summary.json",
+    "value": 0.5902
+  },
+  "registerVsUntMWP": {
+    "desc": "Mann-Whitney p: unt > register at L26",
+    "fmt": "0.800",
+    "source": "register_analysis_summary.json",
+    "value": 0.8003
   },
   "revfiveAbsDelta": {
     "desc": "abstract-subset matched Delta_L",
@@ -850,6 +1342,12 @@
     "fmt": "2.25",
     "source": "review5_analyses.json",
     "value": 2.251807228915663
+  },
+  "revfiveConcThresh": {
+    "desc": "90th-pct control concreteness threshold for abstract subset",
+    "fmt": "2.57",
+    "source": "review5_analyses.json",
+    "value": 2.57
   },
   "revfiveConcUntr": {
     "desc": "untranslatable anchor concreteness mean",
@@ -905,17 +1403,71 @@
     "source": "anchor_length_corr_summary.json",
     "value": -0.3323084948892554
   },
+  "ruleOfThreePct": {
+    "desc": "rule-of-three 95% upper bound (pct) for 0/n controls",
+    "fmt": "5",
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
+    "value": 5.0
+  },
   "saeP": {
     "desc": "SAE L0 feature-count t-test p",
     "fmt": "0.016",
     "source": "sae_pertoken_features.csv",
     "value": 0.015623221150896397
   },
+  "sentCVhi": {
+    "desc": "highest model-mean CV (pct) at L6",
+    "fmt": "9",
+    "source": "sent_variation_*.csv",
+    "value": 9.069800555555556
+  },
+  "sentCVlo": {
+    "desc": "lowest model-mean CV (pct) at L6",
+    "fmt": "5",
+    "source": "sent_variation_*.csv",
+    "value": 4.885721666666666
+  },
   "steerAlpha": {
     "desc": "steering magnitude at the dose-response peak",
     "fmt": "0.04",
     "source": "mediation_gen_mediation_llama31-instruct.jsonl",
     "value": 0.04
+  },
+  "steerCIhi": {
+    "desc": "Bootstrap 95% CI upper bound on anti_flatten native rate",
+    "fmt": "0.343",
+    "source": "steering_inference.json",
+    "value": 0.34285714285714286
+  },
+  "steerCIlo": {
+    "desc": "Bootstrap 95% CI lower bound on anti_flatten native rate",
+    "fmt": "0.171",
+    "source": "steering_inference.json",
+    "value": 0.17142857142857143
+  },
+  "steerClustMean": {
+    "desc": "Mean per-language anti_flatten native rate",
+    "fmt": "0.209",
+    "source": "steering_inference.json",
+    "value": 0.2086309523809524
+  },
+  "steerClustNLangs": {
+    "desc": "N languages in clustered test",
+    "fmt": "28",
+    "source": "steering_inference.json",
+    "value": 28
+  },
+  "steerClustP": {
+    "desc": "Language-clustered sign-flip permutation p",
+    "fmt": "<0.001",
+    "source": "steering_inference.json",
+    "value": 0.0
+  },
+  "steerClustSwitch": {
+    "desc": "Languages with at least one native switch",
+    "fmt": "15",
+    "source": "steering_inference.json",
+    "value": 15
   },
   "steerCtrlAlpha": {
     "desc": "steering alpha used in controls experiment",
@@ -959,6 +1511,84 @@
     "source": "steering_controls.json",
     "value": 0.0
   },
+  "steerDistEnglish": {
+    "desc": "anti_flatten output: english count",
+    "fmt": "15",
+    "source": "steering_inference.json",
+    "value": 15
+  },
+  "steerDistNative": {
+    "desc": "anti_flatten output: native count",
+    "fmt": "27",
+    "source": "steering_inference.json",
+    "value": 27
+  },
+  "steerDistOther": {
+    "desc": "anti_flatten output: other count",
+    "fmt": "57",
+    "source": "steering_inference.json",
+    "value": 57
+  },
+  "steerDistUndet": {
+    "desc": "anti_flatten output: undetected count",
+    "fmt": "6",
+    "source": "steering_inference.json",
+    "value": 6
+  },
+  "steerExclPct": {
+    "desc": "pct of generations at peak alpha excluded as too short/undetectable",
+    "fmt": "0",
+    "source": "mediation_gen_mediation_llama31-instruct.jsonl",
+    "value": 0.0
+  },
+  "steerFisherCtrlP": {
+    "desc": "Fisher exact p: ctrl_axis vs anti_flatten",
+    "fmt": "1.53e-07",
+    "source": "steering_inference.json",
+    "value": 1.5346612119541388e-07
+  },
+  "steerFisherP": {
+    "desc": "Fisher exact p: baseline vs anti_flatten",
+    "fmt": "1.09e-09",
+    "source": "steering_inference.json",
+    "value": 1.0928593734438765e-09
+  },
+  "steerFracAr": {
+    "desc": "native/total words switched at peak alpha (ar)",
+    "fmt": "1/2",
+    "source": "steering_failure_summary.json",
+    "value": "1/2"
+  },
+  "steerFracEl": {
+    "desc": "native/total words switched at peak alpha (el)",
+    "fmt": "1/1",
+    "source": "steering_failure_summary.json",
+    "value": "1/1"
+  },
+  "steerFracJa": {
+    "desc": "native/total words switched at peak alpha (ja)",
+    "fmt": "3/3",
+    "source": "steering_failure_summary.json",
+    "value": "3/3"
+  },
+  "steerFracKo": {
+    "desc": "native/total words switched at peak alpha (ko)",
+    "fmt": "0/5",
+    "source": "steering_failure_summary.json",
+    "value": "0/5"
+  },
+  "steerFracRu": {
+    "desc": "native/total words switched at peak alpha (ru)",
+    "fmt": "0/5",
+    "source": "steering_failure_summary.json",
+    "value": "0/5"
+  },
+  "steerNWords": {
+    "desc": "N words in steering experiment",
+    "fmt": "105",
+    "source": "steering_inference.json",
+    "value": 105
+  },
   "subwordP": {
     "desc": "subword correlation p",
     "fmt": "0.047",
@@ -977,6 +1607,24 @@
     "source": "lexical_confounds.csv",
     "value": 4.590361445783133
   },
+  "synsetDeltaN": {
+    "desc": "N untranslatables in synset-delta correlation",
+    "fmt": "105",
+    "source": "lexical_confounds.csv + d_en_meta-llama_Meta-Llama-3-8B.csv",
+    "value": 105
+  },
+  "synsetDeltaP": {
+    "desc": "p for anchor synset count vs \u0394_L correlation",
+    "fmt": "0.140",
+    "source": "lexical_confounds.csv + d_en_meta-llama_Meta-Llama-3-8B.csv",
+    "value": 0.1398462593475513
+  },
+  "synsetDeltaRho": {
+    "desc": "Spearman rho: anchor synset count vs \u0394_L at L26 (untranslatables)",
+    "fmt": "+0.145",
+    "source": "lexical_confounds.csv + d_en_meta-llama_Meta-Llama-3-8B.csv",
+    "value": 0.1450515333686159
+  },
   "synsetP": {
     "desc": "polysemy t-test p",
     "fmt": "0.023",
@@ -989,6 +1637,12 @@
     "source": "lexical_confounds.csv",
     "value": 3.8095238095238093
   },
+  "untrMeanDen": {
+    "desc": "Untranslatable words mean d_en at L26",
+    "fmt": "0.5902",
+    "source": "steering_inference.json",
+    "value": 0.5901506952380953
+  },
   "walsMinP": {
     "desc": "WALS typology smallest correlation p across layers",
     "fmt": "0.52",
@@ -997,15 +1651,15 @@
   },
   "xlmrRevBeta": {
     "desc": "XLM-R L18 covariate-adjusted category coef (reversed)",
-    "fmt": "+0.019",
+    "fmt": "+0.050",
     "source": "stats_matched_xlm-roberta-large.csv",
-    "value": 0.019112315403018935
+    "value": 0.05004084419421645
   },
   "xlmrRevP": {
     "desc": "XLM-R L18 adjusted p",
-    "fmt": "0.004",
+    "fmt": "0.000",
     "source": "stats_matched_xlm-roberta-large.csv",
-    "value": 0.0037740611558259468
+    "value": 2.368353318555919e-18
   },
   "xlwicN": {
     "desc": "XL-WiC overlapping languages",
@@ -1024,5 +1678,77 @@
     "fmt": "-0.50",
     "source": "xlwic_eval.csv",
     "value": -0.5
+  },
+  "zhHighDeltaaya": {
+    "desc": "High-density Chinese \u0394_L at L26 (aya)",
+    "fmt": "0.577",
+    "source": "chinese_analysis_summary.json",
+    "value": 0.5765
+  },
+  "zhHighDeltallamathree": {
+    "desc": "High-density Chinese \u0394_L at L26 (llama3)",
+    "fmt": "0.514",
+    "source": "chinese_analysis_summary.json",
+    "value": 0.5144
+  },
+  "zhLowDeltaaya": {
+    "desc": "Low-density Chinese \u0394_L at L26 (aya)",
+    "fmt": "0.731",
+    "source": "chinese_analysis_summary.json",
+    "value": 0.7306
+  },
+  "zhLowDeltallamathree": {
+    "desc": "Low-density Chinese \u0394_L at L26 (llama3)",
+    "fmt": "0.609",
+    "source": "chinese_analysis_summary.json",
+    "value": 0.6094
+  },
+  "zhSpearmanPaya": {
+    "desc": "Spearman p pred vs \u0394_L (aya)",
+    "fmt": "0.001",
+    "source": "chinese_analysis_summary.json",
+    "value": 0.0011
+  },
+  "zhSpearmanPllamathree": {
+    "desc": "Spearman p pred vs \u0394_L (llama3)",
+    "fmt": "0.001",
+    "source": "chinese_analysis_summary.json",
+    "value": 0.0011
+  },
+  "zhSpearmanRhoaya": {
+    "desc": "Spearman rho pred vs \u0394_L (aya)",
+    "fmt": "-0.819",
+    "source": "chinese_analysis_summary.json",
+    "value": -0.8193
+  },
+  "zhSpearmanRhollamathree": {
+    "desc": "Spearman rho pred vs \u0394_L (llama3)",
+    "fmt": "-0.821",
+    "source": "chinese_analysis_summary.json",
+    "value": -0.8208
+  },
+  "zhSplitDaya": {
+    "desc": "Cohen d high vs low (aya)",
+    "fmt": "-1.946",
+    "source": "chinese_analysis_summary.json",
+    "value": -1.946
+  },
+  "zhSplitDllamathree": {
+    "desc": "Cohen d high vs low (llama3)",
+    "fmt": "-2.892",
+    "source": "chinese_analysis_summary.json",
+    "value": -2.8915
+  },
+  "zhSplitPaya": {
+    "desc": "Mann-Whitney p high vs low (aya)",
+    "fmt": "0.002",
+    "source": "chinese_analysis_summary.json",
+    "value": 0.002
+  },
+  "zhSplitPllamathree": {
+    "desc": "Mann-Whitney p high vs low (llama3)",
+    "fmt": "0.004",
+    "source": "chinese_analysis_summary.json",
+    "value": 0.0042
   }
 }

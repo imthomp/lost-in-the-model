@@ -1,0 +1,641 @@
+word,lang,anchor,category,model,layer,d_en
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,1,0.674805
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,2,0.735352
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,3,0.748047
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,4,0.712402
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,5,0.655273
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,6,0.513672
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,7,0.525879
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,8,0.509766
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,9,0.483398
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,10,0.443848
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,11,0.459961
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,12,0.425293
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,13,0.410156
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,14,0.398438
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,15,0.400391
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,16,0.406738
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,17,0.414062
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,18,0.428223
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,19,0.420898
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,20,0.416016
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,21,0.431641
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,22,0.457031
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,23,0.477051
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,24,0.508301
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,25,0.539551
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,26,0.532715
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,27,0.546875
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,28,0.546875
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,29,1.0
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,30,1.0
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,31,1.0
+面子,zh,face,untranslatable,CohereForAI/aya-expanse-8b,32,0.87793
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,1,0.727539
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,2,0.692383
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,3,0.641602
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,4,0.666992
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,5,0.651367
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,6,0.646484
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,7,0.646484
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,8,0.660156
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,9,0.554199
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,10,0.569824
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,11,0.554688
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,12,0.506348
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,13,0.48584
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,14,0.472168
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,15,0.473633
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,16,0.475098
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,17,0.463379
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,18,0.46582
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,19,0.473145
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,20,0.48291
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,21,0.474121
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,22,0.516602
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,23,0.53125
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,24,0.546875
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,25,0.558594
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,26,0.571777
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,27,0.568359
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,28,0.574219
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,29,0.580078
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,30,1.0
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,31,1.0
+关系,zh,connections,untranslatable,CohereForAI/aya-expanse-8b,32,1.0
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,1,0.834473
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,2,0.801758
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,3,0.705078
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,4,0.69043
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,5,0.677246
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,6,0.666504
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,7,0.601562
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,8,0.543457
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,9,0.498535
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,10,0.26709
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,11,0.216309
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,12,0.204102
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,13,0.197754
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,14,0.210938
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,15,0.262207
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,16,0.429688
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,17,0.467285
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,18,0.489258
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,19,0.501953
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,20,0.539062
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,21,0.595703
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,22,0.657227
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,23,0.698242
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,24,0.708984
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,25,0.692383
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,26,0.661133
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,27,0.622559
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,28,0.581055
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,29,0.579102
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,30,0.591309
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,31,0.712891
+孝,zh,filial piety,untranslatable,CohereForAI/aya-expanse-8b,32,0.952637
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,1,0.832031
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,2,0.797363
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,3,0.732422
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,4,0.772461
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,5,0.746582
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,6,0.720703
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,7,0.722656
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,8,0.719238
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,9,0.690918
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,10,0.705566
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,11,0.70752
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,12,0.650391
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,13,0.645996
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,14,0.623535
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,15,0.648438
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,16,0.632324
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,17,0.602539
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,18,0.618164
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,19,0.602539
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,20,0.594238
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,21,0.615723
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,22,0.629883
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,23,0.649414
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,24,0.656738
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,25,0.64502
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,26,0.626953
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,27,0.605469
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,28,0.586914
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,29,0.593262
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,30,0.61377
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,31,1.0
+仁,zh,benevolence,untranslatable,CohereForAI/aya-expanse-8b,32,0.974121
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,1,0.765625
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,2,0.71875
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,3,0.668457
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,4,0.703125
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,5,0.706055
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,6,0.712891
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,7,0.723145
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,8,0.737793
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,9,0.737793
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,10,0.856934
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,11,0.874512
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,12,0.797852
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,13,0.760254
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,14,0.741699
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,15,0.760742
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,16,0.679688
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,17,0.655273
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,18,0.642578
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,19,0.567383
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,20,0.503418
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,21,0.556641
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,22,0.593262
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,23,0.619141
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,24,0.650879
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,25,0.65918
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,26,0.650879
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,27,0.660645
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,28,0.632324
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,29,0.65332
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,30,1.0
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,31,1.0
+家,zh,family,untranslatable,CohereForAI/aya-expanse-8b,32,0.923828
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,1,0.634766
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,2,0.595703
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,3,0.495605
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,4,0.495117
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,5,0.469238
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,6,0.430664
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,7,0.422363
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,8,0.424805
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,9,0.386719
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,10,0.394531
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,11,0.395996
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,12,0.384277
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,13,0.37207
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,14,0.382812
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,15,0.387207
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,16,0.390625
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,17,0.374023
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,18,0.384766
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,19,0.369629
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,20,0.37793
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,21,0.368652
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,22,0.379395
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,23,0.391602
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,24,0.385254
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,25,0.421387
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,26,0.422852
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,27,0.441895
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,28,0.449219
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,29,0.481445
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,30,0.522461
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,31,1.0
+功夫,zh,kung fu,untranslatable,CohereForAI/aya-expanse-8b,32,0.817871
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,1,0.864258
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,2,0.800781
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,3,0.67041
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,4,0.706055
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,5,0.750977
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,6,0.774414
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,7,0.763672
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,8,0.779785
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,9,0.760742
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,10,0.80957
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,11,0.769531
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,12,0.701172
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,13,0.675293
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,14,0.647461
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,15,0.651855
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,16,0.621582
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,17,0.628906
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,18,0.612305
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,19,0.598633
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,20,0.586914
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,21,0.615234
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,22,0.634766
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,23,0.645508
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,24,0.678223
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,25,0.679688
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,26,0.67627
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,27,0.67041
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,28,0.64502
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,29,1.0
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,30,1.0
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,31,1.0
+道,zh,the way,untranslatable,CohereForAI/aya-expanse-8b,32,0.994629
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,1,0.364746
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,2,0.424805
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,3,0.477539
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,4,0.419922
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,5,0.366211
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,6,0.34082
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,7,0.372559
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,8,0.367676
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,9,0.313477
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,10,0.267578
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,11,0.288086
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,12,0.284668
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,13,0.274414
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,14,0.281738
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,15,0.288086
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,16,0.306641
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,17,0.296875
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,18,0.318359
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,19,0.330566
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,20,0.3125
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,21,0.352051
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,22,0.391113
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,23,0.417969
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,24,0.436035
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,25,0.45752
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,26,0.469727
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,27,0.486328
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,28,0.504883
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,29,0.539062
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,30,0.562988
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,31,1.0
+朋友,zh,friend,untranslatable,CohereForAI/aya-expanse-8b,32,1.0
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,1,0.778809
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,2,0.793945
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,3,0.770508
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,4,0.792969
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,5,0.73877
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,6,0.751465
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,7,0.72168
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,8,0.712402
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,9,0.650391
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,10,0.638184
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,11,0.628906
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,12,0.582031
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,13,0.5625
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,14,0.54248
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,15,0.568359
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,16,0.579102
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,17,0.576172
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,18,0.59375
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,19,0.619629
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,20,0.629883
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,21,0.650391
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,22,0.675293
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,23,0.675781
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,24,0.692871
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,25,0.717773
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,26,0.726562
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,27,0.728516
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,28,0.734375
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,29,0.706055
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,30,1.0
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,31,1.0
+将就,zh,make do,untranslatable,CohereForAI/aya-expanse-8b,32,0.966797
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,1,0.82373
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,2,0.817871
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,3,0.771973
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,4,0.790039
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,5,0.774414
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,6,0.813965
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,7,0.808105
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,8,0.815918
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,9,0.763672
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,10,0.765137
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,11,0.745117
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,12,0.681641
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,13,0.642578
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,14,0.617676
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,15,0.638672
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,16,0.65625
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,17,0.683105
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,18,0.6875
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,19,0.697754
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,20,0.693359
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,21,0.713867
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,22,0.725098
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,23,0.737305
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,24,0.740234
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,25,0.751953
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,26,0.725586
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,27,0.69043
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,28,0.651367
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,29,1.0
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,30,1.0
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,31,1.0
+折腾,zh,turmoil,untranslatable,CohereForAI/aya-expanse-8b,32,0.989746
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,1,0.814941
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,2,0.800781
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,3,0.749023
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,4,0.756836
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,5,0.706055
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,6,0.668457
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,7,0.676758
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,8,0.6875
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,9,0.623047
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,10,0.647461
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,11,0.625977
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,12,0.643555
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,13,0.646973
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,14,0.654785
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,15,0.644043
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,16,0.642578
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,17,0.644531
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,18,0.639648
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,19,0.625488
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,20,0.592285
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,21,0.600586
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,22,0.639648
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,23,0.667969
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,24,0.705078
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,25,0.713867
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,26,0.720215
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,27,0.736328
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,28,0.744141
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,29,1.0
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,30,1.0
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,31,1.0
+缘分,zh,fate,untranslatable,CohereForAI/aya-expanse-8b,32,0.883301
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,1,0.825684
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,2,0.759277
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,3,0.696289
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,4,0.741699
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,5,0.78125
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,6,0.797852
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,7,0.780273
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,8,0.796875
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,9,0.766113
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,10,0.780273
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,11,0.758301
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,12,0.691406
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,13,0.664062
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,14,0.652832
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,15,0.673828
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,16,0.665039
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,17,0.650391
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,18,0.652344
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,19,0.644531
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,20,0.635742
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,21,0.669922
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,22,0.72998
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,23,0.740723
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,24,0.754883
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,25,0.759766
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,26,0.75
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,27,0.726562
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,28,0.70459
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,29,0.696777
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,30,1.0
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,31,1.0
+天人合一,zh,unity,untranslatable,CohereForAI/aya-expanse-8b,32,1.0
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,1,0.504883
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,2,0.501953
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,3,0.529297
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,4,0.557617
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,5,0.561523
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,6,0.383301
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,7,0.444824
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,8,0.445801
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,9,0.419922
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,10,0.40625
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,11,0.429688
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,12,0.437988
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,13,0.438965
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,14,0.455566
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,15,0.457031
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,16,0.428223
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,17,0.426758
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,18,0.433105
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,19,0.431641
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,20,0.42627
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,21,0.400391
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,22,0.408203
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,23,0.413086
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,24,0.443359
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,25,0.450195
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,26,0.442871
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,27,0.45166
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,28,0.468262
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,29,0.492188
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,30,1.0
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,31,1.0
+椅子,zh,chair,control,CohereForAI/aya-expanse-8b,32,0.898438
+书,zh,book,control,CohereForAI/aya-expanse-8b,1,0.597656
+书,zh,book,control,CohereForAI/aya-expanse-8b,2,0.537598
+书,zh,book,control,CohereForAI/aya-expanse-8b,3,0.486816
+书,zh,book,control,CohereForAI/aya-expanse-8b,4,0.501953
+书,zh,book,control,CohereForAI/aya-expanse-8b,5,0.498535
+书,zh,book,control,CohereForAI/aya-expanse-8b,6,0.53125
+书,zh,book,control,CohereForAI/aya-expanse-8b,7,0.569336
+书,zh,book,control,CohereForAI/aya-expanse-8b,8,0.591309
+书,zh,book,control,CohereForAI/aya-expanse-8b,9,0.536621
+书,zh,book,control,CohereForAI/aya-expanse-8b,10,0.645508
+书,zh,book,control,CohereForAI/aya-expanse-8b,11,0.644531
+书,zh,book,control,CohereForAI/aya-expanse-8b,12,0.584473
+书,zh,book,control,CohereForAI/aya-expanse-8b,13,0.566406
+书,zh,book,control,CohereForAI/aya-expanse-8b,14,0.552734
+书,zh,book,control,CohereForAI/aya-expanse-8b,15,0.541016
+书,zh,book,control,CohereForAI/aya-expanse-8b,16,0.48584
+书,zh,book,control,CohereForAI/aya-expanse-8b,17,0.46582
+书,zh,book,control,CohereForAI/aya-expanse-8b,18,0.479492
+书,zh,book,control,CohereForAI/aya-expanse-8b,19,0.50293
+书,zh,book,control,CohereForAI/aya-expanse-8b,20,0.491211
+书,zh,book,control,CohereForAI/aya-expanse-8b,21,0.481934
+书,zh,book,control,CohereForAI/aya-expanse-8b,22,0.50293
+书,zh,book,control,CohereForAI/aya-expanse-8b,23,0.486816
+书,zh,book,control,CohereForAI/aya-expanse-8b,24,0.510254
+书,zh,book,control,CohereForAI/aya-expanse-8b,25,0.509766
+书,zh,book,control,CohereForAI/aya-expanse-8b,26,0.529297
+书,zh,book,control,CohereForAI/aya-expanse-8b,27,0.536133
+书,zh,book,control,CohereForAI/aya-expanse-8b,28,0.532715
+书,zh,book,control,CohereForAI/aya-expanse-8b,29,1.0
+书,zh,book,control,CohereForAI/aya-expanse-8b,30,1.0
+书,zh,book,control,CohereForAI/aya-expanse-8b,31,1.0
+书,zh,book,control,CohereForAI/aya-expanse-8b,32,1.0
+树,zh,tree,control,CohereForAI/aya-expanse-8b,1,0.353516
+树,zh,tree,control,CohereForAI/aya-expanse-8b,2,0.370117
+树,zh,tree,control,CohereForAI/aya-expanse-8b,3,0.408203
+树,zh,tree,control,CohereForAI/aya-expanse-8b,4,0.446777
+树,zh,tree,control,CohereForAI/aya-expanse-8b,5,0.404785
+树,zh,tree,control,CohereForAI/aya-expanse-8b,6,0.390625
+树,zh,tree,control,CohereForAI/aya-expanse-8b,7,0.387207
+树,zh,tree,control,CohereForAI/aya-expanse-8b,8,0.348145
+树,zh,tree,control,CohereForAI/aya-expanse-8b,9,0.320312
+树,zh,tree,control,CohereForAI/aya-expanse-8b,10,0.313965
+树,zh,tree,control,CohereForAI/aya-expanse-8b,11,0.327637
+树,zh,tree,control,CohereForAI/aya-expanse-8b,12,0.30127
+树,zh,tree,control,CohereForAI/aya-expanse-8b,13,0.300781
+树,zh,tree,control,CohereForAI/aya-expanse-8b,14,0.296387
+树,zh,tree,control,CohereForAI/aya-expanse-8b,15,0.29834
+树,zh,tree,control,CohereForAI/aya-expanse-8b,16,0.319824
+树,zh,tree,control,CohereForAI/aya-expanse-8b,17,0.302734
+树,zh,tree,control,CohereForAI/aya-expanse-8b,18,0.311035
+树,zh,tree,control,CohereForAI/aya-expanse-8b,19,0.305176
+树,zh,tree,control,CohereForAI/aya-expanse-8b,20,0.291992
+树,zh,tree,control,CohereForAI/aya-expanse-8b,21,0.27002
+树,zh,tree,control,CohereForAI/aya-expanse-8b,22,0.291016
+树,zh,tree,control,CohereForAI/aya-expanse-8b,23,0.256348
+树,zh,tree,control,CohereForAI/aya-expanse-8b,24,0.279297
+树,zh,tree,control,CohereForAI/aya-expanse-8b,25,0.307129
+树,zh,tree,control,CohereForAI/aya-expanse-8b,26,0.331543
+树,zh,tree,control,CohereForAI/aya-expanse-8b,27,0.337891
+树,zh,tree,control,CohereForAI/aya-expanse-8b,28,0.36084
+树,zh,tree,control,CohereForAI/aya-expanse-8b,29,1.0
+树,zh,tree,control,CohereForAI/aya-expanse-8b,30,1.0
+树,zh,tree,control,CohereForAI/aya-expanse-8b,31,1.0
+树,zh,tree,control,CohereForAI/aya-expanse-8b,32,0.802246
+水,zh,water,control,CohereForAI/aya-expanse-8b,1,0.403809
+水,zh,water,control,CohereForAI/aya-expanse-8b,2,0.419434
+水,zh,water,control,CohereForAI/aya-expanse-8b,3,0.454102
+水,zh,water,control,CohereForAI/aya-expanse-8b,4,0.453613
+水,zh,water,control,CohereForAI/aya-expanse-8b,5,0.437988
+水,zh,water,control,CohereForAI/aya-expanse-8b,6,0.380371
+水,zh,water,control,CohereForAI/aya-expanse-8b,7,0.416992
+水,zh,water,control,CohereForAI/aya-expanse-8b,8,0.444336
+水,zh,water,control,CohereForAI/aya-expanse-8b,9,0.452637
+水,zh,water,control,CohereForAI/aya-expanse-8b,10,0.580078
+水,zh,water,control,CohereForAI/aya-expanse-8b,11,0.602539
+水,zh,water,control,CohereForAI/aya-expanse-8b,12,0.55957
+水,zh,water,control,CohereForAI/aya-expanse-8b,13,0.541504
+水,zh,water,control,CohereForAI/aya-expanse-8b,14,0.518066
+水,zh,water,control,CohereForAI/aya-expanse-8b,15,0.487793
+水,zh,water,control,CohereForAI/aya-expanse-8b,16,0.405762
+水,zh,water,control,CohereForAI/aya-expanse-8b,17,0.394531
+水,zh,water,control,CohereForAI/aya-expanse-8b,18,0.39209
+水,zh,water,control,CohereForAI/aya-expanse-8b,19,0.37207
+水,zh,water,control,CohereForAI/aya-expanse-8b,20,0.367188
+水,zh,water,control,CohereForAI/aya-expanse-8b,21,0.342285
+水,zh,water,control,CohereForAI/aya-expanse-8b,22,0.385254
+水,zh,water,control,CohereForAI/aya-expanse-8b,23,0.395508
+水,zh,water,control,CohereForAI/aya-expanse-8b,24,0.425293
+水,zh,water,control,CohereForAI/aya-expanse-8b,25,0.435547
+水,zh,water,control,CohereForAI/aya-expanse-8b,26,0.445312
+水,zh,water,control,CohereForAI/aya-expanse-8b,27,0.464844
+水,zh,water,control,CohereForAI/aya-expanse-8b,28,0.477539
+水,zh,water,control,CohereForAI/aya-expanse-8b,29,0.485352
+水,zh,water,control,CohereForAI/aya-expanse-8b,30,1.0
+水,zh,water,control,CohereForAI/aya-expanse-8b,31,1.0
+水,zh,water,control,CohereForAI/aya-expanse-8b,32,0.906738
+门,zh,door,control,CohereForAI/aya-expanse-8b,1,0.59668
+门,zh,door,control,CohereForAI/aya-expanse-8b,2,0.613281
+门,zh,door,control,CohereForAI/aya-expanse-8b,3,0.641602
+门,zh,door,control,CohereForAI/aya-expanse-8b,4,0.655273
+门,zh,door,control,CohereForAI/aya-expanse-8b,5,0.576172
+门,zh,door,control,CohereForAI/aya-expanse-8b,6,0.521484
+门,zh,door,control,CohereForAI/aya-expanse-8b,7,0.587402
+门,zh,door,control,CohereForAI/aya-expanse-8b,8,0.583984
+门,zh,door,control,CohereForAI/aya-expanse-8b,9,0.51709
+门,zh,door,control,CohereForAI/aya-expanse-8b,10,0.475586
+门,zh,door,control,CohereForAI/aya-expanse-8b,11,0.481934
+门,zh,door,control,CohereForAI/aya-expanse-8b,12,0.46875
+门,zh,door,control,CohereForAI/aya-expanse-8b,13,0.449707
+门,zh,door,control,CohereForAI/aya-expanse-8b,14,0.450684
+门,zh,door,control,CohereForAI/aya-expanse-8b,15,0.458496
+门,zh,door,control,CohereForAI/aya-expanse-8b,16,0.446777
+门,zh,door,control,CohereForAI/aya-expanse-8b,17,0.44873
+门,zh,door,control,CohereForAI/aya-expanse-8b,18,0.438477
+门,zh,door,control,CohereForAI/aya-expanse-8b,19,0.429688
+门,zh,door,control,CohereForAI/aya-expanse-8b,20,0.398926
+门,zh,door,control,CohereForAI/aya-expanse-8b,21,0.396484
+门,zh,door,control,CohereForAI/aya-expanse-8b,22,0.417969
+门,zh,door,control,CohereForAI/aya-expanse-8b,23,0.436035
+门,zh,door,control,CohereForAI/aya-expanse-8b,24,0.465332
+门,zh,door,control,CohereForAI/aya-expanse-8b,25,0.488281
+门,zh,door,control,CohereForAI/aya-expanse-8b,26,0.510742
+门,zh,door,control,CohereForAI/aya-expanse-8b,27,0.530273
+门,zh,door,control,CohereForAI/aya-expanse-8b,28,0.536621
+门,zh,door,control,CohereForAI/aya-expanse-8b,29,0.561523
+门,zh,door,control,CohereForAI/aya-expanse-8b,30,1.0
+门,zh,door,control,CohereForAI/aya-expanse-8b,31,1.0
+门,zh,door,control,CohereForAI/aya-expanse-8b,32,1.0
+手,zh,hand,control,CohereForAI/aya-expanse-8b,1,0.508789
+手,zh,hand,control,CohereForAI/aya-expanse-8b,2,0.514648
+手,zh,hand,control,CohereForAI/aya-expanse-8b,3,0.563477
+手,zh,hand,control,CohereForAI/aya-expanse-8b,4,0.601562
+手,zh,hand,control,CohereForAI/aya-expanse-8b,5,0.564453
+手,zh,hand,control,CohereForAI/aya-expanse-8b,6,0.522461
+手,zh,hand,control,CohereForAI/aya-expanse-8b,7,0.527344
+手,zh,hand,control,CohereForAI/aya-expanse-8b,8,0.522461
+手,zh,hand,control,CohereForAI/aya-expanse-8b,9,0.578613
+手,zh,hand,control,CohereForAI/aya-expanse-8b,10,0.539062
+手,zh,hand,control,CohereForAI/aya-expanse-8b,11,0.529785
+手,zh,hand,control,CohereForAI/aya-expanse-8b,12,0.48291
+手,zh,hand,control,CohereForAI/aya-expanse-8b,13,0.455078
+手,zh,hand,control,CohereForAI/aya-expanse-8b,14,0.451172
+手,zh,hand,control,CohereForAI/aya-expanse-8b,15,0.448242
+手,zh,hand,control,CohereForAI/aya-expanse-8b,16,0.424316
+手,zh,hand,control,CohereForAI/aya-expanse-8b,17,0.404785
+手,zh,hand,control,CohereForAI/aya-expanse-8b,18,0.415527
+手,zh,hand,control,CohereForAI/aya-expanse-8b,19,0.407227
+手,zh,hand,control,CohereForAI/aya-expanse-8b,20,0.39502
+手,zh,hand,control,CohereForAI/aya-expanse-8b,21,0.394043
+手,zh,hand,control,CohereForAI/aya-expanse-8b,22,0.41748
+手,zh,hand,control,CohereForAI/aya-expanse-8b,23,0.438965
+手,zh,hand,control,CohereForAI/aya-expanse-8b,24,0.443359
+手,zh,hand,control,CohereForAI/aya-expanse-8b,25,0.468262
+手,zh,hand,control,CohereForAI/aya-expanse-8b,26,0.484863
+手,zh,hand,control,CohereForAI/aya-expanse-8b,27,0.48877
+手,zh,hand,control,CohereForAI/aya-expanse-8b,28,0.509766
+手,zh,hand,control,CohereForAI/aya-expanse-8b,29,0.544922
+手,zh,hand,control,CohereForAI/aya-expanse-8b,30,1.0
+手,zh,hand,control,CohereForAI/aya-expanse-8b,31,1.0
+手,zh,hand,control,CohereForAI/aya-expanse-8b,32,0.932129
+路,zh,road,control,CohereForAI/aya-expanse-8b,1,0.583008
+路,zh,road,control,CohereForAI/aya-expanse-8b,2,0.59375
+路,zh,road,control,CohereForAI/aya-expanse-8b,3,0.540527
+路,zh,road,control,CohereForAI/aya-expanse-8b,4,0.53418
+路,zh,road,control,CohereForAI/aya-expanse-8b,5,0.49707
+路,zh,road,control,CohereForAI/aya-expanse-8b,6,0.517578
+路,zh,road,control,CohereForAI/aya-expanse-8b,7,0.560547
+路,zh,road,control,CohereForAI/aya-expanse-8b,8,0.561523
+路,zh,road,control,CohereForAI/aya-expanse-8b,9,0.506836
+路,zh,road,control,CohereForAI/aya-expanse-8b,10,0.502441
+路,zh,road,control,CohereForAI/aya-expanse-8b,11,0.526367
+路,zh,road,control,CohereForAI/aya-expanse-8b,12,0.491211
+路,zh,road,control,CohereForAI/aya-expanse-8b,13,0.469727
+路,zh,road,control,CohereForAI/aya-expanse-8b,14,0.45166
+路,zh,road,control,CohereForAI/aya-expanse-8b,15,0.449707
+路,zh,road,control,CohereForAI/aya-expanse-8b,16,0.442871
+路,zh,road,control,CohereForAI/aya-expanse-8b,17,0.438965
+路,zh,road,control,CohereForAI/aya-expanse-8b,18,0.453613
+路,zh,road,control,CohereForAI/aya-expanse-8b,19,0.44043
+路,zh,road,control,CohereForAI/aya-expanse-8b,20,0.444824
+路,zh,road,control,CohereForAI/aya-expanse-8b,21,0.45752
+路,zh,road,control,CohereForAI/aya-expanse-8b,22,0.442871
+路,zh,road,control,CohereForAI/aya-expanse-8b,23,0.469238
+路,zh,road,control,CohereForAI/aya-expanse-8b,24,0.500488
+路,zh,road,control,CohereForAI/aya-expanse-8b,25,0.504883
+路,zh,road,control,CohereForAI/aya-expanse-8b,26,0.518555
+路,zh,road,control,CohereForAI/aya-expanse-8b,27,0.523438
+路,zh,road,control,CohereForAI/aya-expanse-8b,28,0.521484
+路,zh,road,control,CohereForAI/aya-expanse-8b,29,1.0
+路,zh,road,control,CohereForAI/aya-expanse-8b,30,1.0
+路,zh,road,control,CohereForAI/aya-expanse-8b,31,1.0
+路,zh,road,control,CohereForAI/aya-expanse-8b,32,0.874023
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,1,0.535156
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,2,0.603516
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,3,0.688477
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,4,0.71875
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,5,0.642578
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,6,0.649902
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,7,0.655273
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,8,0.685547
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,9,0.674805
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,10,0.67627
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,11,0.706543
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,12,0.691406
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,13,0.648438
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,14,0.62793
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,15,0.618164
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,16,0.583008
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,17,0.583008
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,18,0.605469
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,19,0.589844
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,20,0.601562
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,21,0.580078
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,22,0.582031
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,23,0.569336
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,24,0.595215
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,25,0.61084
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,26,0.618164
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,27,0.618652
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,28,0.611328
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,29,0.615234
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,30,1.0
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,31,1.0
+眼睛,zh,eye,control,CohereForAI/aya-expanse-8b,32,0.910645

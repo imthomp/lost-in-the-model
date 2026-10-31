@@ -1,0 +1,16 @@
+{
+  "model": "meta-llama_Llama-3.1-8B-Instruct",
+  "layer": 26,
+  "spearman_prob_den": -0.17112010212042683,
+  "spearman_p": 0.01887564968443162,
+  "cos_probe_align": 0.10432689537834608,
+  "angle_probe_align_deg": 84.011612480799,
+  "dL_before_ablation": -0.03350802510683762,
+  "dL_after_ablation": -0.041640387361974576,
+  "den_change_untr": 0.0006240885022037975,
+  "den_change_ctrl": 0.008643173875299526,
+  "null_angle_mean_deg": 89.29,
+  "null_angle_std_deg": 0.54,
+  "angle_z_sigma": 6.68,
+  "shared_var_pct": 1.09
+}

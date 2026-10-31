@@ -1,0 +1,152 @@
+{
+  "llama3": {
+    "model": "llama3",
+    "n_untranslatable": 12,
+    "n_high_pred": 8,
+    "n_low_pred": 4,
+    "high_pred_mean_delta": 0.5144,
+    "low_pred_mean_delta": 0.6094,
+    "mannwhitney_u": 0.0,
+    "mannwhitney_p": 0.0042,
+    "cohens_d": -2.8915,
+    "spearman_rho": -0.8208,
+    "spearman_p": 0.0011,
+    "ranking": [
+      {
+        "word": "天人合一",
+        "delta_l26": 0.6616,
+        "litm3_prediction": "low"
+      },
+      {
+        "word": "将就",
+        "delta_l26": 0.6016,
+        "litm3_prediction": "low"
+      },
+      {
+        "word": "折腾",
+        "delta_l26": 0.5923,
+        "litm3_prediction": "low"
+      },
+      {
+        "word": "缘分",
+        "delta_l26": 0.582,
+        "litm3_prediction": "low"
+      },
+      {
+        "word": "家",
+        "delta_l26": 0.5488,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "道",
+        "delta_l26": 0.5361,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "关系",
+        "delta_l26": 0.5332,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "孝",
+        "delta_l26": 0.5332,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "仁",
+        "delta_l26": 0.5244,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "功夫",
+        "delta_l26": 0.4971,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "面子",
+        "delta_l26": 0.4863,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "朋友",
+        "delta_l26": 0.4561,
+        "litm3_prediction": "high"
+      }
+    ]
+  },
+  "aya": {
+    "model": "aya",
+    "n_untranslatable": 12,
+    "n_high_pred": 8,
+    "n_low_pred": 4,
+    "high_pred_mean_delta": 0.5765,
+    "low_pred_mean_delta": 0.7306,
+    "mannwhitney_u": 0.0,
+    "mannwhitney_p": 0.002,
+    "cohens_d": -1.946,
+    "spearman_rho": -0.8193,
+    "spearman_p": 0.0011,
+    "ranking": [
+      {
+        "word": "天人合一",
+        "delta_l26": 0.75,
+        "litm3_prediction": "low"
+      },
+      {
+        "word": "将就",
+        "delta_l26": 0.7266,
+        "litm3_prediction": "low"
+      },
+      {
+        "word": "折腾",
+        "delta_l26": 0.7256,
+        "litm3_prediction": "low"
+      },
+      {
+        "word": "缘分",
+        "delta_l26": 0.7202,
+        "litm3_prediction": "low"
+      },
+      {
+        "word": "道",
+        "delta_l26": 0.6763,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "孝",
+        "delta_l26": 0.6611,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "家",
+        "delta_l26": 0.6509,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "仁",
+        "delta_l26": 0.627,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "关系",
+        "delta_l26": 0.5718,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "面子",
+        "delta_l26": 0.5327,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "朋友",
+        "delta_l26": 0.4697,
+        "litm3_prediction": "high"
+      },
+      {
+        "word": "功夫",
+        "delta_l26": 0.4229,
+        "litm3_prediction": "high"
+      }
+    ]
+  }
+}
