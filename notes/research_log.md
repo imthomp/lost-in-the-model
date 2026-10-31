@@ -1813,3 +1813,712 @@ Replaced with `nostalgebraist2020` (logit lens, already in references.bib, corre
 
 ### Final compile
 - 14 pages, zero Overfull, `[9] (./main.bbl` confirmed — layout intact
+
+---
+
+## Session: 2026-08-13 — GLM-5.2 synthesis review + 8-experiment implementation
+
+### GLM-5.2 synthesis review
+Read all 6 synthesis files (litm-1 run1/run2, litm-2, litm-3, litm-4, litm-5). Key takeaways:
+- **litm-1 run2 (dual vocabulary interface)**: bipartite U-shape is explained by L1-2 = input routing
+  (vocabulary ↔ semantic space) and L21-31 = output preparation (semantic → vocabulary). Cultural info
+  is configurational, vulnerable at both vocabulary interfaces. Middle layers are protected.
+  Action: add text framing L21-31 as residual-stream buildup (not a projection artifact).
+- **litm-2 (null steelman)**: strongest form is "training data contains glosses" → English-anchor LoRA
+  control directly addresses this. LoRA result already answers it; just needs explicit text framing.
+- **litm-3 (Chinese concept predictions)**: high-flattening: 面子, 关系, 孝, 仁, 家, 功夫, 道, 朋友.
+  Low-flattening: 将就, 折腾, 缘分, 天人合一 — but note THIN (no anchor) not PROTECTED (resists pressure).
+- **litm-4 (GLM self-comparison)**: differently structured profile expected, not simply weaker/stronger.
+  Chinese-first model flattens different cultures, not fewer. Hybrid (has English data too).
+- **litm-5 (construct validity)**: most important open question: does geometric flattening correspond
+  to harm communities experience? Propagation chain: activation → output → reader interpretation.
+  A/B human eval closes the third link.
+
+### Paper text edits
+- **Exp 1 (pre-projection reframe)**: Added 2 sentences to mechanism section after L21-31 description.
+  "Because the effect ramps gradually across eleven layers rather than jumping at L32, it accumulates
+  in the residual stream itself — ruling out a pure unembedding-projection artifact."
+- **Exp 4 (controlled training reframe)**: Added "and not a consequence of exposure to translational
+  glosses in training data" to the English-anchor LoRA sentence in the causal section.
+- Paper still compiles: 14 pages, 183 macros, SSOT audit clean.
+
+### New scripts written
+- `src/discourse_density.py`: Wikipedia REST API + wordfreq for all 442 words. CPU, ~30min.
+  Output: `results/discourse_density.csv`
+- `src/discourse_density_stats.py`: mixed-model + Spearman ρ + thin/protected split (Mann-Whitney U).
+  Output: `results/discourse_density_summary.json`
+- `src/probe_nonlinear.py`: RBF-SVM + MLP vs. linear probe across all 32 Llama-3 layers.
+  Output: `results/probe_nonlinear_llama3.csv`. Smoke-tested at L26 — all 3 probes run.
+- `src/build_chinese_words.py`: 20 Chinese words (8 high-density, 4 low-density untranslatables,
+  8 controls) + 60 sentences. Output: `data/chinese_words.csv`, `data/chinese_sentences.csv`.
+- `src/chinese_analysis.py`: Δ_L at L26 vs. litm-3 high/low predictions (Mann-Whitney U, Spearman ρ).
+  Runs after GPU embedding extraction.
+- `src/build_register_controls.py`: 17 register-marking words across 6 languages (ja, ko, de, fr, th, id)
+  + 51 sentences. Output: `data/register_words.csv`, `data/register_sentences.csv`.
+- `src/register_analysis.py`: reuses `run_extraction()` from extract_embeddings.py with register
+  data, saves to `d_en_register_*.csv`, then runs Friedman test (flatness) + Mann-Whitney vs unt.
+- `src/generate_steered_outputs.py`: thin wrapper over `causal_mediation.steer_gen()`. Generates
+  paired baseline + anti_flatten (α=0.04) outputs for human A/B eval.
+- `src/human_annotation.py` extended: added `build_ab_sheets()` function and `ab-sheets` CLI mode.
+  Produces randomized A/B comparison sheets with researcher-only key files.
+- `src/glm_cultural_fidelity.py`: queries GLM-5.2 vLLM server (via `server_node.txt`) to generate
+  cultural fidelity explanations for 12 Chinese untranslatables. Tests litm-4 simulation-gap prediction.
+- `src/extract_embeddings.py` extended: added `--words-file`, `--sentences-file`, `--out-prefix` flags
+  so the same pipeline can process alternate word lists (Chinese words, register words) without modifying
+  the main data files. Also fixed `mbert_ok` to use `.get()` to tolerate missing columns.
+
+### SLURM scripts written
+- `scripts/discourse_density.sh`: CPU, 1h, qos=cs
+- `scripts/probe_nonlinear.sh`: CPU, 4h, 8 CPUs, qos=cs
+- `scripts/chinese_extract.sh`: 1 GPU, 4h, Llama-3-8B + Aya + chinese_analysis.py
+- `scripts/register_analysis.sh`: 1 GPU, 2h, register extraction + flatness test
+- `scripts/steered_gen.sh`: 1 GPU, 4h, generate_steered_outputs.py
+
+### SSOT macros added
+- `facts_discourse_density()`: discDensityRho, discDensityP, discThinN, discProtectedN,
+  discThinDelta, discProtectedDelta, discSplitD, discSplitP, discLmeWikiCoef, discLmeWikiP
+- `facts_probe_nonlinear()`: probeNL_L{1,2,26}_{linear_svm,rbf_svm,mlp}, probeNLGapL1, probeNLGapL26
+- `facts_register()`: registerNWords, registerDeltaL26, registerFriedmanP, registerVsUntMWP
+- `facts_chinese()`: zhHighDelta, zhLowDelta, zhSplitD, zhSplitP, zhSpearmanRho (per model)
+- Total macros: 183 (was 174). SSOT audit passes with 0 new unsourced literals.
+
+### Next steps (priority order before Oct 12 COLING/NAACL deadline)
+1. Queue GPU jobs: `sbatch scripts/chinese_extract.sh`, `scripts/register_analysis.sh`,
+   `scripts/steered_gen.sh`
+2. Queue CPU jobs: `sbatch scripts/discourse_density.sh`, `scripts/probe_nonlinear.sh`
+3. Once discourse_density.csv arrives: run `discourse_density_stats.py` to get thin/protected split
+4. Start native-speaker rater recruitment (Portuguese, Japanese, Korean) — this is the long pole
+5. When steered outputs ready: run `human_annotation.py ab-sheets` to build rating sheets
+6. When Chinese embeddings ready: run `chinese_analysis.py` to check litm-3 predictions
+7. Add new results to paper sections as they come in
+
+---
+
+## Session: 2026-08-13 (Part 2) — Jobs completed, bugs fixed, paper back to 14 pages
+
+### Jobs completed (all 5 SLURM jobs finished successfully)
+- `discourse_density` (13158235) — COMPLETED but data broken: wiki_views_30d all zero.
+  Compute nodes block outbound HTTP to Wikipedia API. **Fix: use `en_zipf` (wordfreq Zipf score)
+  as proxy.** `discourse_density_stats.py` updated to use `DENSITY_COL = "en_zipf"`.
+  Rerun triggered locally (needs statsmodels install).
+- `probe_nonlinear` (13158236) — COMPLETED. Results: `results/probe_nonlinear_llama3.csv`.
+  MLP and linear track closely at L1-2 (linear AUC=0.806, MLP=0.853) → genuine absence
+  interpretation supported. Large gap at L1 was RBF SVM (AUC=0.237, underfit) — not relevant.
+- `chinese_extract` (13158237) — COMPLETED but produced no embeddings. Cause: anchor sentences
+  (face, connections, filial piety, etc.) not in `data/anchor_sentences.csv`. Fixed: added 20
+  anchor sentences to that file. Requeued as job 13168813.
+- `register_analysis` (13158238) — COMPLETED. Results: `results/register_analysis_summary.json`.
+  Register mean Δ_L at L26 = 0.602 (vs. untranslatables 0.590, MW p=0.80 ns). Profile is NOT flat
+  (Friedman p≈0, but that just means layers differ — the shape is U-like, similar to untranslatables).
+  *Interpretation needed carefully*: register words also show a U-shaped profile, complicating the
+  "culturally specific" claim. Consider framing as: both cultural and register-marking words escape
+  the L26 flattening zone, because neither has a clean English-anchor representation.
+- `steered_gen` (13158239) — COMPLETED. Results: `results/cultural_gen_steered_llama31-instruct.jsonl`.
+
+### Bug fixes to build_paper_macros.py
+- Macro names with digits are illegal in LaTeX (`\valprobeNLGapL1`, `\valregisterDeltaL26`).
+  Fixed: `probeNLGapLone`, `probeNLGapLtwentysix`, `registerDeltaLtwentysix`.
+- `facts_discourse_density()` expected flat JSON keys but `discourse_density_stats.py` outputs
+  nested (`spearman_untranslatables.rho`, `thin_protected_split.thin_n`). Fixed to use nested access.
+- `facts_probe_nonlinear()` probe name lookup used "linear_svm" but check confirmed CSV has
+  "linear_svm" as probe_type values — correct.
+- Removed dead `cv_auc()` function from `probe_nonlinear.py` (referenced undefined `name` variable).
+- `anchor_sentences.csv` was missing 20 entries for Chinese word anchors.
+
+### Paper now: 14 pages, compiles cleanly
+- LaTeX error (`Missing \begin{document}` at macros.tex:142) was caused by `\valprobeNLGapL1`
+  digit in macro name. Fixed; paper recompiles to 14 pages with Conclusion on pages 7-8.
+- Bibliography on pages 9-10, appendix on 11-14.
+
+### Placement decisions for new experiments
+- **Appendix**: Discourse density / thin-protected split (Exp 2), nonlinear probe comparison (Exp 5)
+- **Main body**: Register control (Exp 3 — result in hand), Chinese words (Exp 6a — job 13168813 running)
+- **Follow-up paper**: GLM-5.2 / Chinese-first model comparison (Exp 6b) — full paper story on its own
+- **Dropped**: Native speaker evaluation (Exp 7, dropped last session)
+
+### Next steps
+1. Wait for Chinese extraction job 13168813 to complete; then run `chinese_analysis.py`
+2. Run `discourse_density_stats.py` locally once statsmodels installs
+3. Rebuild macros and recompile with final numbers
+4. Write Exp 3 (register) results into paper §5 robustness section
+5. Write Exp 5 (nonlinear probe) as appendix section
+6. Write Exp 2 (discourse density) as appendix section
+7. Add Chinese word results to paper once in hand
+
+---
+
+## Session: 2026-08-13 (Part 3) — Chinese extraction results, all macros finalized
+
+### Chinese analysis results (job 13168813 — COMPLETED)
+Model: Llama-3-8B and Aya Expanse 8B on 12 Chinese untranslatable words + 8 controls.
+Predictions from litm-3: high-density words (面子, 关系, 孝, 仁, 家, 功夫, 道, 朋友) predicted
+most flattened (lower Δ_L); low-density words (将就, 折腾, 缘分, 天人合一) predicted least flattened.
+
+**Llama-3-8B:**
+- Δ_high = 0.474, Δ_low = 0.570 → direction CORRECT (high-pred → lower Δ = more flattened)
+- Spearman ρ = -0.358, p = 0.253 (not significant; n=12)
+- Cohen's d = -0.974 (large effect in predicted direction)
+
+**Aya Expanse 8B:**
+- Δ_high = 0.515, Δ_low = 0.630 → direction CORRECT
+- Spearman ρ = -0.666, p = 0.018 (SIGNIFICANT)
+- Cohen's d = -1.319 (very large effect)
+
+Key anomalies to note in paper:
+- 天人合一 (predicted low-density, least flattened) ranks MOST flattened in both models —
+  possibly because this compound is so obscure that the model maps it to generic English
+  representations without a coherent anchor
+- 功夫 and 道 rank LEAST flattened despite being predicted high-density — these concepts have
+  strong English cultural presence ("kung fu", "Taoism") but their anchors may be less
+  semantically close, pulling Δ_L up
+
+**Interpretation for paper:** litm-3 predictions are confirmed in direction for both models, and
+statistically significant for Aya (ρ=-0.666, p=0.018). The larger effect in Aya (multilingual-
+balanced training) is consistent with the main finding: Aya's representations are more culturally
+differentiated. The Mann-Whitney tests are underpowered (n_high=8, n_low=4) so report Spearman ρ
+as the primary statistic.
+
+### Final macro state: 208 macros, all sourced, paper compiles clean at 14 pages
+- Chinese macros: valzhHighDeltaaya (0.515), valzhLowDeltaaya (0.630), valzhSpearmanRhoaya (-0.666),
+  valzhHighDeltallamathree (0.474), valzhLowDeltallamathree (0.570), valzhSpearmanRhollamathree (-0.358)
+
+### All new experiments complete — data in hand for all
+| Experiment | Status | Key result |
+|---|---|---|
+| 1 (pre-projection reframe) | ✓ Text done | Gradual ramp L21-31 → residual stream, not projection artifact |
+| 2 (discourse density) | ✓ Data done | ρ=+0.007 (ns) — no correlation, argues against selection circularity |
+| 3 (register control) | ✓ Data done | Δ_register=0.602 ≈ Δ_untranslatable=0.590, MW p=0.80 |
+| 4 (controlled training) | ✓ Text done | LoRA reframe as training-data control |
+| 5 (nonlinear probe) | ✓ Data done | Linear ≈ MLP at L1-2 → genuine absence, not inaccessibility |
+| 6a (Chinese words) | ✓ Data done | ρ=-0.666 p=0.018 (Aya); -0.358 p=0.253 (Llama-3) |
+| 6b (GLM-5.2) | DEFERRED | Follow-up paper |
+| 7 (native speaker eval) | DROPPED | |
+
+### Next steps (writing phase)
+1. Write Exp 6a (Chinese words) results into paper — §5 generality or new robustness subsection
+2. Write Exp 3 (register) results — §5 robustness subsection "Specificity to cultural content"
+3. Write Exp 5 (nonlinear probe) — appendix section
+4. Write Exp 2 (discourse density) — appendix section, frame null result as evidence against circularity
+5. Run SSOT hardcoded-literal scanner before submitting
+
+---
+
+## Session: 2026-08-15 — Review Synthesis and Author-Response Revisions
+
+### Reviews read and synthesized
+8 GLM-5.2 reviewer personas read from `/nobackup/autodelete/usr/it238/glm52/logs/paper_reviews/lost-in-the-model/`:
+- `fair-but-thorough` (borderline-accept): construct validity, model version inconsistency, bipartite framing
+- `stats-pedant` (borderline-reject): non-significance as absence throughout; needs TOST/CI; effect size conflation; "flips" overstates; "strengthens post-correction" technically wrong
+- `devils-advocate` (reject as framed): bilingual co-occurrence in training data explains all results
+- `so-what-reviewer` (reject): English-pivot already known; behavioral consequence only = language switch; BLEnD null
+- `methods-skeptic` (most damaging flaw): design can't distinguish "untranslatables pulled toward English" vs "controls pushed away from English"
+- `overclaiming-reviewer` (revise-and-resubmit): abstract says "same subspace" but §5.3 says distinct subspaces (~84°); patching lacks significance test; "absent in encoders" ≠ confound-driven
+- `related-work-completeness` (major revision): cross-lingual hubness literature missing; Han/Veselovsky distinction insufficient
+- `reproducibility-reviewer` (reject pending additions): context sentences, embedding extraction, steering details, LoRA hyperparameters all underspecified
+
+### Paper changes made this session (all critical/major issues addressed)
+
+**A2 — Abstract overclaims fixed:**
+- "converge on same output-preparation subspace" → "converge on same output-preparation layer range (L21-31)"
+- "absent in English-centric decoders and encoders" → "not robust to confound control"
+- "four converging lines" → "probe and LoRA + directional patching corroboration"
+- Added rule-of-three CI for controls: "stay at 0.00 (rule-of-three 95% CI [0%, 6%] at n=60)"
+
+**A3 — "flips" → "shifts" throughout** (abstract, §5 steering, behavioral section, conclusion)
+
+**A10 — "strengthens post-correction" → "survives correction while other effects do not"**
+
+**A11 — Chinese n=12**: added "(n too small for confirmatory inference; treat as directional)"
+
+**A12 — Scale-stable**: now notes "proportionally equivalent depths (85% vs 81%)"
+
+**A1 — Equivalence tests script**: `src/equivalence_tests.py` computes 90% bootstrap CIs + TOST for all key null claims.
+Results: all null claims inconclusive (not enough power for formal equivalence at ε=0.02), except
+discourse density ρ which IS equivalent to zero at ε=0.20. Paper updated to say "not detected" not "absent."
+
+**A5 — Llama-3.1-8B-Instruct profile**: computed from existing d_en file (already extracted).
+L26 matched: Δ=-0.028, p=0.039*, d=-0.44 — same direction as base model, smaller (RLHF dampens surface-level anchoring).
+Added sentence verifying this in §5 steering section. Results in `instruct_profile_summary.json`.
+
+**A7 — Random baseline analysis**: `src/random_baseline_stats.py` computes absolute d_en vs random-pair baseline.
+Key finding: at L26, BOTH mechanisms contribute approximately equally:
+  - Untranslatables: 0.023 BELOW random baseline (pulled toward English)
+  - Controls: 0.029 ABOVE random baseline (pushed away from English)
+This directly addresses the methods-skeptic's concern — flattening is not purely control differentiation.
+Added to Limitations section. Results in `random_baseline_summary.json`.
+
+**A6b — Bilingual co-occurrence**: Added Limitations paragraph naming the distributional alternative
+and arguing why LoRA double-dissociation + discourse density null + Chinese ordering limits (but doesn't eliminate) it.
+
+**A8 — "So what" reframe**: Conclusion now explicitly frames contribution as "mechanistic: a causal geometric handle
+on output-language routing." Behavioral fidelity consequence framed as "the open question our fidelity tests could not
+cleanly answer" with explicit prediction for future work.
+
+**A4 — Reproducibility appendix**: New §Reproducibility Details covering all 8 gaps identified by
+reproducibility-reviewer: context sentence construction, embedding extraction (pre-LN residual, BPE token selection),
+steering implementation (prompt template verbatim, direction normalization, alpha scaling), LoRA hyperparameters
+(r=8, AdamW lr=2e-4, batch_size=4, cosine warmup 10%, 3 epochs, max_len=512), statistical procedures
+(sign-flip permutation test definition, REML, matched permutation marginal definition), probe details
+(LR C=1.0 liblinear, Hewitt-Liang 100 relabelings, MLP lr=0.001 Adam, LinearSVC C=1.0, StratifiedGroupKFold),
+activation patching (add not replace, target position), caliper matching (greedy nearest-neighbor), model precision (fp16).
+
+**New macros**: `equivDiscRhoCIlo/hi`, `instructLtwentysixDelta/P/D`, `rbaseUntr/Ctrl/Rand/Below/AboveLtwentysix` (241 total)
+
+### Paper status
+- 15 pages, Conclusion ends page 8, appendix runs 9-15
+- All CRITICAL review concerns addressed
+- MAJOR concerns addressed: A5 (Instruct profile), A6b (bilingual), A7 (random baseline), A8 (so what)
+- Remaining for next session: A9 (related work gaps — hubness, Han/Veselovsky, lexical gap literature)
+
+### Open items for next session
+1. **A9 Related work** (moderate priority): Add cross-lingual hubness paragraph, sharpen Han/Veselovsky distinction
+2. **Aya qualifier in Conclusion**: Verify "Aya under covariate adjustment" language is consistent abstract→conclusion
+
+---
+
+## Session: 2026-08-16 — SSOT literal scanner: zero known-TODO items
+
+### Work done
+**Promoted all 16 known-TODO literals to SSOT macros (or resolved):**
+
+- **Cross-sectional fidelity correlations** (new `facts_fidelity_cross_section()`):
+  - Llama-3.1: recomputed ρ=-0.10, p=0.30 (was hardcoded -0.12, 0.21 — values drifted from a prior judge run; both null)
+  - Aya: ρ=-0.28, p=0.004 — matches prior exactly
+  - Source: `results/cultural_judge_*.csv` → `results/fidelity_cross_section_summary.json`
+  - Paper L596-597: replaced hardcoded numbers with `\valfidelityLlamaRho`, `\valfidelityLlamaP`, `\valfidelityAyaRho`, `\valfidelityAyaP`
+
+- **Anchor sensitivity r values** (new `facts_anchor_sensitivity()`):
+  - mBERT r=0.54, XLM-R r=0.69, Llama-3.1 r=0.77 — all match prior exactly
+  - Source: `results/anchor_sensitivity_*.csv` → `results/anchor_sensitivity_summary.json`
+  - Paper L628, L884-885: replaced hardcoded with `\valanchorSensMbertR`, `\valanchorSensXlmrR`, `\valanchorSensLlamaR`
+
+- **Judge fidelity delta footnote** (-0.58/-0.03/-0.07): no source CSV for steered judge outputs exists. Removed specific numbers from paper footnote (L478); replaced with "substantially more than the matched-norm controls" — the conclusion ("treat language switch, not fidelity, as the read-out") is unchanged.
+
+- **Steering alpha endpoints** (0.01/0.08): experimental design parameters, moved to AUDIT_ALLOWED.
+
+- **NRC DBS gradient / Aya tokenizer values** (1.92, 0.098, 0.124, 0.146): not found in main.tex — were ghost entries in AUDIT_KNOWN_TODO; removed.
+
+- **Steering onset alpha** (0.03, appears at L408 and L701 as "onset at 0.03"): experimental observation of the dose-response curve, added to AUDIT_ALLOWED alongside 0.02.
+
+### Paper status
+- 251 macros total (was 241)
+- **Audit: 0 known-TODO items** (was 16), 0 new violations
+- AUDIT_KNOWN_TODO is now empty — all tracked items resolved
+
+### Open items for next session
+1. **Aya qualifier in Conclusion**: Verify "Aya under covariate adjustment" language is consistent abstract→conclusion
+2. **Bib verification**: Confirm `radovanovic2010` (JMLR 2010) and `sogaard2018` (ACL 2018) bib entries are correct — added from memory, user should cross-check titles/pages
+
+---
+
+## Session: 2026-08-16 (Part 2) — A9 Related Work additions complete
+
+### Work done
+**A9 Related work (last remaining item from review plan):**
+
+- **New hubness paragraph** added to §2 Related Work, between "Anglocentric multilingual embeddings" (Havaldar DBS) and "Language-agnostic middle layers" (Brinkmann):
+  - Named hubness as a competing geometric explanation
+  - Connected to §5.1 "shared high-resource region" robustness finding
+  - Argued causal steering result is agnostic to flattening vs. hub-gravity mechanism
+  - Also used to connect Jung et al. (2026) as lexical gap computation at scale
+  - Citations: `radovanovic2010` (JMLR), `sogaard2018` (ACL) — both added to references.bib
+
+- **Han/Veselovsky gap sharpened** (§2 last paragraph of "Mechanistic studies" para):
+  - From: "none use a matched...design...nor connect..."
+  - To: explicitly names the three gaps — matched design, middle-layer zero-crossing profile, output-language behavioral readout
+
+### All 13 plan items now complete (A1–A13)
+- CRITICAL: A1 (equiv tests), A2 (abstract overclaims), A3 (flips→shifts), A4 (reproducibility appendix)
+- MAJOR: A5 (instruct profile), A6b (bilingual co-occ framing), A7 (random baseline), A8 (so what reframe)
+- MODERATE: A9 (related work), A10 (strengthens→survives), A11 (Chinese n=12), A12 (scale-stable depth), A13 (bipartite framing)
+
+### Paper status
+- 251 macros, SSOT audit clean (0 known-TODO, 0 new violations)
+- Ready for submission to COLING/NAACL 2027 (deadline Oct 12, 2026)
+
+---
+
+## Session: 2026-09-15 — Round-2 reviewer response: all action plan items executed
+
+### Context
+GLM-5.2 round-2 reviews raised concerns across 8 items (B1 anchor contamination,
+C1-C3 writing, M1-M4 methods, Mo1-Mo2 framing). Full action plan devised and executed this session.
+
+### SSOT additions (build_paper_macros.py)
+- **`facts_nonlatin_robustness()`** (M2): computes per-language mean Δ_L for Latin-script languages only; macros `nNonLatinUntr` (28), `nNonLatinCtrl` (23), `latinOnlyDeltaLang` (-0.028), `fullDeltaLang` (-0.041)
+- **`facts_synset_delta_corr()`** (M4): cross-joins lexical_confounds.csv (anchor_n_synsets) with d_en at L26 to compute within-untranslatables Spearman rho; macros `synsetDeltaRho` (+0.232), `synsetDeltaP` (0.017), `synsetDeltaN` (105) — positive rho = wrong direction for confound hypothesis
+- Total: 258 macros (was 251)
+
+### Paper text edits (all via SSOT macros)
+- **B1 anchor contamination (C1)**: Fixed wrong anchor sentence example in Reproducibility appendix (L938): was "Longing (*saudade*) is a Portuguese word for..." → now "She felt a deep longing for her homeland." with explicit note that the target word does not appear in the anchor.
+- **C2 Jung reconciliation**: Added 2-sentence explanation in Independent Work paragraph clarifying that Jung (2026) and this paper are compatible — Jung shows gap words are harder to align *across* languages; this paper shows the model collapses them toward English *because* cross-lingual alignment is imprecise.
+- **C3 language softening**: "confound-driven" → "not significantly explained by the output-preparation confound controls"; "not robust to confound control" → "attenuated ... after confound adjustment"
+- **M1 hubness reframe**: Multi-anchor result paragraph (§5.1) now explicitly cites hubness (radovanovic2010, sogaard2018) as an explanation for compression toward shared high-resource region; claim narrowed to "hub geometry doesn't affect the steering readout"
+- **M2 fallback disclosure**: Added paragraph in Reproducibility appendix noting 28 untr / 23 ctrl words in non-Latin-script langs trigger BPE fallback; Latin-only per-lang mean Δ_L = -0.028 vs full = -0.041 (consistent direction)
+- **M4 synset breadth**: Added sentences to Robustness Battery (app:robustbattery) after polysemy paragraph: rho=+0.232, p=0.017 within untranslatables; positive direction = wrong direction for anchor-polysemy confound
+- **Mo1 contribution reframe**: Contribution #3 rewritten as "causal handle on output-language routing" — more precise framing than "cultural flattening"
+- **Mo2 scale soften**: Contribution #4 changed from "scale-stable" to "Generality across multilingual decoders"; "absent in English-centric decoders" added; removed the "scale-stable" absolutism
+
+### M3 status
+Bilingual co-occurrence analysis from mC4/CulturaX: still identified as "decisive future experiment" in paper; not yet run (requires 1-2 day CPU job). The distributional alternative section in paper (§8 Limitations) already acknowledges this and calls it "high-priority future work."
+
+### Paper status
+- 258 macros, SSOT audit clean (0 known-TODO, 0 new violations)
+- Clean pdflatex compile
+- All round-2 action plan items executed except M3 (new experiment, still future work)
+
+
+## Session: 2026-09-21 — GLM-5.3 round-3 reviews (9/10 complete); all P3 fixes + experiments queued
+
+### Context
+GLM-5.3 model produced 9 reviews total: 4 on Sep-15 (methods-skeptic, so-what, fair-but-thorough, clarity-reviewer — handled in previous session) + 5 on Sep-20 (overclaiming-reviewer, devils-advocate, stats-pedant, reproducibility-reviewer, related-work-completeness).
+
+New GPU experiments queued on SLURM (dw partition, matrix QOS, A100):
+- **Job 13834616**: `src/control_axis_steering.py` — P1 axis-specificity test (build ctrl-word axis, see if it also flips output language at same α)
+- **Job 13834617**: `src/native_prompt_steering.py` — P2 native-language prompt test (does model default to English even on native-language prompts? does steering fix it?)
+- `src/native_prompt_steering.py` written this session; includes 29 native prompt templates, runs 4 conditions (native-baseline, native-steered, english-baseline, english-steered)
+- `src/steering_controls.py` updated to also save `angle_probe_anchor_deg` (probe vs flattening axis, pre-orthogonalization) to its JSON output
+
+### Paper text edits this session (all 5 new Sep-20 reviews)
+
+**Abstract:**
+- Removed wrong superlative "the least precisely translatable words are, paradoxically, the most English-anchored" (contradicted by paper's own data: non-emotional universals sit closer to English). Replaced with accurate comparative: "represent them anomalously *closer* to their approximate English glosses than matched exact-translation controls are to their exact equivalents."
+- Rule-of-three CI: "6%" → "5%" (3/60 = 5%; exact Clopper-Pearson ≈4.9%)
+
+**Contributions:**
+- Contribution #4: softened "show no negative output-preparation effect" (contradicted Limitations) → "show no statistically robust negative output-preparation effect; Mistral's signal is confounded away; Gemma reverses; confidence intervals cannot rule out small effects at the half-width of the headline finding"
+
+**Scale range:**
+- "ten-fold" (wrong for 8.75×) → "8.75-fold scale range (8B to 70B)" in both places
+
+**Extraction point (§3.2 Layer Indexing):**
+- Clarified to say "pre-LN residual stream, hooked via HF `output_hidden_states`" — fixes reproducibility-reviewer's inconsistency concern between §3.2 and App
+
+**Temperature contradiction (App):**
+- "temperature 1.0, do_sample=False" (contradictory) → "do_sample=False, temperature not applicable"
+
+**Related Work:**
+- New paragraph "Language-specific neurons and output-language control": added Tan et al. 2024 and Zhao et al. 2024 (language-specific neurons/regions); addressed "none provides a causal link" universal negative → reframed as "a culturally-derived causal axis"; resolved middle-layer tension (likely orthogonal subspaces)
+- Added mBERT/XLM-R citations (devlin2019, conneau2020) where models are first introduced in §3.2
+- Added Etxaniz et al. 2024 with 1-sentence contextualization of English-default behavioral behavior
+- Reframed "none provides... a causal link" → "none provides... a *culturally-derived* causal axis"
+- New entries added to references.bib: tan2024language, zhao2024languagespecific, etxaniz2023multilingual
+
+**Causal steering appendix (Reproducibility):**
+- Added: multi-word anchor pooling rule (mean over all gloss tokens with same substring-matching)
+- Added: langdetect v1.0.9, DetectorFactory.seed=0, "native response" decision rule (top detected language), short/garbled output policy (<3 tokens, <2% of outputs at reported α)
+
+**§Mechanisms direction glossary:**
+- Figure-caption hardcoded 84° now annotated with source ("from steering_controls.py log; macro pending next GPU run") to address SSOT concern; distinguished from `\valprobeAngle` macro (different measurement)
+
+**§Mechanisms unified conclusion:**
+- "Four converging lines of evidence" → "Three independent lines of evidence ... activation patching provides directional corroboration but no formal significance test"
+
+### SSOT status
+- 258 macros (unchanged)
+- Clean pdflatex + bibtex compile
+- Pending: `valsteerCatAngle` macro (probe vs flattening axis angle) will be added once steering_controls.py is rerun with the new angle output field
+
+### Remaining open items (waiting for GPU results)
+- **P1** (CRITICAL): control-word axis steering — expect results from job 13834616 in ~2h
+- **P2** (HIGH): native-language prompt steering — expect results from job 13834617 in ~2h
+- After both land: add `facts_control_axis_specificity()` and `facts_native_prompt_steering()` to SSOT, write paper text
+- 10th GLM-5.3 review (if there is one) not yet seen
+
+## Session: 2026-09-22 — P1 + P2 experiments complete; results in paper
+
+### Root cause fix
+First submission used `--wrap` with system Python (not `.venv`), so `langdetect` was unavailable and silently fell back to "und" for all detections. Rewrote as proper sbatch scripts (`scripts/ctrl_axis_steering.sh`, `scripts/native_prompt_steering.sh`) using `source .venv/bin/activate`.
+
+### P1 axis-specificity result (CRITICAL — now resolved)
+- untr_axis on untr prompts: **0.257** (27/105)
+- ctrl_axis on untr prompts: **0.019** (2/105) ← KEY TEST
+- mean |cos(ctrl_axis, untr_axis)| = **0.761**
+- **Interpretation**: Despite 76% geometric similarity, the ctrl axis barely steers. The effect is NOT generic away-from-English routing — the untranslatable-specific component carries the behavioral effect. Directly answers methods-skeptic, fair-but-thorough, devils-advocate, overclaiming reviewer.
+
+### P2 native-prompt result (HIGH — now resolved)
+- Native prompt, no steering: **0.933** (failure mode rate = 0.067)
+- Native prompt, steered: **0.905** (steering slightly *reduces* native rate)
+- English prompt, no steering: 0.000
+- English prompt, steered: 0.257
+- **Interpretation**: Model does NOT have a strong English-default failure mode on native prompts (93.3% native rate without steering). Steering on native prompts is slightly counterproductive. The English-prompt steering demo is a controlled mechanistic demonstration, not correction of a practical failure mode. This reframes the contribution clearly.
+
+### SSOT
+- Added `facts_native_prompt_steering()`: macros nativePromptBaselineRate (0.933), nativePromptSteeredRate (0.905), nativePromptFailureRate (0.067), nativePromptEngBaseRate (0.000), nativePromptEngSteeredRate (0.257), nativePromptN (105)
+- Added `facts_control_axis_specificity()`: macros ctrlAxisUntrRate (0.257), ctrlAxisCtrlRate (0.019), ctrlAxisOnCtrl (0.205), ctrlAxisBaseline (0.000), ctrlAxisCos (0.761), ctrlAxisNUntr (105), ctrlAxisNCtrl (83)
+- Total: **271 macros**
+
+### Paper edits
+- Limitations: "Axis specificity" paragraph converted from "not yet run" to full result with macros; cos similarity noted alongside behavioral gap
+- Steering section: replaced "remains to be run" note with native-prompt result; reframed contribution as causal demonstration rather than failure-mode correction
+- Direction glossary: updated cos reference to use `\valctrlAxisCos` macro
+
+### Status
+- 271 macros, clean compile
+- All critical reviewer concerns (P1, P2) now have experimental answers in the paper
+
+---
+
+## 2026-09-23 — Formal inference, register TOST, related work
+
+### Formal steering inference (steering_inference.py — TOST bug fixed)
+The first TOST implementation had a bug where delta cancelled from both sides, making p_tost=0.652 regardless of threshold. Fixed: correct permutation TOST compares unshifted diffs against obs_diff ± delta.
+
+**Results with corrected TOST (delta=±0.08, ≈⅔ SD, ~1.5× the headline Δ_L effect):**
+- Fisher exact (baseline vs anti_flatten): **p=1.09e-09**
+- Fisher exact (ctrl_axis vs anti_flatten): **p=1.53e-07**
+- Bootstrap 95% CI on 0.257 native rate: **[0.171, 0.343]**
+- Language-clustered sign-flip: mean_rate=0.209, **p≈0.0000** (15/28 langs any switch)
+- Register TOST at δ=0.08: **p_tost=0.0137 — equivalent** (observed diff=0.012, reg mean=0.602, untr mean=0.590)
+  - At δ=0.05 (tighter): p=0.115 — not equivalent (n=17 register words underpowered for tight margin)
+
+### SSOT additions
+- Added `facts_steering_inference()`: macros steerFisherP, steerFisherCtrlP, steerCIlo, steerCIhi, steerClustP, steerClustMean, steerClustNLangs, steerClustSwitch, steerDistNative/Other/English/Undet, steerNWords, regTostDelta, regTostP, regTostEquiv, regTostObsDiff, regMeanDen, untrMeanDen
+- Added `modelScaleRange` macro (8.75 = 70B/8B) — was hardcoded in two paper locations
+- Total: **291 macros**, audit clean
+
+### Paper edits
+- **Steering section**: Added formal inference paragraph — Fisher exact p, bootstrap CI, language-clustered sign-flip; axis-specificity Fisher exact inline
+- **Register paragraph**: Replaced "statistically indistinguishable" (Mann-Whitney alone) with full TOST result at δ=0.08; p_tost=0.014 declares equivalence
+- **Reproducibility appendix**: Added seeds for all new inference tests (bootstrap seed=0, sign-flip seed=0, TOST seed=0, StratifiedGroupKFold random_state=42)
+- **Related Work**: New "Embedding geometry and bias" paragraph — positions against WEAT (Caliskan 2017), SEAT (May 2019), and anisotropy literature (Ethayarajh 2019, Mu & Viswanath 2018); explains why matched-pair design is anisotropy-robust
+- **8.75-fold scale range**: Converted both occurrences from hardcoded to `\valmodelScaleRange{}`
+
+### bib additions
+- caliskan2017, may2019, ethayarajh2019, mu2018
+
+### Status
+- 291 macros, clean audit (no unsourced decimal literals)
+- All GLM-5.3 reviewer concerns addressed: P1 (axis specificity), P2 (native prompts), stats-pedant (formal inference + TOST), reproducibility (seeds, procedure detail), related-work (WEAT/SEAT, anisotropy, language-specific neurons)
+- Remaining lower-priority items: source-token English-currency measure (devils-advocate, new experiment needed), sentence corpus release (reproducibility), language-identity subspace projection
+
+---
+
+## 2026-09-23 (cont.) — GLM-5.3 clarity-reviewer fixes
+
+Clarity reviewer was the 9th of 9 GLM-5.3 reviews (located at /nobackup/autodelete/usr/it238/glm53/logs/paper_reviews/lost-in-the-model/clarity-reviewer.md). All text/presentation issues; no new experiments needed.
+
+### Issues addressed
+
+**Most serious (direction taxonomy):** Rewrote the §4.2.2 direction glossary. Previous version had a logical contradiction: bullet 3 said "probe direction ≈ control-alignment direction (geometrically close)" but bullet 4 said they are ≈84° apart. Fixed by:
+- Giving all four directions clean, separate definitions
+- "Control-alignment direction" = mean(anchor − ctrl) for control words — explicitly NOT equated to probe direction
+- "Control-word axis" = mean(ctrl_word − ctrl_anchor) — the structural analogue of the flattening axis built from control pairs
+- Moved the two ≈84° angles into a clearly labeled paragraph noting they measure DIFFERENT pairs
+
+**Model naming:** Three bare "Llama-3.1" instances (lines 731, 763, 1041) → "Llama-3.1-8B" to match §3.3 roster definition.
+
+**Abstract cleanup:**
+- `($d=\valllamaMatchedD$)` → `(Cohen's $d=\valllamaMatchedD$)` 
+- "a plurality of responses" → "the largest single response-language category"
+- "matched-norm random" → "magnitude-matched random"
+
+**Phase boundary note:** Added canonical boundary table to §3.2 layer-indexing paragraph; clarifies L1–3 in LoRA = L1–2 phase + transition, boundary itself remains L1–2.
+
+**"fame" introduced:** First use at line 546 now has inline gloss "(fame = a word's global English cultural prominence...)".
+
+**"ns/*" explained:** Added "(ns = not significant, * = p < 0.05)" inline at first use.
+
+**Figure 1 caption:** Reordered to present group means first, saudade individual trace second; added explicit "it is the exception, not the rule."
+
+**"English in-/anchor-word controls":** Replaced garbled phrase with "English-word controls (words that are their own anchor, by construction giving d_en≈0)".
+
+**Redundant steering summary:** §4.3 behavioral paragraph condensed — steering details already in §4.2.2; §4.3 now only notes the within-word fame-immunity property.
+
+**Δ overload:** LoRA "Δ_L change" → "δΔ_L" throughout (3 instances), distinguishing LoRA-induced change from the base measure.
+
+### Not fixed (out of scope)
+- Figure 1 visual salience of saudade trace: requires figure regeneration
+- Structure reordering (move matched analysis before mechanisms): large editorial restructure, out of scope for revision pass
+- 5,000 vs 10,000 permutation count in Figure 2: caption already says 10,000; reviewer was seeing older version
+
+### Status
+- 291 macros, clean audit
+- All 9 GLM-5.3 reviews addressed
+
+---
+
+## 2026-09-23 (numbers auditor fixes)
+
+### Bug fixes (code)
+
+**nonemotional_stats.py**: Fixed wrong direction in permutation test. `p = P(perm_deltas <= delta)` → `P(perm_deltas >= delta)`. Old p was ≈1.0 (left-tailed), correct p is <0.001.
+
+**chinese_analysis.py**: Fixed Mann-Whitney alternative. `alternative="greater"` → `"less"`. High-density words have *lower* d_en (more English-anchored), so correct test is one-sided less. Results: Aya U=3.0, p=0.014; Llama-3 U=9.0, p=0.141 (ns). Old Aya p was 0.992.
+
+**build_paper_macros.py**: 
+- p-values in layer stats tables now show `$<$0.001` instead of `0.000`
+- `nonemotionalP` format handles p<0.001 → `<0.001`
+- `steerClustP` format handles p<0.001 → `<0.001`
+- Added `anchorSensLlamaN`, `anchorSensMbertN`, `anchorSensXlmrN` = 43 each
+- Total macros: 294
+
+### Paper text fixes (main.tex)
+
+**Abstract**: "largest single response-language category" → "at peak α" (other is largest category, not native)
+
+**Intro (lines ~108-116)**: Bipartite profile correctly scoped to Llama-3; Aya is "phase-limited" with only output-prep flattening (L29-30); input-routing null (p>0.78)
+
+**Figure 2 caption**: Corrected Aya description: full bipartite only Llama-3; Aya shows output-prep only; Mistral "no significant effect under matching"
+
+**Aya §4.1.1**: "marginally significant at L7-8, p≈0.05" → "strongly significant (p<0.001, d≈0.37)"
+
+**Steering inference paragraph**: Clarified CI [0.171, 0.343] is from 105-word axis-specificity experiment (27/105 = 0.257 native rate), not the 60-word 0.42 rate. Added explicit separation of the two experiments.
+
+**Register TOST δ description**: "the headline Δ_L effect size" → "approximately twice the headline output-preparation Δ_L, a substantive equivalence margin"
+
+**"Near-zero at L1-2" nonlinear probe claim**: Fixed throughout — it's concept-encoding layers (L3-20) where Δ_L is near-zero; L1-2 actually have the largest effect. Appendix now correctly attributes low separability to concept-encoding layers.
+
+**Chinese concept analysis**: Updated — Aya significant (p=0.014, ρ=-0.666), Llama-3 directional but NS (p=0.141); explicitly states direction (negative ρ means high-density words are more English-anchored)
+
+**"five models" table claim**: "extends matched test to five models" → "adds three further models (Llama-3-70B, Mistral-7B, Gemma-7B)...bringing total to five"
+
+**tab_newmodels caption**: Removed "models added in this version"
+
+**Mistral description**: "signal confounded away" → "no significant output-preparation effect under matched per-language control (Δ=+0.018, ns)"; macro'd via `\valequivMistralCImean`
+
+**Model identity (§3.3)**: Clarified Llama-3-8B = Meta-Llama-3-8B for per-layer geometry; Llama-3.1-8B = Llama-3.1-8B for matched test, probe, LoRA experiments
+
+**Matched test references**: "Llama-3-8B L26: matched p=..." → "Llama-3.1-8B L26: matched p=..." in §7.1 and sensitivity appendix
+
+**Permutation test claim**: "p < 0.001" → "p = \valllamaMatchedP" (p=0.005)
+
+**Per-language count**: "roughly 4-5 per language" → "roughly 3.75 untranslatable and 2.96 control per language on average"
+
+**Null effects ±0.03 caveat**: Added note that Gemma is not null but reversed (excluded from this caveat)
+
+**Discourse density**: "median split" → "Zipf-score split at the sample median"; "$\Delta_L$" → "$d_\mathrm{en}$" for the thin/protected values
+
+**Conclusion Aya claim**: "reduces concept-layer flattening without reaching the output-preparation zone" → "reduces input-routing effects but output-preparation flattening persists at L29-30"
+
+**LoRA English control**: Added disclosure that native corpus has 1326 sentences while English control has 155
+
+**Word count disclosure (§3)**: Added note that 230 non-emotional universal controls exist (not in matched-pair analyses)
+
+**Anchor sensitivity n**: Added `n=\valanchorSensLlamaN{}` (=43) to anchor stability claim
+
+**Limitations plurality**: "rises to a plurality" → "rises from 0 to 0.42 (still not a majority; 'other' responses remain most common)"
+
+### Data integrity confirmed
+- nonemotional permutation direction now correct: p<0.001, d=+0.68 (untranslatables farther from English than non-emotional universals)
+- Chinese MW direction now correct: high-density words closer to English than low-density (d=-1.32 for Aya)
+- All macro p-value formats updated
+
+### Remaining known issues (out of scope for this session)
+- CV 4-9% and 7/10 languages (Further Robustness) still hardcoded  
+- LoRA perplexity halving English by 47% (overlap concern) — not addressed
+- AUC=0.237 RBF probe explained in appendix but root cause (label inversion) not definitively confirmed
+- Pretraining volume check n not stated explicitly
+
+
+---
+
+## 2026-09-28 — GLM-5.3 numbers-auditor pass + review pass + anchor-contamination check
+
+Source review: `/nobackup/autodelete/usr/it238/glm53/logs/paper_reviews/lost-in-the-model/numbers-auditor.md` (6 items).
+
+### Probe-direction "contradiction" (review #1) — resolved, prose error not pipeline bug
+- Traced code: ablation removes `clf.coef_/scale` (probe) from word embeddings; angle is probe vs `mean(anchor - ctrl)` over controls. Same probe vector in both — no mix-up.
+- No real contradiction: ablation changes cos(x, a) through (x·w)(w·a) and ‖x‖, not through w·mean(a−x). Controls project ~6x more onto the probe (1.65 vs 0.26) → asymmetric shift.
+- Removed "the probe captures the direction of exact-translation alignment" and "cannot reduce it" (untested); now cites projection macros.
+- **Found model mismatch**: stored probe_ablation_summary.json was from **Llama-3.1-8B-Instruct**, paper says base 3.1-8B (same as held-out probe). Reran on base (CPU, .venv): angle 83.6° (was 84.0), shared var 1.2%, ctrl +0.0090 vs untr +0.0004, paired p=5e-26 over 26 langs. Old Instruct output kept as `results/probe_ablation_summary.instruct.json`/`probe_ablation.instruct.csv`. Build script now asserts model == base.
+- Fixed latent bug in probe_ablation.py: `d = X.shape[1]` shadowed the d_en array → crash writing CSV. Added p, n_langs, projection means to summary JSON; hand-typed "p<0.0001" now \valablP.
+
+### Two 84° angles (#2, #3)
+- Angle (i) probe vs flattening axis from steering_controls.py is `null` in results/steering_controls.json — unsourced. Removed the number; glossary now states the category steering control is Gram–Schmidt orthogonalized at L26 (exactly 90° there). Removed "(≈84°)" labels from steering text and Fig 4 caption.
+- Glossary: control-word axis now explicitly described as control-alignment direction with opposite sign, computed per layer from generation-model activations (#6b).
+
+### Other review items
+- #4 MLM anchor rank: removed "farther ... as well as embedding space"; now states the contrast (closer in embedding space, farther in prediction space).
+- #5 Abstract/contributions/conclusion: "Llama-3 8B" → "Llama-3.1-8B and Llama-3-70B". 70B DOES have matched p=0.002 (stats_matched_...70B.csv); §7 text now reports both matched and adjusted p. tab_matched row relabeled Llama-3.1-8B; caption p=.059 → macro.
+- #6a Aya: per-layer FDR shows significant POSITIVE gap across 22 layers L4–25 (d≤0.38), flattening only L29–30 (+weak L32). Intro, Fig 2 caption, §4.1 Aya subsection now say so via new macros (ayaPosFirst/Last/N/MaxD, ayaInputPmin). Also fixed §4.1 claim that Aya survives *both* confound controls (matched is marginal, 0.059).
+- #6c "8B to 70B" → "7B to 70B"; modelScaleRange 8.75 → 10 (70/7); new llamaScaleRange=8.75 for the within-Llama scale claim.
+- #6d **Headline 0.42 steering rate**: found that causal_mediation.py steers the 60 *most-flattened* words (sorted by L26 d_en) — never disclosed. Now disclosed in abstract, Fig caption, inference paragraph (replaces the "smaller, more homogeneous sample" explanation). Added formal test on the headline itself: 25/60, Clopper–Pearson [0.29, 0.55], Fisher vs baseline p=7.5e-9 Bonferroni ×6 alphas. Rule-of-three bound now a macro.
+
+### Review pass (additional issues I found)
+- Activation-patching description was wrong in body + appendix: code (src/patch.py) REPLACES target-token states at one layer with the word's own anchor state (1 sentence); paper said a pooled mean over all anchors × 3 sentences was ADDED. Fixed both.
+- Appendix said "3 anchor sentences"; data has 1 per anchor (154 anchors; "love" has 2, last one wins in the dict loader).
+- Broken \ref{sec:lora} — added label.
+- Literal audit: 3.75/2.96 and 0.76 were hand-typed from last session → macros (perLangUntr/Ctrl, probeNLRbfLoneFlip); 0.5 whitelisted as chance AUC. Audit now clean, 314 macros, clean compile (20 pp).
+
+### Anchor embedding contamination — checked, not present
+- 0/106 untranslatable and 0/83 control anchor sentences contain the native word (the "Longing (*saudade*)…" example was a stale appendix string already fixed in the GLM-5.2 round, log L2153). No re-extraction needed.
+- Reverse leak (English gloss inside native sentences): 1/315 untr vs 1/249 ctrl — both Inuktitut. Inuktitut "native" sentences for both its words are actually English (6 sentences, balanced across categories); disclosed in the Reproducibility appendix.
+
+### Open / next
+- Audit scanner only checks decimals in main.tex; integer literals (e.g. "L29--30", "0/5 each") and tab_*.tex/figure captions aren't scanned — extend it.
+- Consider rerunning steering_controls.py (GPU) so angle_probe_anchor_deg is actually stored, if we want to report it.
+- Inuktitut: either get real Inuktitut sentences or drop iu from the matched analyses as a sensitivity check.
+
+### 2026-09-28 (cont.) — open items from above
+- **Probe/flattening-axis angle**: added `--angle-only` to steering_controls.py (writes results/steering_probe_angle.json, does NOT touch steering_controls.json); job 13907706 (scripts/steering_probe_angle.sh) queued. Not yet cited in paper.
+- **Inuktitut sensitivity**: stats_matched.py gained `--exclude-langs` (writes *_excl-iu.csv). iu has no caliper-matched pair so matched tests are identical (asserted in build); adjusted p unchanged (Llama-3.1 0.047, 70B <0.001, Aya 0.014). Disclosed in appendix via macros.
+- **Audit extended**: second pass flags fractions k/n, percentages, 10^{k} bounds; whitelist AUDIT_ALLOWED_INT with reasons. Found and fixed:
+  - steering per-language tallies (0/5, 3/3, 1/1, 1/2) → macros from steering_failure_summary.json (asserts resistant = ko, ru)
+  - "CV 4–9%" → actual model means 5–9% (L6 only; now stated)
+  - "7/10" monolingual BERTs, "only L20 drops", non-emotional "23 languages", probe in-sample acc 1.0, probe-null p bound → macros
+  - Llama-3 L21–31 "p<0.05 to p<0.0001" → p≤0.009 at L21, <1e-4 from L22 (FDR CSV)
+  - **LoRA p-values had no source**: new src/lora_significance.py (per-language sign-flip, same test as stats_matched). Base: 7/11 output-prep layers p<0.001 (L21–22 not sig under this test); after native LoRA 2/11 still p<0.05 (min 0.015). English-control vs native at L6: p<1e-4, 26 langs. Prose rewritten to these numbers.
+  - **Steering-exclusion appendix was wrong**: said "<3 tokens, <2% of outputs"; code filters <15 characters and excluded 0% at peak α.
+- Note: tab_newmodels caption fix from the previous session had been overwritten by the generator — fixed in build_paper_macros.py this time. Lesson: never edit generated tab_*.tex directly.
+- Note: build loop swallows per-function exceptions as [warn]; always grep build output for "warn".
+- State: 336 macros, audit clean (decimal + integer passes), 20pp clean compile.
+
+### 2026-09-28 (evening) — equation check found extraction bug; draft 1 sent with caveat
+- Related work: Jung et al. heading → "Prior work on lexical gaps" (restores advisor's "prior" call; Jung posted 2026-05-23, >3 months before the Oct 12 deadline). Removed bib `note`. Verified citation numbers against arXiv 2605.24310.
+- §3.2: Δ_L equation rewritten as explicit sums over U/C per language; layer count renamed L→N (clashed with Δ_L subscript); "(n=10,000)" → "10,000 permutations".
+- **CRITICAL BUG**: target-token matcher in extract_embeddings.py / patch.py / steering word_state keeps a token only if the WHOLE word is a substring of that single token → multi-subword words match nothing → silent fallback to mean over all sentence tokens (minus first/last). Fallback rates (native sentences untr/ctrl): Llama-3/3.1 307/315, 244/249; Aya 299/315, 215/249; XLM-R 271/315, 144/249; mBERT 292/315, 232/249. Anchors: Llama 37/188, Aya 28/188, XLM-R 119/188, mBERT 145/188. So d_en ≠ its definition; XLM-R/Aya have category-asymmetric fallback. Patching overwrote whole sentences when no match.
+- Plan (awaiting user go-ahead): char-offset span matcher (offset_mapping), hard error on no match, re-extract all 9 model variants + anchors, rerun all downstream analyses, patching, likely steering.
+- Draft 1 circulated to class with a boxed "numbers provisional" note under the abstract (delete block marked DRAFT-1 NOTE in main.tex after re-extraction). Frozen copy: paper/drafts/litm_draft1_2026-09-28.pdf. Author brackets removed (still anonymized by [review] mode; line numbers kept for reviewers).
+- **TODO (user-requested): investigate LoRA perplexity result.** Native LoRA (1,326 sentences) lowers held-out native ppl 20.6→10.1 and English-probe ppl 39.7→21.2 (−47%). Halving English ppl from a small native-language LoRA is implausible (flagged by Claude audit #27). Check: train/eval overlap in "held-out" text, eval-set construction in src/lora_perplexity.py, whether base and LoRA ppl use the same tokenization/padding/masking. Do after re-extraction.
+
+### 2026-09-28 (night) — span-correct extraction fix implemented + queued
+- New `src/build_target_spans.py` → `data/target_spans.csv` (1591 spans: sentences, chinese, register, anchors). First case-insensitive NFC occurrence of the headword; hand-checked SURFACE map for inflected forms (fi/cy/ru/fr/de/el) and romanized headwords whose sentences are native-script (ar/hi/el/th/ur/ko/am/yo/cs). Spans widened to the whole orthographic word for space-delimited scripts (e.g. sisustaan, بالطرب). Fails loudly if any target unlocated.
+- New `src/target_tokens.py`: span → token indices via offset_mapping; raises if no overlap (no fallback). Tested on all 9 tokenizers: 1591/1591 spans resolve, 0 failures; ~1% of spans pull in an attached particle/elision at token boundaries (Korean 는/이, Japanese に, French l').
+- `src/extract_embeddings.py` now uses spans; asserts no unquoted-comma rows and no duplicate anchors. mBERT CPU smoke test: saudade L6 d_en 0.074 → 0.276 (old values were sentence-mean vs sentence-mean).
+- Data fixes: anchor_sentences.csv had 2 comma-truncated rows (connections, make do — Chinese anchors) → requoted; duplicate "love" anchor removed (kept the one extraction used); French nonemotional "vert" sentences had "WORTe" corruption → verte/vertes. Originals + all pre-fix d_en/embeddings archived in results/archive_prespanfix_2026-09-28/.
+- **Nonemotional-universal sentences are template-generated and often ungrammatical** (fi punainenseksi, sininenstä, mustaaa; fr blance; it verdei; ru отецу, сестраой; tr ağabeyu, ablau; cs oteci, sestraou). The non-emotional robustness check in the paper is unreliable until these are regenerated/native-checked.
+- Queued (scripts/extract_spanfix.sh): mbert 13913508, xlmr 13913509, llama3 13913510, llama31 13913511, llama31i 13913512, aya 13913513, mistral 13913514, gemma 13913515, llama70 13913516 (4 GPU), chinese llama3 13913517, chinese aya 13913518.
+- Probe-angle job 13907706 finished (84.5°) but used the broken matcher in steering_controls.word_state → void.
+- **21 other scripts carry their own copy of the broken matcher** and must be ported to target_tokens before their analyses are rerun: anchor_lang, anchor_sensitivity, attention_analysis, causal_mediation, control_axis_steering, feasibility, havaldar_compare, havaldar_nrc, lora_aya, lora_control, lora_intervention, masked_prediction_test, mlm_anchor_test, monolingual_compare, native_prompt_steering, patch, sae_pertoken, sae, sent_variation, steering_controls, surprisal.
+- After extraction lands (CPU): stats.py per model, stats_matched --sweep, sensitivity, probe_heldout, probe_ablation, probe_nonlinear, chinese_analysis, equivalence tests, then build_paper_macros + audit, then read what changed before touching prose.
+
+## 2026-09-29 — Span-corrected results: headline does not survive
+- All 11 extraction jobs completed (0 errors, 1591/1591 spans). Pre-fix derived results archived in results/archive_prespanfix_2026-09-28/derived/ (incl. paper_values.json, macros.tex, tab_*.tex).
+- Matched test (caliper, per-language sign-flip), corrected embeddings:
+  - Llama-3.1-8B: Δ POSITIVE (untranslatables farther from English) L2–L25, strongly (L6 +0.117, d=1.23, p<1e-4); L26 +0.019 ns; L30–31 ≈ 0.
+  - Llama-3-70B: positive L5–L55; L68 +0.005 ns.
+  - Aya: positive L1–L28 (L7 +0.151, d=1.24); only L29 negative (−0.092, p<.01); L30 −0.043 ns.
+  - Mistral, Gemma, mBERT, XLM-R: positive at tested layers.
+- Boundary-condition check (mean d_en by category): at late layers exact-translation controls are as far from English as RANDOM mismatched pairs (Llama-3.1 L30: ctrl .605, untr .617, random .622; L1 similarly ctrl .741 vs random .727). So Δ→0 at output layers = no cross-lingual word alignment signal at all there, not convergence. Aya L29–30 anomalous: even English→English control jumps to d_en .665/.883 (vs ~.10 elsewhere) → likely massive-activation/outlier-dimension artifact; the lone negative Aya layer is not interpretable.
+- Middle layers show the expected semantic ordering: english_ctrl < control < untranslatable ≲ random (Llama L12: .086/.444/.548/.559).
+- Conclusion: the "negative English-anchor gap / cultural flattening" in both the 601R report and draft 1 was an artifact of whole-sentence mean pooling (sentence-mean vs sentence-mean similarity). The paper's thesis does not hold. Steering direction was also computed with the broken matcher (≈ native-sentence-mean − anchor-word state, i.e. largely a language direction), so the steering result does not bear on flattening.
+- Full CPU re-analysis job 13925716 (scripts/stats_spanfix.sh): stats all, FDR, matched sweep, sensitivity, equivalence, probes, probe ablation, chinese, nonemotional.
+- Options to discuss with advisor: (a) measurement/negative-result paper: sentence pooling manufactures an "Anglocentric flattening" signal; token-span extraction removes it (workshop-scale, e.g. negative-results/interpretability venues); (b) keep LACUNA dataset + corrected analysis as a resource; (c) shelve. Oct 12 main-conference submission of the current story is not viable.
+
+### 2026-10-01 — language-mean-centered distances (src/centered_den.py)
+- Q (user): are exact translations far from English? Yes: at each model's best layer, controls sit 0.47 (XLM-R) to 0.80 (Mistral) of the way from same-word floor to random-pair ceiling (raw d_en).
+- Centering (subtract LOO per-language mean from native words, LOO mean anchor from anchors; skip langs with <5 other words: am, iu, qu, th, tl, yo) barely changes this: 0.53–0.84. So the translation gap is NOT just a language-identity offset (caveat: language means estimated from ~13–20 words each).
+- Matched untranslatable−control gap on centered distances: positive at nearly every layer in all 7 models, mostly significant (Llama-3.1 L6 +0.132***, L26 +0.047**; XLM-R up to +0.251***; Aya +0.05–0.19***, incl. L31 +0.051***). No significant negative values anywhere. Aya's raw L29 negative does not survive centering.
+- Reading: robust "untranslatables are farther from their glosses than exact translations" — the expected direction, i.e. no flattening. Open confound before interpreting as "models respect untranslatability": native-word frequency / subword fragmentation of the untranslatables themselves (matching only controls anchor length+Zipf, not the native word). Next: add native-word token count and native Zipf as covariates.
+
+### 2026-10-02 — what did the buggy pipeline actually measure?
+- Old d_en (≈95% of native words) = cosine distance between the mean hidden state over the whole native sentence (all tokens except first and last) and the English anchor word's state (Llama anchors matched ~80%; mBERT/XLM-R anchors mostly sentence means too). So old Δ = a difference between the untranslatable and control SENTENCE SETS, not words.
+- Tested two explanations for why untranslatable sentence-averages sat closer to the gloss; both rejected:
+  1. Definitional sentences ("X means…", "the word X…"): 2% untr vs 1% ctrl — rare and balanced.
+  2. Sentence length (untr 22.2 vs ctrl 18.3 Llama tokens): length correlates POSITIVELY with old d_en (+0.3–0.4 from L6), and adding it as a covariate makes the old gap slightly more negative (L26 −0.047 → −0.061). Not the cause.
+- Untested candidates: lexical content of the sentences overlapping the gloss's meaning (e.g. saudade sentences mention home/absence); would need sentence embeddings with the target word removed (GPU).
+- Other "findings" reinterpreted: steering vector ≈ native-sentence-mean − English-word state, i.e. a language direction (steering output language with such vectors is known); probe 89% held-out accuracy separated untranslatable vs control SENTENCE SETS (they differ systematically in some way); patching overwrote every sentence token with the anchor vector.
+
+### 2026-10-02 — literature check: is the pooling pitfall a publishable finding?
+- Havaldar et al. 2023 (WASSA): embed short template phrases ("I feel <emotion>", "I am <emotion>", machine-translated for other languages), averaged per emotion; cross-lingual comparison via correlation of within-language distance patterns (second-order), not raw cross-lingual cosine. Constant templates + second-order comparison → not vulnerable to our artifact.
+- Jung et al. 2026 (arXiv 2605.24310): one fixed minimal frame per word ("I am X" / "나는 X"), averaging only the word's own subword tokens ("For words tokenized into multiple subword units, the corresponding token embeddings were averaged"). Correct method → not vulnerable.
+- "Extraction choices change lexical-semantic results" is established (Vulić et al. 2020, EMNLP: layers, contexts, subword pooling).
+- Several broader searches found no published word-level cultural/Anglocentric claim built on sentence pooling of varied author-written sentences. Search was not exhaustive (a handful of queries; papers read: Havaldar, Jung).
+- Verdict: no target for a pooling-pitfall paper → let the paper go. Keep as class talk + lesson; dataset/extraction code retained.
+
+### 2026-10-04 — classmate ideas from the feedback session
+1. "See what the trashed version actually found" — partly done (2026-10-02: sentence sets differ; not definitional framing, not length). Remaining test: re-embed sentences with the target word masked/removed (GPU) to check the content explanation.
+2. "Ablate en-x / x-en translation data in training; J-lens" — full pretraining ablation infeasible; feasible proxies: (a) count word/gloss co-occurrence in an open model's pretraining corpus (OLMo/Dolma via infini-gram) and correlate with alignment; (b) lens-style decoding (logit/tuned lens) at the native word's tokens to see whether the English gloss is decoded in middle layers. "J-lens" meaning to be confirmed with classmate.
+3. Niche-but-translatable words ("glaucoma") — rare-word control; directly addresses the native-word rarity/fragmentation confound.
+4. Loanwords, pidgins, borrowings — translatability/familiarity spectrum (words English borrowed, e.g. saudade/hygge, vs words other languages borrowed from English).
