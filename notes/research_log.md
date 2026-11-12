@@ -2522,3 +2522,10 @@ Source review: `/nobackup/autodelete/usr/it238/glm53/logs/paper_reviews/lost-in-
 2. "Ablate en-x / x-en translation data in training; J-lens" — full pretraining ablation infeasible; feasible proxies: (a) count word/gloss co-occurrence in an open model's pretraining corpus (OLMo/Dolma via infini-gram) and correlate with alignment; (b) lens-style decoding (logit/tuned lens) at the native word's tokens to see whether the English gloss is decoded in middle layers. "J-lens" meaning to be confirmed with classmate.
 3. Niche-but-translatable words ("glaucoma") — rare-word control; directly addresses the native-word rarity/fragmentation confound.
 4. Loanwords, pidgins, borrowings — translatability/familiarity spectrum (words English borrowed, e.g. saudade/hygge, vs words other languages borrowed from English).
+
+## 2026-11-12 — project paused
+- User declared the project officially paused.
+- Committed the stray `src/human_annotation.py` change (A/B rating-sheet builder for a native-speaker panel on steered outputs, July-era, moot since steering is void) so the worktree is clean.
+- README rewritten: retraction notice, the bug, corrected results, dataset and known data issues, corrected pipeline, layout. Removed the "EACL 2027 (submitted)" line and the citation block; dropped the unsupported "Data: CC BY 4.0" claim (LICENSE is MIT only).
+- Handoff gained a CURRENT STATE block.
+- Not pushed: GitHub repo is public and local commits contain the retracted paper and circulated PDFs; push needs the user's go-ahead (lab-workshop rule).
