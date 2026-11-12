@@ -2529,3 +2529,4 @@ Source review: `/nobackup/autodelete/usr/it238/glm53/logs/paper_reviews/lost-in-
 - README rewritten: retraction notice, the bug, corrected results, dataset and known data issues, corrected pipeline, layout. Removed the "EACL 2027 (submitted)" line and the citation block; dropped the unsupported "Data: CC BY 4.0" claim (LICENSE is MIT only).
 - Handoff gained a CURRENT STATE block.
 - Not pushed: GitHub repo is public and local commits contain the retracted paper and circulated PDFs; push needs the user's go-ahead (lab-workshop rule).
+- Pushed (user ran it), then consolidated branches: merged `pub-extensions` into `main` (merge 4347a36), pushed `main`, deleted `pub-extensions` and `master` locally and on GitHub. Single branch `main`, public; the default-branch README now shows the retraction/paused notice. User: public is fine, but not to be presented as a paper until lab review.
