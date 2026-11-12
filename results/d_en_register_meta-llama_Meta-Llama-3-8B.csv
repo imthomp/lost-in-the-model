@@ -1,0 +1,545 @@
+word,lang,anchor,category,model,layer,d_en
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,1,0.612305
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,2,0.703125
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,3,0.643555
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,4,0.611328
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,5,0.574219
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,6,0.577148
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,7,0.556152
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,8,0.570801
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,9,0.524414
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,10,0.519531
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,11,0.544434
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,12,0.553223
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,13,0.504395
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,14,0.483398
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,15,0.517578
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,16,0.543457
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,17,0.600586
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,18,0.611816
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,19,0.646484
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,20,0.655273
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,21,0.65918
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,22,0.646484
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,23,0.606934
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,24,0.619141
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,25,0.610352
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,26,0.57666
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,27,0.577148
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,28,0.557617
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,29,0.55957
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,30,0.547852
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,31,0.639648
+敬語,ja,honorific language,register,meta-llama/Meta-Llama-3-8B,32,0.985352
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,1,0.683594
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,2,0.78418
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,3,0.727051
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,4,0.713379
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,5,0.686523
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,6,0.668945
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,7,0.661133
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,8,0.699219
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,9,0.631836
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,10,0.620117
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,11,0.635742
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,12,0.616211
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,13,0.591797
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,14,0.540039
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,15,0.578125
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,16,0.585449
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,17,0.64502
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,18,0.689453
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,19,0.708008
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,20,0.717773
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,21,0.723145
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,22,0.705078
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,23,0.677734
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,24,0.675781
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,25,0.652832
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,26,0.621094
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,27,0.602539
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,28,0.573242
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,29,0.579102
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,30,0.568848
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,31,0.641602
+タメ口,ja,casual speech,register,meta-llama/Meta-Llama-3-8B,32,1.005859
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,1,0.669922
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,2,0.75
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,3,0.693848
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,4,0.671875
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,5,0.638672
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,6,0.603027
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,7,0.58252
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,8,0.618164
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,9,0.583984
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,10,0.568359
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,11,0.576172
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,12,0.560547
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,13,0.533203
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,14,0.504883
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,15,0.551758
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,16,0.578125
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,17,0.639648
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,18,0.660645
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,19,0.680664
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,20,0.681641
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,21,0.678711
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,22,0.672852
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,23,0.636719
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,24,0.639648
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,25,0.619141
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,26,0.583984
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,27,0.577637
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,28,0.558105
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,29,0.567383
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,30,0.565918
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,31,0.657227
+謙譲語,ja,humble language,register,meta-llama/Meta-Llama-3-8B,32,0.981445
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,1,0.685547
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,2,0.739258
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,3,0.655273
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,4,0.620605
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,5,0.581055
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,6,0.57959
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,7,0.561035
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,8,0.587891
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,9,0.541016
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,10,0.532227
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,11,0.548828
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,12,0.544434
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,13,0.517578
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,14,0.489746
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,15,0.551758
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,16,0.567383
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,17,0.618164
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,18,0.672852
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,19,0.686035
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,20,0.693359
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,21,0.704102
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,22,0.702148
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,23,0.678711
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,24,0.672852
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,25,0.662598
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,26,0.63623
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,27,0.629395
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,28,0.609863
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,29,0.606445
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,30,0.597168
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,31,0.662598
+丁寧語,ja,polite language,register,meta-llama/Meta-Llama-3-8B,32,1.000977
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,1,0.70459
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,2,0.763672
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,3,0.760254
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,4,0.724609
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,5,0.675781
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,6,0.641113
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,7,0.625
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,8,0.647461
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,9,0.606445
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,10,0.602051
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,11,0.620117
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,12,0.600586
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,13,0.595703
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,14,0.550293
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,15,0.625
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,16,0.622559
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,17,0.668945
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,18,0.713867
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,19,0.711914
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,20,0.730957
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,21,0.730469
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,22,0.720703
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,23,0.71582
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,24,0.67041
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,25,0.638672
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,26,0.603516
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,27,0.564453
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,28,0.541992
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,29,0.575195
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,30,0.554688
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,31,0.665039
+존댓말,ko,formal speech,register,meta-llama/Meta-Llama-3-8B,32,0.945801
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,1,0.712891
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,2,0.758301
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,3,0.763184
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,4,0.736328
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,5,0.693359
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,6,0.649902
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,7,0.628418
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,8,0.669922
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,9,0.633789
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,10,0.609863
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,11,0.624512
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,12,0.609375
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,13,0.605469
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,14,0.551758
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,15,0.602539
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,16,0.646484
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,17,0.685547
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,18,0.720703
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,19,0.723633
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,20,0.732422
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,21,0.726562
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,22,0.716797
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,23,0.71875
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,24,0.669922
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,25,0.634277
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,26,0.602539
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,27,0.55957
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,28,0.537109
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,29,0.55957
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,30,0.549316
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,31,0.671875
+반말,ko,informal speech,register,meta-llama/Meta-Llama-3-8B,32,0.958496
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,1,0.658691
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,2,0.705078
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,3,0.650391
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,4,0.647949
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,5,0.635742
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,6,0.629883
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,7,0.626953
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,8,0.660645
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,9,0.629395
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,10,0.618164
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,11,0.628418
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,12,0.630371
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,13,0.595703
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,14,0.580078
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,15,0.601562
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,16,0.624023
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,17,0.668945
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,18,0.698242
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,19,0.716797
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,20,0.727051
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,21,0.713379
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,22,0.70459
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,23,0.6875
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,24,0.660156
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,25,0.620117
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,26,0.598633
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,27,0.55957
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,28,0.550293
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,29,0.597656
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,30,0.580566
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,31,0.711426
+경어,ko,honorific,register,meta-llama/Meta-Llama-3-8B,32,0.967773
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,1,0.664062
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,2,0.756348
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,3,0.744629
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,4,0.691406
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,5,0.667969
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,6,0.64209
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,7,0.644531
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,8,0.626953
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,9,0.574219
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,10,0.582031
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,11,0.604004
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,12,0.575195
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,13,0.572266
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,14,0.528809
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,15,0.599121
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,16,0.606445
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,17,0.659668
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,18,0.683594
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,19,0.691895
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,20,0.708496
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,21,0.71582
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,22,0.709473
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,23,0.700195
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,24,0.695801
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,25,0.671387
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,26,0.656738
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,27,0.633789
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,28,0.599609
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,29,0.584961
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,30,0.569336
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,31,0.632324
+siezen,de,formal address,register,meta-llama/Meta-Llama-3-8B,32,0.91748
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,1,0.694336
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,2,0.759766
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,3,0.756348
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,4,0.70459
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,5,0.678711
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,6,0.638184
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,7,0.629883
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,8,0.636719
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,9,0.615234
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,10,0.598633
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,11,0.615234
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,12,0.591797
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,13,0.597656
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,14,0.531738
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,15,0.587891
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,16,0.626953
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,17,0.675781
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,18,0.682617
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,19,0.684082
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,20,0.678711
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,21,0.685059
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,22,0.660156
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,23,0.637695
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,24,0.614746
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,25,0.597168
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,26,0.581543
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,27,0.553223
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,28,0.52002
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,29,0.506836
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,30,0.498047
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,31,0.573242
+duzen,de,informal address,register,meta-llama/Meta-Llama-3-8B,32,0.789062
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,1,0.591309
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,2,0.698242
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,3,0.667969
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,4,0.615234
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,5,0.609375
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,6,0.565918
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,7,0.564453
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,8,0.567383
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,9,0.528809
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,10,0.518555
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,11,0.539062
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,12,0.515137
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,13,0.508789
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,14,0.464844
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,15,0.535645
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,16,0.533691
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,17,0.583008
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,18,0.608398
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,19,0.601562
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,20,0.621094
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,21,0.626953
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,22,0.618164
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,23,0.592773
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,24,0.567871
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,25,0.551758
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,26,0.518555
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,27,0.524414
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,28,0.495605
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,29,0.475586
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,30,0.441406
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,31,0.507812
+vouvoyer,fr,formal address,register,meta-llama/Meta-Llama-3-8B,32,0.760254
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,1,0.641113
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,2,0.72168
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,3,0.713867
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,4,0.674805
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,5,0.644531
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,6,0.600586
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,7,0.587891
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,8,0.585449
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,9,0.560547
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,10,0.538086
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,11,0.557617
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,12,0.532227
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,13,0.534668
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,14,0.474121
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,15,0.526855
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,16,0.574707
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,17,0.617188
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,18,0.626953
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,19,0.620117
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,20,0.626953
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,21,0.635742
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,22,0.618164
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,23,0.580078
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,24,0.542969
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,25,0.523438
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,26,0.492676
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,27,0.492188
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,28,0.467285
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,29,0.45166
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,30,0.438965
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,31,0.505371
+tutoyer,fr,informal address,register,meta-llama/Meta-Llama-3-8B,32,0.674316
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,1,0.624023
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,2,0.707031
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,3,0.623535
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,4,0.605469
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,5,0.573242
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,6,0.599121
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,7,0.580566
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,8,0.569824
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,9,0.524902
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,10,0.504883
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,11,0.541992
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,12,0.539062
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,13,0.502441
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,14,0.464844
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,15,0.541016
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,16,0.535645
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,17,0.599121
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,18,0.672852
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,19,0.6875
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,20,0.682129
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,21,0.691895
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,22,0.71875
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,23,0.671875
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,24,0.632812
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,25,0.616211
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,26,0.583008
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,27,0.563477
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,28,0.541016
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,29,0.610352
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,30,0.608398
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,31,0.722656
+ครับ,th,polite particle male,register,meta-llama/Meta-Llama-3-8B,32,1.061523
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,1,0.634277
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,2,0.725586
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,3,0.637695
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,4,0.600586
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,5,0.591797
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,6,0.618164
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,7,0.601562
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,8,0.567383
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,9,0.514648
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,10,0.492188
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,11,0.52832
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,12,0.525391
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,13,0.492188
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,14,0.456055
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,15,0.527344
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,16,0.52832
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,17,0.592773
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,18,0.677734
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,19,0.690918
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,20,0.6875
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,21,0.696289
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,22,0.724609
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,23,0.68457
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,24,0.648438
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,25,0.629883
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,26,0.601074
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,27,0.575195
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,28,0.559082
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,29,0.635254
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,30,0.632812
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,31,0.723633
+ค่ะ,th,polite particle female,register,meta-llama/Meta-Llama-3-8B,32,1.048828
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,1,0.722168
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,2,0.781738
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,3,0.745117
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,4,0.706543
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,5,0.677734
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,6,0.671875
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,7,0.636719
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,8,0.624512
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,9,0.574219
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,10,0.547852
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,11,0.566406
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,12,0.560547
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,13,0.52832
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,14,0.48291
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,15,0.569336
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,16,0.576172
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,17,0.650879
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,18,0.692383
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,19,0.6875
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,20,0.712891
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,21,0.708984
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,22,0.729492
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,23,0.686523
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,24,0.647461
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,25,0.63623
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,26,0.615234
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,27,0.57373
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,28,0.54834
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,29,0.624023
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,30,0.634766
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,31,0.765625
+นะ,th,softening particle,register,meta-llama/Meta-Llama-3-8B,32,1.05957
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,1,0.915039
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,2,0.942383
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,3,0.901855
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,4,0.875977
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,5,0.827148
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,6,0.818359
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,7,0.797363
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,8,0.804688
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,9,0.737305
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,10,0.742188
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,11,0.751953
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,12,0.72998
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,13,0.71875
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,14,0.682617
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,15,0.75
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,16,0.725098
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,17,0.791992
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,18,0.826172
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,19,0.811035
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,20,0.8125
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,21,0.826172
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,22,0.816406
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,23,0.786133
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,24,0.766602
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,25,0.744141
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,26,0.770508
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,27,0.75
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,28,0.730469
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,29,0.719238
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,30,0.707031
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,31,0.746094
+Anda,id,formal you,register,meta-llama/Meta-Llama-3-8B,32,0.924805
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,1,0.758301
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,2,0.817383
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,3,0.787598
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,4,0.746582
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,5,0.716797
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,6,0.693359
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,7,0.681641
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,8,0.6875
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,9,0.666992
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,10,0.652344
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,11,0.65918
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,12,0.643555
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,13,0.628906
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,14,0.584961
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,15,0.631348
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,16,0.667969
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,17,0.708008
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,18,0.740234
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,19,0.733398
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,20,0.742188
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,21,0.750977
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,22,0.72168
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,23,0.683105
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,24,0.653809
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,25,0.643066
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,26,0.645996
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,27,0.643555
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,28,0.608398
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,29,0.585938
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,30,0.572266
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,31,0.634766
+kamu,id,informal you,register,meta-llama/Meta-Llama-3-8B,32,0.770508
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,1,0.628906
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,2,0.716797
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,3,0.662109
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,4,0.635254
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,5,0.59375
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,6,0.573242
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,7,0.56543
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,8,0.564453
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,9,0.523438
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,10,0.52832
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,11,0.555176
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,12,0.527832
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,13,0.473633
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,14,0.443848
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,15,0.485352
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,16,0.490234
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,17,0.555664
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,18,0.606934
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,19,0.599609
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,20,0.581055
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,21,0.617676
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,22,0.586914
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,23,0.557617
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,24,0.542969
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,25,0.543945
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,26,0.552734
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,27,0.539062
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,28,0.515625
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,29,0.491211
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,30,0.472168
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,31,0.536133
+bapak,id,respectful address male,register,meta-llama/Meta-Llama-3-8B,32,0.647461

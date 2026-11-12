@@ -1,0 +1,26 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "matched_stats": {
+    "L1": {
+      "mean_delta": -0.05019023846153846,
+      "p_perm": 0.0575,
+      "n_lang": 26,
+      "neg_n": 13,
+      "cohens_d": -0.3975355425210817
+    },
+    "L6": {
+      "mean_delta": 0.012997717948717956,
+      "p_perm": 0.3817,
+      "n_lang": 26,
+      "neg_n": 9,
+      "cohens_d": 0.1776890010093372
+    },
+    "L26": {
+      "mean_delta": -0.02820830256410258,
+      "p_perm": 0.0399,
+      "n_lang": 26,
+      "neg_n": 14,
+      "cohens_d": -0.43651014483875056
+    }
+  }
+}

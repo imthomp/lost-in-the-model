@@ -1,0 +1,100 @@
+
+# ----------------------------------------------------------------------------------------------------------------------
+# ----------------------------------------------------------------------------------------------------------------------
+
+# COVID-19 & Homeschooling
+# Version 20/05/2020
+# Author: Corinna Martarelli
+
+# ----------------------------------------------------------------------------------------------------------------------
+# ----------------------------------------------------------------------------------------------------------------------
+
+setwd("~/Desktop/Boredom_COVID19/home schooling & COVID19/Data")
+install.packages("lavaan", dependencies=TRUE)
+library(foreign)
+library(lavaan)
+
+Data<-read.spss("Data_homeschooling.sav",use.value.labels = FALSE, to.data.frame=TRUE,
+                use.missings = TRUE, sub=NA, add.undeclared.levels="no")
+
+# homeschool model
+model.1 <- 'AdherenceHS ~ b11 * Difficulty_HS + c11 * selfcontrol + c12 * boredom 
+Difficulty_HS ~ a11 * selfcontrol + a12 * boredom
+ selfcontrol ~~ boredom
+
+ind_x1_m1_y1 := a11 * b11 
+tot_x1_y1 := ind_x1_m1_y1 + c11 
+
+ind_x2_m1_y1 := a12*b11
+tot_x2_y1 := ind_x2_m1_y1 + c12'
+
+set.seed(8888)
+fit.1 <- sem(model.1,data=Data, se = "bootstrap")
+parameterEstimates(fit.1, boot.ci.type = "bca.simple")
+summary(fit.1, fit.measures=TRUE, standardized=TRUE)
+coef(fit.1)
+inspect(fit.1, 'r2')
+
+# homeschool model adjusted for confounders (age and gender)
+model.1a <- 'AdherenceHS ~ b11 * Difficulty_HS + c11 * selfcontrol + c12 * boredom 
+Difficulty_HS ~ a11 * selfcontrol + a12 * boredom
+selfcontrol ~~ boredom
+selfcontrol ~ Geschlecht + Alter
+boredom ~ Geschlecht + Alter
+Difficulty_HS ~ Geschlecht + Alter
+AdherenceHS ~ Geschlecht + Alter
+
+ind_x1_m1_y1 := a11 * b11 
+tot_x1_y1 := ind_x1_m1_y1 + c11 
+
+ind_x2_m1_y1 := a12*b11
+tot_x2_y1 := ind_x2_m1_y1 + c12'
+
+set.seed(2222)
+fit.1a <- sem(model.1a,data=Data, se = "bootstrap")
+parameterEstimates(fit.1a, boot.ci.type = "bca.simple")
+summary(fit.1a, fit.measures=TRUE, standardized=TRUE)
+coef(fit.1a)
+
+# classroom model
+model.2 <- 'AdherenceKZi ~ b11 * Difficulty_KZi + c11 * selfcontrol + c12 * boredom 
+Difficulty_KZi ~ a11 * selfcontrol + a12 * boredom
+selfcontrol ~~ boredom
+
+ind_x1_m1_y1 := a11 * b11 
+tot_x1_y1 := ind_x1_m1_y1 + c11 
+
+ind_x2_m1_y1 := a12*b11
+tot_x2_y1 := ind_x2_m1_y1 + c12'
+
+set.seed(8888)
+fit.2 <- sem(model.2,data=Data, se = "bootstrap")
+summary(fit.2)
+parameterEstimates(fit.2, boot.ci.type = "bca.simple")
+summary(fit.2, fit.measures=TRUE, standardized=TRUE)
+coef(fit.2)
+inspect(fit.2, 'r2')
+
+
+# classroom model adjusted for confounders (age and gender)
+model.2a <- 'AdherenceKZi ~ b11 * Difficulty_KZi + c11 * selfcontrol + c12 * boredom 
+Difficulty_KZi ~ a11 * selfcontrol + a12 * boredom
+selfcontrol ~~ boredom
+selfcontrol ~ Geschlecht + Alter
+boredom ~ Geschlecht + Alter
+Difficulty_KZi ~ Geschlecht + Alter
+AdherenceKZi ~ Geschlecht + Alter
+
+ind_x1_m1_y1 := a11 * b11 
+tot_x1_y1 := ind_x1_m1_y1 + c11 
+
+ind_x2_m1_y1 := a12*b11
+tot_x2_y1 := ind_x2_m1_y1 + c12'
+
+set.seed(2222)
+fit.2a <- sem(model.2a,data=Data, se = "bootstrap")
+summary(fit.2a, boot.ci.type = "bca.simple")
+parameterEstimates(fit.2a)
+summary(fit.2a, fit.measures=TRUE, standardized=TRUE)
+coef(fit.2a)
+

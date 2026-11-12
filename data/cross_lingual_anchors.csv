@@ -1,0 +1,67 @@
+word,lang,anchor_lang,anchor_word,anchor_sentence
+saudade,pt,de,Sehnsucht,Er fühlte eine tiefe Sehnsucht nach seiner Heimat.
+saudade,pt,fr,nostalgie,Elle ressentait une profonde nostalgie pour son pays natal.
+saudade,pt,es,añoranza,Sentía una profunda añoranza por los tiempos pasados.
+hiraeth,cy,de,Sehnsucht,Er fühlte eine tiefe Sehnsucht nach seiner Heimat.
+hiraeth,cy,fr,nostalgie,Elle ressentait une profonde nostalgie pour son pays natal.
+hiraeth,cy,pt,saudade,Ela sentia uma saudade profunda da sua terra natal.
+Sehnsucht,de,pt,saudade,Ela sentia uma saudade profunda da sua terra natal.
+Sehnsucht,de,fr,nostalgie,Elle ressentait une profonde nostalgie pour son pays natal.
+Sehnsucht,de,cy,hiraeth,Roedd hiraeth arni am ei chartref.
+тоска,ru,de,Sehnsucht,Er fühlte eine tiefe Sehnsucht nach seiner Heimat.
+тоска,ru,pt,saudade,Ela sentia uma saudade profunda da sua terra natal.
+hüzün,tr,de,Sehnsucht,Er fühlte eine tiefe Sehnsucht nach seiner Heimat.
+hüzün,tr,pt,saudade,Ela sentia uma saudade profunda da sua terra natal.
+hygge,da,nl,gezelligheid,Ze genoten van de gezelligheid bij het haardvuur.
+hygge,da,de,Gemütlichkeit,Der Abend war voller Gemütlichkeit und Wärme.
+gezelligheid,nl,da,hygge,De hygge-stemning i stuen var uimodståelig.
+gezelligheid,nl,de,Gemütlichkeit,Der Abend war voller Gemütlichkeit und Wärme.
+Gemüt,de,nl,gezelligheid,Ze genoten van de gezelligheid bij het haardvuur.
+Gemüt,de,da,hygge,De hygge-stemning i stuen var uimodståelig.
+dépaysement,fr,de,Heimweh,Er vermisste seine Heimat und war von Heimweh überwältigt.
+dépaysement,fr,pt,saudade,Ela sentia uma saudade profunda da sua terra natal.
+duende,es,fr,frisson,Elle sentit un frisson intense en entendant cette musique.
+duende,es,pt,saudade,Ela sentia uma saudade profunda da sua terra natal.
+Weltschmerz,de,pt,saudade,Ela sentia uma saudade profunda da sua terra natal.
+Weltschmerz,de,fr,mélancolie,Une profonde mélancolie s'empara d'elle au crépuscule.
+sisu,fi,de,Durchhaltevermögen,Trotz aller Widrigkeiten bewies sie großes Durchhaltevermögen.
+sisu,fi,no,utholdenhet,Han viste stor utholdenhet gjennom de vanskelige tidene.
+schadenfreude,de,fr,schadenfreude,Elle ressentait une légère schadenfreude en voyant son rival échouer.
+schadenfreude,de,nl,leedvermaak,Hij voelde leedvermaak toen zijn rivaal faalde.
+hygge,da,no,kos,Koselig å sitte ved peisen på kalde vinterkvelder.
+friluftsliv,no,de,Naturverbundenheit,Die Deutschen haben eine tiefe Naturverbundenheit.
+friluftsliv,no,sv,friluftsliv,Det svenska friluftsliv är en viktig del av kulturen.
+vergüenza ajena,es,fi,myötähäpeä,Hän tunsi voimakasta myötähäpeää ystävänsä puolesta.
+vergüenza ajena,es,de,Fremdscham,Sie empfand Fremdscham für den peinlichen Auftritt.
+myötähäpeä,fi,es,vergüenza ajena,Sintió una profunda vergüenza ajena al ver el error.
+myötähäpeä,fi,de,Fremdscham,Sie empfand Fremdscham für den peinlichen Auftritt.
+gurbet,tr,de,Heimweh,Er vermisste seine Heimat und war von Heimweh überwältigt.
+gurbet,tr,pt,saudade,Ela sentia uma saudade profunda da sua terra natal.
+ghurba,ar,tr,gurbet,Memleketinden uzakta derin bir gurbet duygusu yaşadı.
+ghurba,ar,de,Heimweh,Er vermisste seine Heimat und war von Heimweh überwältigt.
+köy özlemi,tr,de,Heimweh,Er vermisste seine Heimat und war von Heimweh überwältigt.
+köy özlemi,tr,pt,saudade,Ela sentia uma saudade profunda da sua terra natal.
+sumud,ar,fi,sisu,Hän osoitti uskomatonta sisua vaikeuksien keskellä.
+sumud,ar,de,Durchhaltevermögen,Trotz aller Widrigkeiten bewies sie großes Durchhaltevermögen.
+passeggiata,it,fr,flânerie,Il aimait la flânerie le long du fleuve au crépuscule.
+passeggiata,it,es,paseo,Dieron un paseo tranquilo por la plaza al atardecer.
+flâner,fr,it,passeggiata,Facevano una passeggiata serale lungo il corso.
+flâner,fr,es,pasear,Les gustaba pasear sin rumbo por la ciudad.
+forelsket,no,de,verliebt,Sie war frisch verliebt und schwebte auf Wolken.
+forelsket,no,nl,verliefd,Ze was smoorverliefd en kon aan niets anders denken.
+voorpret,nl,de,Vorfreude,Die Vorfreude auf die Reise war kaum auszuhalten.
+filotimo,el,es,pundonor,Actuó siempre con un profundo pundonor hacia los suyos.
+cynefin,cy,de,Heimat,Er kehrte in seine geliebte Heimat zurück.
+cynefin,cy,es,querencia,Volvió a su querencia, el lugar donde se sentía seguro.
+Heimat,de,es,querencia,Volvió a su querencia, el lugar donde se sentía seguro.
+Heimat,de,fr,patrie,Il rentra dans sa patrie bien-aimée.
+querencia,es,de,Heimat,Er kehrte in seine geliebte Heimat zurück.
+talkoot,fi,no,dugnad,Hele nabolaget stilte opp på dugnad om våren.
+dugnad,no,fi,talkoot,Koko kylä osallistui kevään talkoisiin.
+litost,cs,de,Weltschmerz,Ein tiefer Weltschmerz überkam ihn am Abend.
+litost,cs,pt,saudade,Ela sentia uma saudade profunda da sua terra natal.
+tarab,ar,es,duende,La cantante interpretó la canción con un duende sobrecogedor.
+meraki,el,es,duende,Tocaba la guitarra con mucho duende y pasión.
+душа,ru,de,Seele,Sie schüttete ihm ihre ganze Seele aus.
+hwyl,cy,es,duende,Cantó con un duende que conmovió a todos.
+kefi,el,tr,keyif,Bütün gece büyük bir keyif içindeydik.

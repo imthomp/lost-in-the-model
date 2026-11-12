@@ -1,0 +1,13 @@
+{
+  "_source": "computed from results/mediation_gen_mediation_llama31-instruct.heldout.jsonl",
+  "_method": "axis fit on 36 train untranslatables (holdout-frac 0.4, seed 0); native-rate via langdetect on generations for 24 disjoint held-out words",
+  "n_heldout_words": 24,
+  "n_train_axis_words": 36,
+  "native_base": 0.0,
+  "native_anti_a03": 0.292,
+  "native_anti_a04": 0.375,
+  "native_pro_a04": 0.0,
+  "native_random_a04": 0.0,
+  "native_probe_a04": 0.0,
+  "alpha_peak": 0.04
+}

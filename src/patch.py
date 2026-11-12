@@ -41,17 +41,33 @@ MODEL_CONFIGS = {
         "name": "bert-base-multilingual-cased",
         "num_layers": 12,
         "hidden_dim": 768,
+        "causal": False,
     },
     "xlmr": {
         "name": "xlm-roberta-large",
         "num_layers": 24,
         "hidden_dim": 1024,
+        "causal": False,
+    },
+    "llama3": {
+        "name": "meta-llama/Meta-Llama-3-8B",
+        "num_layers": 32,
+        "hidden_dim": 4096,
+        "causal": True,
+    },
+    "aya": {
+        "name": "CohereForAI/aya-expanse-8b",
+        "num_layers": 32,
+        "hidden_dim": 4096,
+        "causal": True,   # CohereForCausalLM inherits LlamaForCausalLM structure
     },
 }
 
 MODEL_SAFE_NAMES = {
-    "mbert": "bert-base-multilingual-cased",
-    "xlmr":  "xlm-roberta-large",
+    "mbert":  "bert-base-multilingual-cased",
+    "xlmr":   "xlm-roberta-large",
+    "llama3": "meta-llama/Meta-Llama-3-8B",
+    "aya":    "CohereForAI/aya-expanse-8b",
 }
 
 DATA_DIR    = "data"
@@ -102,7 +118,7 @@ def load_d_en_csv(model_key: str) -> dict[tuple, float]:
     Load d_en_{model}.csv → {(word, lang, layer_int): d_en}.
     Layers are 1-indexed in the CSV (1..12 or 1..24).
     """
-    safe = MODEL_SAFE_NAMES[model_key]
+    safe = MODEL_SAFE_NAMES[model_key].replace("/", "_")
     path = os.path.join(RESULTS_DIR, f"d_en_{safe}.csv")
     if not os.path.exists(path):
         print(f"ERROR: {path} not found. Run src/extract_embeddings.py first.")
@@ -143,10 +159,11 @@ def find_target_indices(tokens: list[str], word: str) -> list[int]:
 
 def get_layer_module(model, model_key: str, layer: int):
     """Return the nn.Module for transformer layer `layer` (0-indexed)."""
-    if model_key == "mbert":
+    if model_key in ("mbert", "xlmr"):
         return model.encoder.layer[layer]
-    elif model_key == "xlmr":
-        return model.encoder.layer[layer]
+    elif model_key in ("llama3", "aya"):
+        # LlamaForCausalLM / CohereForCausalLM: model.model.layers[layer]
+        return model.model.layers[layer]
     else:
         raise ValueError(f"Unknown model_key: {model_key!r}")
 
@@ -258,17 +275,25 @@ def run_patching(model_key: str, words: list[dict], sentences: dict,
     Returns list of row dicts for the output CSV.
     """
     import torch
-    from transformers import AutoTokenizer, AutoModel
+    from transformers import AutoTokenizer, AutoModel, AutoModelForCausalLM
 
     cfg        = MODEL_CONFIGS[model_key]
     model_name = cfg["name"]
     num_layers = cfg["num_layers"]
+    is_causal  = cfg.get("causal", False)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"\n[{model_key}] Device: {device}")
     print(f"[{model_key}] Loading {model_name} ...")
     tokenizer = AutoTokenizer.from_pretrained(model_name)
-    model_obj = AutoModel.from_pretrained(model_name)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    if is_causal:
+        model_obj = AutoModelForCausalLM.from_pretrained(
+            model_name, torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32
+        )
+    else:
+        model_obj = AutoModel.from_pretrained(model_name)
     model_obj.eval().to(device)
     print(f"[{model_key}] Model loaded.")
 
@@ -277,6 +302,7 @@ def run_patching(model_key: str, words: list[dict], sentences: dict,
         word_list = [w for w in words
                      if w["category"] in PATCH_CATEGORIES and w["mbert_ok"] == "1"]
     else:
+        # XLM-R and Llama-3 handle all languages
         word_list = [w for w in words if w["category"] in PATCH_CATEGORIES]
 
     n_unt  = sum(1 for w in word_list if w["category"] == "untranslatable")
@@ -359,7 +385,7 @@ def run_patching(model_key: str, words: list[dict], sentences: dict,
 
 def save_results(model_key: str, rows: list[dict]):
     os.makedirs(RESULTS_DIR, exist_ok=True)
-    safe = MODEL_SAFE_NAMES[model_key]
+    safe = MODEL_SAFE_NAMES[model_key].replace("/", "_")
     path = os.path.join(RESULTS_DIR, f"patch_effects_{safe}.csv")
     if not rows:
         print(f"[{model_key}] No rows to save.")
@@ -384,7 +410,7 @@ def save_plot(model_key: str, rows: list[dict]):
 
     import seaborn as sns
 
-    safe       = MODEL_SAFE_NAMES[model_key]
+    safe       = MODEL_SAFE_NAMES[model_key].replace("/", "_")
     num_layers = MODEL_CONFIGS[model_key]["num_layers"]
     layers     = list(range(1, num_layers + 1))
 
@@ -478,7 +504,7 @@ def print_summary(model_key: str, rows: list[dict], target_layer: int):
         return
 
     num_layers = MODEL_CONFIGS[model_key]["num_layers"]
-    safe       = MODEL_SAFE_NAMES[model_key]
+    safe       = MODEL_SAFE_NAMES[model_key].replace("/", "_")
 
     print(f"\n{'=' * 65}")
     print(f"MODEL: {safe}")
@@ -543,8 +569,9 @@ def main():
     )
     parser.add_argument("--dry-run", action="store_true",
                         help="Load data and print counts; do not load model.")
-    parser.add_argument("--model", choices=["mbert", "xlmr", "both"], default="both",
-                        help="Which model(s) to run (default: both).")
+    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "aya", "both", "all"],
+                        default="both",
+                        help="Which model(s) to run. 'both'=mbert+xlmr, 'all'=all four. (default: both)")
     parser.add_argument("--layer", type=int, default=6,
                         help="Layer to highlight in summary printout, 1-indexed (default: 6).")
     args = parser.parse_args()
@@ -575,7 +602,9 @@ def main():
         print("\n--dry-run: stopping before model load.")
         return
 
-    models_to_run = ["mbert", "xlmr"] if args.model == "both" else [args.model]
+    models_to_run = (["mbert", "xlmr"] if args.model == "both" else
+                     ["mbert", "xlmr", "llama3", "aya"] if args.model == "all" else
+                     [args.model])
 
     for model_key in models_to_run:
         d_en_lookup = load_d_en_csv(model_key)

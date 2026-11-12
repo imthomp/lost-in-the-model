@@ -1,0 +1,11 @@
+{
+  "layer": 26,
+  "n_untranslatable": 105,
+  "n_nonemotional": 230,
+  "delta_nonemot": 0.1117,
+  "p_nonemot": 0.0,
+  "d_nonemot": 1.0524,
+  "delta_emot": 0.0273,
+  "p_emot": 0.0154,
+  "d_emot": 0.3072
+}

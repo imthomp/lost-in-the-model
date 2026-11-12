@@ -24,8 +24,9 @@ import matplotlib.pyplot as plt
 
 RESULTS_DIR = "results"
 MODEL_SAFE_NAMES = {
-    "mbert": "bert-base-multilingual-cased",
-    "xlmr": "xlm-roberta-large",
+    "mbert":   "bert-base-multilingual-cased",
+    "xlmr":    "xlm-roberta-large",
+    "llama3":  "meta-llama/Meta-Llama-3-8B",
 }
 
 # ── Data loading ──────────────────────────────────────────────────────────────
@@ -259,12 +260,15 @@ def save_plot(rows: list[dict], model_key: str):
 
 def main():
     parser = argparse.ArgumentParser(description="Analyze d_en results.")
-    parser.add_argument("--model", choices=["mbert", "xlmr", "both"], default="both")
+    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "both", "all"],
+                        default="both")
     parser.add_argument("--layer", type=int, default=6,
                         help="Primary layer for summary stats (default: 6)")
     args = parser.parse_args()
 
-    models = ["mbert", "xlmr"] if args.model == "both" else [args.model]
+    models = (["mbert", "xlmr"] if args.model == "both" else
+              ["mbert", "xlmr", "llama3"] if args.model == "all" else
+              [args.model])
 
     for model_key in models:
         safe = MODEL_SAFE_NAMES[model_key].replace("/", "_")

@@ -38,8 +38,9 @@ DATA_DIR = "data"
 RESULTS_DIR = "results"
 
 MODEL_SAFE_NAMES = {
-    "mbert": "bert-base-multilingual-cased",
-    "xlmr":  "xlm-roberta-large",
+    "mbert":  "bert-base-multilingual-cased",
+    "xlmr":   "xlm-roberta-large",
+    "llama3": "meta-llama/Meta-Llama-3-8B",
 }
 
 # ── Semantic clusters of related untranslatables ──────────────────────────────
@@ -417,7 +418,8 @@ def section_untranslatability_index(embs: dict, layer: int, model_key: str):
 
 def main():
     parser = argparse.ArgumentParser(description="Cross-lingual d + untranslatability index.")
-    parser.add_argument("--model", choices=["mbert", "xlmr", "both"], default="both")
+    parser.add_argument("--model", choices=["mbert", "xlmr", "llama3", "both", "all"],
+                        default="both")
     parser.add_argument("--layer", type=int, default=6,
                         help="Primary layer for summary stats (default: 6)")
     args = parser.parse_args()

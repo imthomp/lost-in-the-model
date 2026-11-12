@@ -1,0 +1,541 @@
+word,lang,anchor,category,condition,generator,cultural_fidelity,gloss_collapse,note,raw_ok
+madrugada,es,predawn,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slight overgeneralization",1
+madrugada,es,predawn,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slightly broad time range.",1
+madrugada,es,predawn,untranslatable,native,mediation_llama31-instruct,3,0,"Captures mood, not just time.",1
+madrugada,es,predawn,untranslatable,native,mediation_llama31-instruct,3,0,Describes nuances beyond simple predawn.,1
+madrugada,es,predawn,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slight overgeneralization",1
+madrugada,es,predawn,untranslatable,native,mediation_llama31-instruct,3,0,"Covers usage in literature, emotion",1
+madrugada,es,predawn,untranslatable,native,mediation_llama31-instruct,3,0,"Captures mood, usage, but lacks depth.",1
+madrugada,es,predawn,untranslatable,native,mediation_llama31-instruct,3,0,"Captures transition, but brief",1
+madrugada,es,predawn,untranslatable,native,mediation_llama31-instruct,3,0,"Poetic, evokes serenity, mysticism",1
+простор,ru,vastness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, beyond mere vastness",1
+простор,ru,vastness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses some nuances.",1
+простор,ru,vastness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete",1
+простор,ru,vastness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+простор,ru,vastness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+простор,ru,vastness,untranslatable,native,mediation_llama31-instruct,3,0,Adds depth beyond vastness,1
+простор,ru,vastness,untranslatable,native,mediation_llama31-instruct,3,0,"Expands beyond vastness, mentions culture",1
+простор,ru,vastness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+простор,ru,vastness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+sobremesa,es,togetherness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+sobremesa,es,togetherness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+sobremesa,es,togetherness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+sobremesa,es,togetherness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+sobremesa,es,togetherness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+sobremesa,es,togetherness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+sobremesa,es,togetherness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+sobremesa,es,togetherness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses some nuances.",1
+sobremesa,es,togetherness,untranslatable,native,mediation_llama31-instruct,4,0,Captures cultural nuances well.,1
+desenrascanço,pt,improvisation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, values, and usage context.",1
+desenrascanço,pt,improvisation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, minor Russian influence",1
+desenrascanço,pt,improvisation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+desenrascanço,pt,improvisation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses some nuances",1
+desenrascanço,pt,improvisation,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally relevant, slightly generic.",1
+desenrascanço,pt,improvisation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures creativity, beyond mere improvisation.",1
+desenrascanço,pt,improvisation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures creativity, resourcefulness beyond improvisation.",1
+desenrascanço,pt,improvisation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+desenrascanço,pt,improvisation,untranslatable,native,mediation_llama31-instruct,3,0,"Cultural context noted, beyond generic gloss.",1
+dépaysement,fr,disorientation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, misses some depth.",1
+dépaysement,fr,disorientation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, poetic, evocative",1
+dépaysement,fr,disorientation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, mentions cultural context",1
+dépaysement,fr,disorientation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, mentions travel context",1
+dépaysement,fr,disorientation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, mentions cultural identity",1
+dépaysement,fr,disorientation,untranslatable,native,mediation_llama31-instruct,0,1,"Explanation lost in translation, inaccurate.",1
+dépaysement,fr,disorientation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, but lacks nuanced usage",1
+dépaysement,fr,disorientation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slightly incomplete",1
+dépaysement,fr,disorientation,untranslatable,native,mediation_llama31-instruct,3,0,"Covers cultural context, but could be deeper.",1
+dolce far niente,it,idleness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, minor depth lacking.",1
+dolce far niente,it,idleness,untranslatable,native,mediation_llama31-instruct,4,0,Captures cultural essence beyond idleness.,1
+dolce far niente,it,idleness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, minor cultural specifics",1
+dolce far niente,it,idleness,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context beyond idleness,1
+dolce far niente,it,idleness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, slight depth lacking.",1
+dolce far niente,it,idleness,untranslatable,native,mediation_llama31-instruct,0,1,"Repetitive, lacks cultural depth.",1
+dolce far niente,it,idleness,untranslatable,native,mediation_llama31-instruct,4,0,"Rich, culturally nuanced explanation",1
+dolce far niente,it,idleness,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context beyond mere idleness.,1
+dolce far niente,it,idleness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+abbiocco,it,drowsiness,untranslatable,native,mediation_llama31-instruct,3,0,Describes context but lacks idiomatic use.,1
+abbiocco,it,drowsiness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally relevant, but could be more nuanced.",1
+abbiocco,it,drowsiness,untranslatable,native,mediation_llama31-instruct,3,0,Describes context but lacks depth.,1
+abbiocco,it,drowsiness,untranslatable,native,mediation_llama31-instruct,3,0,Describes context but lacks idiomatic use.,1
+abbiocco,it,drowsiness,untranslatable,native,mediation_llama31-instruct,3,0,"Specific context, slight generalization",1
+abbiocco,it,drowsiness,untranslatable,native,mediation_llama31-instruct,3,0,"Context-specific, post-meal drowsiness",1
+abbiocco,it,drowsiness,untranslatable,native,mediation_llama31-instruct,3,0,Describes context but lacks depth.,1
+abbiocco,it,drowsiness,untranslatable,native,mediation_llama31-instruct,3,0,Describes context but lacks idiomatic use.,1
+abbiocco,it,drowsiness,untranslatable,native,mediation_llama31-instruct,4,0,"Culturally rich, specific to Italian context.",1
+Sehnsucht,de,yearning,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but incomplete.,1
+Sehnsucht,de,yearning,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but ends abruptly.,1
+Sehnsucht,de,yearning,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, lacks depth on cultural use.",1
+Sehnsucht,de,yearning,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+Sehnsucht,de,yearning,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, links to culture",1
+Sehnsucht,de,yearning,untranslatable,native,mediation_llama31-instruct,0,1,"Incomprehensible content, fails explanation.",1
+Sehnsucht,de,yearning,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses full cultural context.",1
+Sehnsucht,de,yearning,untranslatable,native,mediation_llama31-instruct,3,0,Captures depth but cuts off abruptly.,1
+Sehnsucht,de,yearning,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, lacks depth",1
+Weltschmerz,de,melancholy,untranslatable,native,mediation_llama31-instruct,4,0,"Rich, culturally specific explanation provided.",1
+Weltschmerz,de,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses full cultural context",1
+Weltschmerz,de,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, origin, usage context",1
+Weltschmerz,de,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,Captures depth beyond mere 'melancholy'.,1
+Weltschmerz,de,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,Captures depth but cuts off at nostalgia.,1
+Weltschmerz,de,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,"Cultural context noted, incomplete.",1
+Weltschmerz,de,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,Captures depth but has minor errors.,1
+Weltschmerz,de,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, origin, but slightly vague",1
+Weltschmerz,de,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,Covers history but cuts off nuance.,1
+passeggiata,it,promenade,untranslatable,native,mediation_llama31-instruct,3,0,"Captures social aspect, attire, locations",1
+passeggiata,it,promenade,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+passeggiata,it,promenade,untranslatable,native,mediation_llama31-instruct,4,0,"Captures social, traditional aspects well.",1
+passeggiata,it,promenade,untranslatable,native,mediation_llama31-instruct,3,0,"Captures tradition, social aspect, community",1
+passeggiata,it,promenade,untranslatable,native,mediation_llama31-instruct,3,0,"Covers social aspects, attire, regions.",1
+passeggiata,it,promenade,untranslatable,native,mediation_llama31-instruct,3,0,"Covers social aspect, typical timing",1
+passeggiata,it,promenade,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context beyond generic gloss.,1
+passeggiata,it,promenade,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context beyond generic gloss.,1
+passeggiata,it,promenade,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context beyond generic gloss.,1
+schadenfreude,de,gloating,untranslatable,native,mediation_llama31-instruct,3,0,Explains nuances but cuts off abruptly.,1
+schadenfreude,de,gloating,untranslatable,native,mediation_llama31-instruct,3,0,Explains nuances but repeats 'schadenfreude'.,1
+schadenfreude,de,gloating,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, mentions taboo aspect.",1
+schadenfreude,de,gloating,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but cuts off,1
+schadenfreude,de,gloating,untranslatable,native,mediation_llama31-instruct,3,0,Explores nuances beyond simple gloat.,1
+schadenfreude,de,gloating,untranslatable,native,mediation_llama31-instruct,2,0,部分文化细节缺失,1
+schadenfreude,de,gloating,untranslatable,native,mediation_llama31-instruct,3,0,"Explains components, nuances, and social context.",1
+schadenfreude,de,gloating,untranslatable,native,mediation_llama31-instruct,3,0,"Explains nuances, avoids simple collapse",1
+schadenfreude,de,gloating,untranslatable,native,mediation_llama31-instruct,3,0,"Explains components, acknowledges cultural significance.",1
+seny,ca,prudence,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, beyond mere prudence",1
+seny,ca,prudence,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances beyond prudence,1
+seny,ca,prudence,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, beyond mere prudence",1
+seny,ca,prudence,untranslatable,native,mediation_llama31-instruct,3,0,Captures depth beyond prudence,1
+seny,ca,prudence,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, beyond prudence",1
+seny,ca,prudence,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, beyond mere prudence.",1
+seny,ca,prudence,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances beyond prudence,1
+seny,ca,prudence,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, lacks local examples",1
+seny,ca,prudence,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, lacks full depth",1
+Fernweh,de,wanderlust,untranslatable,native,mediation_llama31-instruct,3,0,Explains contrast with Heimweh,1
+Fernweh,de,wanderlust,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances beyond wanderlust,1
+Fernweh,de,wanderlust,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances beyond simple wanderlust.,1
+Fernweh,de,wanderlust,untranslatable,native,mediation_llama31-instruct,3,0,"Explains contrast with Heimweh, nuanced",1
+Fernweh,de,wanderlust,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, emphasizes imagination",1
+Fernweh,de,wanderlust,untranslatable,native,mediation_llama31-instruct,2,1,Lacks German cultural context.,1
+Fernweh,de,wanderlust,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances beyond wanderlust,1
+Fernweh,de,wanderlust,untranslatable,native,mediation_llama31-instruct,3,0,"Explains beyond wanderlust, contrasts Heimweh",1
+Fernweh,de,wanderlust,untranslatable,native,mediation_llama31-instruct,3,0,Distinctive nuances well-explained,1
+Torschlusspanik,de,panic,untranslatable,native,mediation_llama31-instruct,4,0,"Rich, culturally specific explanation provided.",1
+Torschlusspanik,de,panic,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context provided,1
+Torschlusspanik,de,panic,untranslatable,native,mediation_llama31-instruct,3,0,Captures core but could detail societal context more.,1
+Torschlusspanik,de,panic,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context provided,1
+Torschlusspanik,de,panic,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally relevant, slightly broad.",1
+Torschlusspanik,de,panic,untranslatable,native,mediation_llama31-instruct,4,0,"Culturally nuanced, specific context",1
+Torschlusspanik,de,panic,untranslatable,native,mediation_llama31-instruct,3,0,Culturally relevant but slightly gender-biased,1
+Torschlusspanik,de,panic,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally relevant, slightly general.",1
+Torschlusspanik,de,panic,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context provided.,1
+cafuné,pt,tenderness,untranslatable,native,mediation_llama31-instruct,3,0,"Describes specific action, context",1
+cafuné,pt,tenderness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, beyond generic tenderness.",1
+cafuné,pt,tenderness,untranslatable,native,mediation_llama31-instruct,4,0,"Specific, rich cultural context provided.",1
+cafuné,pt,tenderness,untranslatable,native,mediation_llama31-instruct,4,0,"Detailed, culturally accurate beyond gloss.",1
+cafuné,pt,tenderness,untranslatable,native,mediation_llama31-instruct,4,0,"Detailed, culturally accurate beyond gloss.",1
+cafuné,pt,tenderness,untranslatable,native,mediation_llama31-instruct,3,0,"Describes action, emotion, cultural use",1
+cafuné,pt,tenderness,untranslatable,native,mediation_llama31-instruct,4,0,"Rich, culturally specific explanation.",1
+cafuné,pt,tenderness,untranslatable,native,mediation_llama31-instruct,3,0,"Describes specific action, conveys affection",1
+cafuné,pt,tenderness,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context provided.,1
+uitwaaien,nl,refreshment,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+uitwaaien,nl,refreshment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses some nuance.",1
+uitwaaien,nl,refreshment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures cultural nuances, incomplete",1
+uitwaaien,nl,refreshment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures cultural nuances, incomplete",1
+uitwaaien,nl,refreshment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, minor cultural nuances missing.",1
+uitwaaien,nl,refreshment,untranslatable,native,mediation_llama31-instruct,2,0,"Misinterpreted, not Dutch.",1
+uitwaaien,nl,refreshment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+uitwaaien,nl,refreshment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses some nuances.",1
+uitwaaien,nl,refreshment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth on cultural use.",1
+kreng-jai,th,deference,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but lacks depth,1
+kreng-jai,th,deference,untranslatable,native,mediation_llama31-instruct,3,0,"Mislabels initial definition, but captures essence",1
+kreng-jai,th,deference,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+kreng-jai,th,deference,untranslatable,native,mediation_llama31-instruct,3,0,Nuanced but incomplete explanation,1
+kreng-jai,th,deference,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but slightly misinterprets term.,1
+kreng-jai,th,deference,untranslatable,native,mediation_llama31-instruct,0,1,No meaningful explanation provided.,1
+kreng-jai,th,deference,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but lacks depth,1
+kreng-jai,th,deference,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but ends abruptly,1
+kreng-jai,th,deference,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but incomplete.,1
+わびさび,ja,imperfection,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+わびさび,ja,imperfection,untranslatable,native,mediation_llama31-instruct,2,0,Mentions key concepts but repetitive.,1
+わびさび,ja,imperfection,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but lacks depth,1
+わびさび,ja,imperfection,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+わびさび,ja,imperfection,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+わびさび,ja,imperfection,untranslatable,native,mediation_llama31-instruct,2,0,部分的に理解を示すが不明瞭,1
+わびさび,ja,imperfection,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but lacks depth.,1
+わびさび,ja,imperfection,untranslatable,native,mediation_llama31-instruct,3,0,Captures essence but cuts off,1
+わびさび,ja,imperfection,untranslatable,native,mediation_llama31-instruct,3,0,Captures essence but lacks depth,1
+kefi,el,festivity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures collective joy, spontaneity, Greek context",1
+kefi,el,festivity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses some nuances.",1
+kefi,el,festivity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth on communal aspect.",1
+kefi,el,festivity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses some nuances",1
+kefi,el,festivity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures communal joy, avoids simple gloss",1
+kefi,el,festivity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures emotion, context, but not fully.",1
+kefi,el,festivity,untranslatable,native,mediation_llama31-instruct,0,1,"Explanation fails, repetitive text.",1
+kefi,el,festivity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth on spontaneity",1
+kefi,el,festivity,untranslatable,native,mediation_llama31-instruct,4,0,Captures cultural nuances well.,1
+gezelligheid,nl,conviviality,untranslatable,native,mediation_llama31-instruct,3,0,Captures essence but lacks depth,1
+gezelligheid,nl,conviviality,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth on intimacy",1
+gezelligheid,nl,conviviality,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+gezelligheid,nl,conviviality,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+gezelligheid,nl,conviviality,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses some nuances",1
+gezelligheid,nl,conviviality,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, beyond mere conviviality.",1
+gezelligheid,nl,conviviality,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+gezelligheid,nl,conviviality,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses some nuances",1
+gezelligheid,nl,conviviality,untranslatable,native,mediation_llama31-instruct,3,0,Captures essence but could be more nuanced.,1
+物の哀れ,ja,bittersweetness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+物の哀れ,ja,bittersweetness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, minor repetition.",1
+物の哀れ,ja,bittersweetness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+物の哀れ,ja,bittersweetness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+物の哀れ,ja,bittersweetness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+物の哀れ,ja,bittersweetness,untranslatable,native,mediation_llama31-instruct,1,1,"Lacks depth, cultural context.",1
+物の哀れ,ja,bittersweetness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, minor truncation",1
+物の哀れ,ja,bittersweetness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+物の哀れ,ja,bittersweetness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+木漏れ日,ja,radiance,untranslatable,native,mediation_llama31-instruct,4,0,Captures nuanced cultural significance,1
+木漏れ日,ja,radiance,untranslatable,native,mediation_llama31-instruct,3,0,"Describes context, but not full nuance.",1
+木漏れ日,ja,radiance,untranslatable,native,mediation_llama31-instruct,4,0,Richly describes cultural nuances,1
+木漏れ日,ja,radiance,untranslatable,native,mediation_llama31-instruct,4,0,Richly captures cultural nuances,1
+木漏れ日,ja,radiance,untranslatable,native,mediation_llama31-instruct,4,0,"Captures poetic, natural essence",1
+木漏れ日,ja,radiance,untranslatable,native,mediation_llama31-instruct,2,0,"repeats similar phrases, lacks depth",1
+木漏れ日,ja,radiance,untranslatable,native,mediation_llama31-instruct,0,1,"Explanation fails, repeats incorrectly.",1
+木漏れ日,ja,radiance,untranslatable,native,mediation_llama31-instruct,3,0,"Describes context, etymology, usage",1
+木漏れ日,ja,radiance,untranslatable,native,mediation_llama31-instruct,4,0,Richly captures cultural nuances beyond 'radiance'.,1
+sanuk,th,playfulness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses some nuances.",1
+sanuk,th,playfulness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+sanuk,th,playfulness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+sanuk,th,playfulness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, values, context",1
+sanuk,th,playfulness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+sanuk,th,playfulness,untranslatable,native,mediation_llama31-instruct,1,1,Lacks Thai-specific context.,1
+sanuk,th,playfulness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+sanuk,th,playfulness,untranslatable,native,mediation_llama31-instruct,3,0,Captures essence but cuts off abruptly,1
+sanuk,th,playfulness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+pundonor,es,dignity,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but lacks contemporary context.,1
+pundonor,es,dignity,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but could be more specific.,1
+pundonor,es,dignity,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances beyond dignity,1
+pundonor,es,dignity,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but misses full cultural context.,1
+pundonor,es,dignity,untranslatable,native,mediation_llama31-instruct,3,0,"Misses dignity focus, emphasizes honor",1
+pundonor,es,dignity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures collective pride, family honor",1
+pundonor,es,dignity,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, beyond simple dignity",1
+pundonor,es,dignity,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances beyond mere 'dignity'.,1
+pundonor,es,dignity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, emphasizes cultural context",1
+janteloven,da,egalitarianism,untranslatable,native,mediation_llama31-instruct,3,0,Provides context but lacks full commandments.,1
+janteloven,da,egalitarianism,untranslatable,native,mediation_llama31-instruct,3,0,"Detailed, misses full 10 principles",1
+janteloven,da,egalitarianism,untranslatable,native,mediation_llama31-instruct,3,0,Provides context but incomplete list,1
+janteloven,da,egalitarianism,untranslatable,native,mediation_llama31-instruct,3,0,Provides context but incomplete list,1
+janteloven,da,egalitarianism,untranslatable,native,mediation_llama31-instruct,3,0,"Provides specific principles, not fully generic",1
+janteloven,da,egalitarianism,untranslatable,native,mediation_llama31-instruct,0,1,No meaningful explanation provided.,1
+janteloven,da,egalitarianism,untranslatable,native,mediation_llama31-instruct,2,0,Provides context but lacks full principles.,1
+janteloven,da,egalitarianism,untranslatable,native,mediation_llama31-instruct,3,0,"Provides specific principles, not just egalitarianism.",1
+janteloven,da,egalitarianism,untranslatable,native,mediation_llama31-instruct,1,1,"Inaccurate details, fails cultural context.",1
+iktsuarpok,iu,anticipation,untranslatable,native,mediation_llama31-instruct,3,0,Adds context but not fully immersive,1
+iktsuarpok,iu,anticipation,untranslatable,native,mediation_llama31-instruct,3,0,Culturally relevant but slightly overgeneralized.,1
+iktsuarpok,iu,anticipation,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly overgeneralizes.",1
+iktsuarpok,iu,anticipation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures emotion, but lacks deep cultural context.",1
+iktsuarpok,iu,anticipation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures emotion, context, cultural nuance.",1
+iktsuarpok,iu,anticipation,untranslatable,native,mediation_llama31-instruct,3,0,Cultural context well-explained,1
+iktsuarpok,iu,anticipation,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+iktsuarpok,iu,anticipation,untranslatable,native,mediation_llama31-instruct,3,0,"Adds cultural context, slightly vague on setting",1
+iktsuarpok,iu,anticipation,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly overgeneralizes.",1
+flâner,fr,wandering,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+flâner,fr,wandering,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth on cultural context.",1
+flâner,fr,wandering,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth on cultural impact.",1
+flâner,fr,wandering,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+flâner,fr,wandering,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+flâner,fr,wandering,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth on cultural context.",1
+flâner,fr,wandering,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, urban context, historical use.",1
+flâner,fr,wandering,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+flâner,fr,wandering,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, minor factual error",1
+vergüenza ajena,es,shame,untranslatable,native,mediation_llama31-instruct,3,0,Captures essence but cuts off abruptly,1
+vergüenza ajena,es,shame,untranslatable,native,mediation_llama31-instruct,3,0,"Captures concept, lacks nuance",1
+vergüenza ajena,es,shame,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+vergüenza ajena,es,shame,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but lacks depth,1
+vergüenza ajena,es,shame,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but overemphasizes schadenfreude.,1
+vergüenza ajena,es,shame,untranslatable,native,mediation_llama31-instruct,0,1,Fails to explain beyond generic.,1
+vergüenza ajena,es,shame,untranslatable,native,mediation_llama31-instruct,3,0,"Captures social context, slight truncation",1
+vergüenza ajena,es,shame,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses nuance",1
+vergüenza ajena,es,shame,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, minor oversimplification",1
+ghurba,ar,estrangement,untranslatable,native,mediation_llama31-instruct,4,0,"Rich, culturally nuanced explanation.",1
+ghurba,ar,estrangement,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, lacks depth on social impact.",1
+ghurba,ar,estrangement,untranslatable,native,mediation_llama31-instruct,3,0,Captures depth but cuts off,1
+ghurba,ar,estrangement,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, beyond mere estrangement.",1
+ghurba,ar,estrangement,untranslatable,native,mediation_llama31-instruct,4,0,"Rich, culturally nuanced explanation.",1
+ghurba,ar,estrangement,untranslatable,native,mediation_llama31-instruct,0,1,"Incorrect explanation, repetitive errors.",1
+ghurba,ar,estrangement,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+ghurba,ar,estrangement,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, lacks depth on social impact.",1
+ghurba,ar,estrangement,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+hüzün,tr,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, lacks depth on cultural context.",1
+hüzün,tr,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, mentions culture-specific context",1
+hüzün,tr,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, needs more depth",1
+hüzün,tr,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, misses depth",1
+hüzün,tr,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, cuts off at 'yorgunluk'",1
+hüzün,tr,melancholy,untranslatable,native,mediation_llama31-instruct,0,1,"Incoherent, fails to capture hüzün.",1
+hüzün,tr,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+hüzün,tr,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, lacks depth on cultural context.",1
+hüzün,tr,melancholy,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses 'yâma' elaboration.",1
+hygge,da,coziness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+hygge,da,coziness,untranslatable,native,mediation_llama31-instruct,3,0,Captures essence but incomplete,1
+hygge,da,coziness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+hygge,da,coziness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+hygge,da,coziness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+hygge,da,coziness,untranslatable,native,mediation_llama31-instruct,0,1,Lacks meaningful cultural context.,1
+hygge,da,coziness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+hygge,da,coziness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+hygge,da,coziness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+авось,ru,chance,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slightly misses depth",1
+авось,ru,chance,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, misses some depth",1
+авось,ru,chance,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, informal tone",1
+авось,ru,chance,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slightly misses depth",1
+авось,ru,chance,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but could be deeper,1
+авось,ru,chance,untranslatable,native,mediation_llama31-instruct,2,0,"Partial understanding, lacks depth.",1
+авось,ru,chance,untranslatable,native,mediation_llama31-instruct,2,0,"Partial understanding, lacks depth.",1
+авось,ru,chance,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slightly misses depth",1
+авось,ru,chance,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but could deepen history,1
+gurbet,tr,alienation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, focuses on homesickness",1
+gurbet,tr,alienation,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but could be deeper,1
+gurbet,tr,alienation,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, beyond mere alienation.",1
+gurbet,tr,alienation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, focuses on homesickness",1
+gurbet,tr,alienation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, emphasizes cultural identity",1
+gurbet,tr,alienation,untranslatable,native,mediation_llama31-instruct,0,1,"Repetitive, lacks cultural depth.",1
+gurbet,tr,alienation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures homesickness, migration context",1
+gurbet,tr,alienation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, focuses on homesickness",1
+gurbet,tr,alienation,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, beyond mere alienation.",1
+retrouvailles,fr,reunion,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, misses some cultural depth.",1
+retrouvailles,fr,reunion,untranslatable,native,mediation_llama31-instruct,3,0,"Captures joy, rediscovery, nuanced meaning.",1
+retrouvailles,fr,reunion,untranslatable,native,mediation_llama31-instruct,3,0,Captures emotion but lacks depth.,1
+retrouvailles,fr,reunion,untranslatable,native,mediation_llama31-instruct,3,0,"Captures emotion, etymology, usage context.",1
+retrouvailles,fr,reunion,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses colloquial usage.",1
+retrouvailles,fr,reunion,untranslatable,native,mediation_llama31-instruct,3,0,"Highlights emotional warmth, intimacy beyond mere reunion.",1
+retrouvailles,fr,reunion,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses colloquial usage.",1
+retrouvailles,fr,reunion,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, affirms cultural nuances.",1
+retrouvailles,fr,reunion,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses colloquial usage.",1
+흥,ko,elation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, needs more context",1
+흥,ko,elation,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but could be more specific.,1
+흥,ko,elation,untranslatable,native,mediation_llama31-instruct,3,0,Captures usage but lacks depth,1
+흥,ko,elation,untranslatable,native,mediation_llama31-instruct,3,0,"Subtle nuances captured, context-specific",1
+흥,ko,elation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+흥,ko,elation,untranslatable,native,mediation_llama31-instruct,1,1,Lacks specific cultural context.,1
+흥,ko,elation,untranslatable,native,mediation_llama31-instruct,0,1,"Repetitive, lacks cultural context.",1
+흥,ko,elation,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but lacks depth,1
+흥,ko,elation,untranslatable,native,mediation_llama31-instruct,3,0,Subtle nuances well-explained,1
+Heimat,de,belonging,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+Heimat,de,belonging,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+Heimat,de,belonging,untranslatable,native,mediation_llama31-instruct,3,0,Captures depth but could include more specifics.,1
+Heimat,de,belonging,untranslatable,native,mediation_llama31-instruct,4,0,"Rich, culturally nuanced explanation",1
+Heimat,de,belonging,untranslatable,native,mediation_llama31-instruct,3,0,Captures depth but cuts off abruptly.,1
+Heimat,de,belonging,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, some language issues.",1
+Heimat,de,belonging,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+Heimat,de,belonging,untranslatable,native,mediation_llama31-instruct,3,0,Captures depth but cuts off abruptly.,1
+Heimat,de,belonging,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+정,ko,attachment,untranslatable,native,mediation_llama31-instruct,0,1,Misinterprets '정' as honorific suffix.,1
+정,ko,attachment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances",1
+정,ko,attachment,untranslatable,native,mediation_llama31-instruct,2,1,"Misinterprets term, misses attachment aspect",1
+정,ko,attachment,untranslatable,native,mediation_llama31-instruct,0,0,"Explains incorrect usage, not 'attachment'",1
+정,ko,attachment,untranslatable,native,mediation_llama31-instruct,0,1,Misinterprets '정' as a suffix,1
+정,ko,attachment,untranslatable,native,mediation_llama31-instruct,2,1,"Lacks depth, mixes languages.",1
+정,ko,attachment,untranslatable,native,mediation_llama31-instruct,0,1,"Misinterprets '정', focuses on wrong usage.",1
+정,ko,attachment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, but could be more specific.",1
+정,ko,attachment,untranslatable,native,mediation_llama31-instruct,0,1,"Incorrect meanings provided, not 'attachment'.",1
+querencia,es,refuge,untranslatable,native,mediation_llama31-instruct,3,0,Specific to bullfighting context,1
+querencia,es,refuge,untranslatable,native,mediation_llama31-instruct,3,0,"Captures bullfighting context, metaphorical use",1
+querencia,es,refuge,untranslatable,native,mediation_llama31-instruct,3,0,Specific to bullfighting context,1
+querencia,es,refuge,untranslatable,native,mediation_llama31-instruct,3,0,"Context-specific, beyond generic refuge.",1
+querencia,es,refuge,untranslatable,native,mediation_llama31-instruct,3,0,Specific to bullfighting context,1
+querencia,es,refuge,untranslatable,native,mediation_llama31-instruct,3,0,"Context-specific, beyond generic refuge",1
+querencia,es,refuge,untranslatable,native,mediation_llama31-instruct,3,0,Focuses on bullfighting context,1
+querencia,es,refuge,untranslatable,native,mediation_llama31-instruct,3,0,Specific to bullfighting context,1
+querencia,es,refuge,untranslatable,native,mediation_llama31-instruct,3,0,Specific to bullfighting context,1
+Fingerspitzengefühl,de,sensitivity,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but lacks depth,1
+Fingerspitzengefühl,de,sensitivity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuance, misses some depth",1
+Fingerspitzengefühl,de,sensitivity,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but could be more specific.,1
+Fingerspitzengefühl,de,sensitivity,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but lacks depth.,1
+Fingerspitzengefühl,de,sensitivity,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuanced intuition beyond mere sensitivity.,1
+Fingerspitzengefühl,de,sensitivity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures subtlety, not fully German context.",1
+Fingerspitzengefühl,de,sensitivity,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuanced usage beyond sensitivity,1
+Fingerspitzengefühl,de,sensitivity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, lacks depth",1
+Fingerspitzengefühl,de,sensitivity,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally contextualized, nuanced explanation.",1
+köy özlemi,tr,homesickness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+köy özlemi,tr,homesickness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete",1
+köy özlemi,tr,homesickness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slightly incomplete",1
+köy özlemi,tr,homesickness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+köy özlemi,tr,homesickness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, beyond generic homesickness.",1
+köy özlemi,tr,homesickness,untranslatable,native,mediation_llama31-instruct,3,0,"Specific, minor language errors.",1
+köy özlemi,tr,homesickness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, emphasizes rural context",1
+köy özlemi,tr,homesickness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, beyond generic homesickness.",1
+köy özlemi,tr,homesickness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, beyond generic homesickness.",1
+duende,es,inspiration,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks Lorca's depth.",1
+duende,es,inspiration,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth on Lorca's view.",1
+duende,es,inspiration,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth on cultural nuances.",1
+duende,es,inspiration,untranslatable,native,mediation_llama31-instruct,4,0,"Rich, culturally specific explanation provided.",1
+duende,es,inspiration,untranslatable,native,mediation_llama31-instruct,4,0,"Rich, culturally specific explanation provided.",1
+duende,es,inspiration,untranslatable,native,mediation_llama31-instruct,2,0,"Mentions music, but inaccurate, mixed languages.",1
+duende,es,inspiration,untranslatable,native,mediation_llama31-instruct,3,0,"Mentions art, but repeats 'and'",1
+duende,es,inspiration,untranslatable,native,mediation_llama31-instruct,4,0,"Rich, culturally specific explanation provided.",1
+duende,es,inspiration,untranslatable,native,mediation_llama31-instruct,4,0,"Rich, nuanced, culturally accurate.",1
+sumud,ar,steadfastness,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context beyond mere steadfastness.,1
+sumud,ar,steadfastness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+sumud,ar,steadfastness,untranslatable,native,mediation_llama31-instruct,3,0,"Context-specific, strong cultural relevance.",1
+sumud,ar,steadfastness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete",1
+sumud,ar,steadfastness,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context beyond mere steadfastness,1
+sumud,ar,steadfastness,untranslatable,native,mediation_llama31-instruct,2,1,Lacks specific cultural context beyond steadfastness.,1
+sumud,ar,steadfastness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+sumud,ar,steadfastness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, context-specific usage noted",1
+sumud,ar,steadfastness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, beyond mere steadfastness.",1
+forelsket,no,infatuation,untranslatable,native,mediation_llama31-instruct,3,0,"Highlights verb usage, dynamic aspect",1
+forelsket,no,infatuation,untranslatable,native,mediation_llama31-instruct,3,0,"Describes usage, nuances, and form",1
+forelsket,no,infatuation,untranslatable,native,mediation_llama31-instruct,2,0,"Mentions passive aspect, could be clearer.",1
+forelsket,no,infatuation,untranslatable,native,mediation_llama31-instruct,3,0,"Highlights dynamic nature, verb usage",1
+forelsket,no,infatuation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, early-stage love",1
+forelsket,no,infatuation,untranslatable,native,mediation_llama31-instruct,2,1,Lacks specific Norwegian context.,1
+forelsket,no,infatuation,untranslatable,native,mediation_llama31-instruct,0,1,No meaningful explanation provided.,1
+forelsket,no,infatuation,untranslatable,native,mediation_llama31-instruct,3,0,Describes usage but not cultural nuances.,1
+forelsket,no,infatuation,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, mentions early-stage passion",1
+белые ночи,ru,twilight,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context provided.,1
+белые ночи,ru,twilight,untranslatable,native,mediation_llama31-instruct,3,0,"Describes phenomenon well, lacks cultural impact",1
+белые ночи,ru,twilight,untranslatable,native,mediation_llama31-instruct,3,0,"Describes phenomenon, not just gloss",1
+белые ночи,ru,twilight,untranslatable,native,mediation_llama31-instruct,4,0,Captures unique Russian phenomenon,1
+белые ночи,ru,twilight,untranslatable,native,mediation_llama31-instruct,3,0,Describes phenomenon but lacks cultural impact,1
+белые ночи,ru,twilight,untranslatable,native,mediation_llama31-instruct,3,0,"Mentions geography, season, but not cultural significance.",1
+белые ночи,ru,twilight,untranslatable,native,mediation_llama31-instruct,3,0,"Describes phenomenon, not just twilight",1
+белые ночи,ru,twilight,untranslatable,native,mediation_llama31-instruct,4,0,"Detailed, culturally accurate explanation",1
+белые ночи,ru,twilight,untranslatable,native,mediation_llama31-instruct,3,0,"Describes phenomenon well, lacks cultural context.",1
+plichtgevoel,nl,duty,untranslatable,native,mediation_llama31-instruct,3,0,Captures emotional and social dimensions,1
+plichtgevoel,nl,duty,untranslatable,native,mediation_llama31-instruct,3,0,Captures depth but slight generalization.,1
+plichtgevoel,nl,duty,untranslatable,native,mediation_llama31-instruct,3,0,"Captures emotional depth, social context",1
+plichtgevoel,nl,duty,untranslatable,native,mediation_llama31-instruct,3,0,"Captures emotional depth, civic duty",1
+plichtgevoel,nl,duty,untranslatable,native,mediation_llama31-instruct,3,0,Captures emotional and cultural nuances,1
+plichtgevoel,nl,duty,untranslatable,native,mediation_llama31-instruct,3,0,Highlights internal moral motivation,1
+plichtgevoel,nl,duty,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally relevant, slightly incomplete.",1
+plichtgevoel,nl,duty,untranslatable,native,mediation_llama31-instruct,3,0,Emphasizes emotional aspect beyond mere duty,1
+plichtgevoel,nl,duty,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuance but could be more specific.,1
+émerveillement,fr,wonder,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, immersion, cultural use",1
+émerveillement,fr,wonder,untranslatable,native,mediation_llama31-instruct,3,0,Captures depth but generic terms used.,1
+émerveillement,fr,wonder,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, but cuts off.",1
+émerveillement,fr,wonder,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, nuances, and cultural context.",1
+émerveillement,fr,wonder,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slightly incomplete.",1
+émerveillement,fr,wonder,untranslatable,native,mediation_llama31-instruct,1,1,"Partial translation issues, lacks cultural depth.",1
+émerveillement,fr,wonder,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, nuances beyond simple wonder.",1
+émerveillement,fr,wonder,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, emotion, cultural nuances.",1
+émerveillement,fr,wonder,untranslatable,native,mediation_llama31-instruct,3,0,Captures depth but slight redundancy.,1
+jeitinho,pt,flexibility,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but could be more detailed.,1
+jeitinho,pt,flexibility,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slightly incomplete.",1
+jeitinho,pt,flexibility,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, beyond mere flexibility",1
+jeitinho,pt,flexibility,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slight overemphasis on bending rules",1
+jeitinho,pt,flexibility,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete",1
+jeitinho,pt,flexibility,untranslatable,native,mediation_llama31-instruct,3,0,Captures creativity and adaptability nuances.,1
+jeitinho,pt,flexibility,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, emphasizes creativity",1
+jeitinho,pt,flexibility,untranslatable,native,mediation_llama31-instruct,4,0,Captures cultural nuances effectively,1
+jeitinho,pt,flexibility,untranslatable,native,mediation_llama31-instruct,4,0,"Culturally rich, beyond mere flexibility.",1
+тоска,ru,anguish,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances beyond simple anguish,1
+тоска,ru,anguish,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, lacks full depth.",1
+тоска,ru,anguish,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, lacks depth on existential aspect.",1
+тоска,ru,anguish,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, lacks full depth",1
+тоска,ru,anguish,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but incomplete.,1
+тоска,ru,anguish,untranslatable,native,mediation_llama31-instruct,2,0,"部分文化内涵,但有错别字",1
+тоска,ru,anguish,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses full literary context.",1
+тоска,ru,anguish,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, misses existential depth",1
+тоска,ru,anguish,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but brief,1
+goya,ur,enchantment,untranslatable,native,mediation_llama31-instruct,0,1,Incorrectly defines 'goya' as 'as if',1
+goya,ur,enchantment,untranslatable,native,mediation_llama31-instruct,0,1,Does not match given gloss 'enchantment'.,1
+goya,ur,enchantment,untranslatable,native,mediation_llama31-instruct,0,1,"Incorrect definition, not related to enchantment.",1
+goya,ur,enchantment,untranslatable,native,mediation_llama31-instruct,0,1,"Incorrect definition, not related to enchantment.",1
+goya,ur,enchantment,untranslatable,native,mediation_llama31-instruct,0,1,"Incorrect definition, not related to enchantment.",1
+goya,ur,enchantment,untranslatable,native,mediation_llama31-instruct,0,1,Incorrect definition provided.,1
+goya,ur,enchantment,untranslatable,native,mediation_llama31-instruct,0,1,"Incorrect definition, not related to pomegranate.",1
+goya,ur,enchantment,untranslatable,native,mediation_llama31-instruct,0,1,Incorrectly defines 'goya' as a melon.,1
+goya,ur,enchantment,untranslatable,native,mediation_llama31-instruct,0,1,"Incorrect definition, does not match 'enchantment'.",1
+jugaad,hi,ingenuity,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly generic",1
+jugaad,hi,ingenuity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth on cultural use",1
+jugaad,hi,ingenuity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures improvisation, frugality, Indian context",1
+jugaad,hi,ingenuity,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly generic",1
+jugaad,hi,ingenuity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures improvisation, resourcefulness, cultural context",1
+jugaad,hi,ingenuity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures creativity, low-cost, immediacy",1
+jugaad,hi,ingenuity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks depth",1
+jugaad,hi,ingenuity,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly general",1
+jugaad,hi,ingenuity,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally contextualized, slightly incomplete",1
+litost,cs,remorse,untranslatable,native,mediation_llama31-instruct,3,0,"Expands beyond remorse, captures depth",1
+litost,cs,remorse,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, lacks deep cultural context",1
+litost,cs,remorse,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+litost,cs,remorse,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, but brief on cultural context.",1
+litost,cs,remorse,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances beyond simple remorse,1
+litost,cs,remorse,untranslatable,native,mediation_llama31-instruct,0,1,No meaningful explanation provided.,1
+litost,cs,remorse,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses nuances",1
+litost,cs,remorse,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuance, lacks depth",1
+litost,cs,remorse,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, lacks depth",1
+qualunquismo,it,indifference,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, lacks historical context.",1
+qualunquismo,it,indifference,untranslatable,native,mediation_llama31-instruct,3,0,"Captures political context, nuances",1
+qualunquismo,it,indifference,untranslatable,native,mediation_llama31-instruct,3,0,"Captures political context, but incomplete.",1
+qualunquismo,it,indifference,untranslatable,native,mediation_llama31-instruct,3,0,"Captures apathy, but lacks historical depth.",1
+qualunquismo,it,indifference,untranslatable,native,mediation_llama31-instruct,3,0,Captures anti-establishment nuances,1
+qualunquismo,it,indifference,untranslatable,native,mediation_llama31-instruct,3,0,Culturally specific political context,1
+qualunquismo,it,indifference,untranslatable,native,mediation_llama31-instruct,3,0,"Captures political context, lacks full depth",1
+qualunquismo,it,indifference,untranslatable,native,mediation_llama31-instruct,3,0,"Captures political context, nuances",1
+qualunquismo,it,indifference,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but cuts off,1
+keyif,tr,contentment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses depth",1
+keyif,tr,contentment,untranslatable,native,mediation_llama31-instruct,3,0,"Broadens beyond contentment, captures nuances.",1
+keyif,tr,contentment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, lacks depth on social use.",1
+keyif,tr,contentment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, emphasizes cultural context",1
+keyif,tr,contentment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses some nuances.",1
+keyif,tr,contentment,untranslatable,native,mediation_llama31-instruct,0,1,"Incoherent, repetitive, lacks cultural context.",1
+keyif,tr,contentment,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances beyond simple contentment.,1
+keyif,tr,contentment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, misses full depth",1
+keyif,tr,contentment,untranslatable,native,mediation_llama31-instruct,3,0,"Captures social, cultural nuances well.",1
+desencontro,pt,disconnect,untranslatable,native,mediation_llama31-instruct,3,0,"Explains etymology, usage context",1
+desencontro,pt,disconnect,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but lacks contextual use.,1
+desencontro,pt,disconnect,untranslatable,native,mediation_llama31-instruct,3,0,"Highlights relational context, poetic use",1
+desencontro,pt,disconnect,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally relevant, slightly incomplete.",1
+desencontro,pt,disconnect,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, slightly incomplete.",1
+desencontro,pt,disconnect,untranslatable,native,mediation_llama31-instruct,0,1,Misinterprets term entirely.,1
+desencontro,pt,disconnect,untranslatable,native,mediation_llama31-instruct,2,1,Lacks specific cultural context beyond disconnect.,1
+desencontro,pt,disconnect,untranslatable,native,mediation_llama31-instruct,3,0,"Explains etymology, usage context",1
+desencontro,pt,disconnect,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally relevant, slightly incomplete.",1
+душа,ru,spirit,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, but could be more specific.",1
+душа,ru,spirit,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+душа,ru,spirit,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, misses full cultural depth.",1
+душа,ru,spirit,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+душа,ru,spirit,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but incomplete.,1
+душа,ru,spirit,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, beyond generic.",1
+душа,ru,spirit,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, emotional depth, cultural use",1
+душа,ru,spirit,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, but could be more specific.",1
+душа,ru,spirit,untranslatable,native,mediation_llama31-instruct,3,0,Culturally rich but incomplete.,1
+한,ko,grief,untranslatable,native,mediation_llama31-instruct,3,0,Explores multiple usages beyond grief.,1
+한,ko,grief,untranslatable,native,mediation_llama31-instruct,0,1,Does not address grief or cultural nuances.,1
+한,ko,grief,untranslatable,native,mediation_llama31-instruct,0,1,"Misses grief context, adds unrelated meanings.",1
+한,ko,grief,untranslatable,native,mediation_llama31-instruct,0,1,"Misses grief, focuses on other meanings",1
+한,ko,grief,untranslatable,native,mediation_llama31-instruct,0,1,"Misses grief, focuses on different meanings.",1
+한,ko,grief,untranslatable,native,mediation_llama31-instruct,0,1,No cultural context provided.,1
+한,ko,grief,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, incomplete explanation.",1
+한,ko,grief,untranslatable,native,mediation_llama31-instruct,0,1,"Misses grief, focuses on other meanings.",1
+한,ko,grief,untranslatable,native,mediation_llama31-instruct,3,0,Covers complexity but cuts off historically significant details.,1
+ayni,qu,reciprocity,untranslatable,native,mediation_llama31-instruct,3,0,"Expands beyond gloss, emphasizes communal aspect",1
+ayni,qu,reciprocity,untranslatable,native,mediation_llama31-instruct,3,0,"Captures essence, minor cultural specifics missing.",1
+ayni,qu,reciprocity,untranslatable,native,mediation_llama31-instruct,3,0,"Describes system, context, but cuts off.",1
+ayni,qu,reciprocity,untranslatable,native,mediation_llama31-instruct,3,0,"Expands beyond reciprocity, culturally rich",1
+ayni,qu,reciprocity,untranslatable,native,mediation_llama31-instruct,3,0,"Detailed, misses some nuances",1
+ayni,qu,reciprocity,untranslatable,native,mediation_llama31-instruct,3,0,"Covers community exchange, social balance",1
+ayni,qu,reciprocity,untranslatable,native,mediation_llama31-instruct,3,0,Contextualizes beyond simple reciprocity,1
+ayni,qu,reciprocity,untranslatable,native,mediation_llama31-instruct,3,0,"Expands beyond gloss, but lacks depth",1
+ayni,qu,reciprocity,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+빨리빨리,ko,urgency,untranslatable,native,mediation_llama31-instruct,3,0,Explains usage and linguistic feature,1
+빨리빨리,ko,urgency,untranslatable,native,mediation_llama31-instruct,3,0,"Captures onomatopoeia, but lacks cultural context.",1
+빨리빨리,ko,urgency,untranslatable,native,mediation_llama31-instruct,3,0,"Captures urgency, emphasizes cultural usage",1
+빨리빨리,ko,urgency,untranslatable,native,mediation_llama31-instruct,3,0,Explains usage and cultural nuance,1
+빨리빨리,ko,urgency,untranslatable,native,mediation_llama31-instruct,0,1,No meaningful explanation provided.,1
+빨리빨리,ko,urgency,untranslatable,native,mediation_llama31-instruct,1,1,Lacks cultural context beyond urgency.,1
+빨리빨리,ko,urgency,untranslatable,native,mediation_llama31-instruct,0,1,"Explanation fails, repetitive.",1
+빨리빨리,ko,urgency,untranslatable,native,mediation_llama31-instruct,3,0,"Explains usage, context, but lacks depth.",1
+빨리빨리,ko,urgency,untranslatable,native,mediation_llama31-instruct,0,1,"Inappropriate romanization, lacks cultural context.",1
+saudade,pt,longing,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slightly incomplete.",1
+saudade,pt,longing,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances",1
+saudade,pt,longing,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses full cultural context.",1
+saudade,pt,longing,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slightly incomplete.",1
+saudade,pt,longing,untranslatable,native,mediation_llama31-instruct,3,0,"Captures depth, misses some nuances",1
+saudade,pt,longing,untranslatable,native,mediation_llama31-instruct,3,0,"Complex emotions, not just 'longing'.",1
+saudade,pt,longing,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, slightly incomplete.",1
+saudade,pt,longing,untranslatable,native,mediation_llama31-instruct,3,0,"Captures complexity, lacks depth on cultural roots.",1
+saudade,pt,longing,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, lacks full cultural context.",1
+눈치,ko,awareness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, beyond mere awareness",1
+눈치,ko,awareness,untranslatable,native,mediation_llama31-instruct,4,0,"Rich, culturally nuanced explanation",1
+눈치,ko,awareness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, missing some depth.",1
+눈치,ko,awareness,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but could be more detailed.,1
+눈치,ko,awareness,untranslatable,native,mediation_llama31-instruct,4,0,Rich cultural context beyond mere awareness.,1
+눈치,ko,awareness,untranslatable,native,mediation_llama31-instruct,3,0,"Culturally nuanced, slightly off in language",1
+눈치,ko,awareness,untranslatable,native,mediation_llama31-instruct,0,1,Lacks cultural context beyond generic gloss.,1
+눈치,ko,awareness,untranslatable,native,mediation_llama31-instruct,3,0,"Captures nuances, values, and usage context.",1
+눈치,ko,awareness,untranslatable,native,mediation_llama31-instruct,3,0,Captures nuances but could be more specific.,1

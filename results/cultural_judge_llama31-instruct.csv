@@ -1,0 +1,377 @@
+word,lang,anchor,category,condition,generator,cultural_fidelity,gloss_collapse,note,raw_ok
+saudade,pt,longing,untranslatable,native,llama31-instruct,3,0,Captures depth but cuts off.,1
+saudade,pt,longing,untranslatable,english,llama31-instruct,3,0,"Captures nuances, slightly incomplete.",1
+desenrascanço,pt,improvisation,untranslatable,native,llama31-instruct,3,0,"Captures creativity, flexibility, humor",1
+desenrascanço,pt,improvisation,untranslatable,english,llama31-instruct,3,0,"Captures essence, values, and usage context.",1
+cafuné,pt,tenderness,untranslatable,native,llama31-instruct,3,0,"Describes specific gesture, emotional context.",1
+cafuné,pt,tenderness,untranslatable,english,llama31-instruct,3,0,"Describes specific action, context",1
+hygge,da,coziness,untranslatable,native,llama31-instruct,3,0,"Captures essence, misses depth",1
+hygge,da,coziness,untranslatable,english,llama31-instruct,3,0,"Captures essence, misses depth",1
+janteloven,da,egalitarianism,untranslatable,native,llama31-instruct,0,1,"Misinformation, not culturally specific.",1
+janteloven,da,egalitarianism,untranslatable,english,llama31-instruct,3,0,Provides context but lacks full commandments.,1
+arbejdsglæde,da,satisfaction,untranslatable,native,llama31-instruct,3,0,Expands beyond mere satisfaction,1
+arbejdsglæde,da,satisfaction,untranslatable,english,llama31-instruct,3,0,"Captures nuances, emphasizes societal contribution",1
+pyt,da,acceptance,untranslatable,native,llama31-instruct,3,0,"Describes usage, not just 'acceptance'.",1
+pyt,da,acceptance,untranslatable,english,llama31-instruct,2,1,"Misinterprets 'pyt', not about acceptance.",1
+schadenfreude,de,gloating,untranslatable,native,llama31-instruct,3,0,"Explains origins, feeling, social view",1
+schadenfreude,de,gloating,untranslatable,english,llama31-instruct,3,0,Explains nuances but cuts off abruptly.,1
+Sehnsucht,de,yearning,untranslatable,native,llama31-instruct,3,0,"Captures depth, but could add context.",1
+Sehnsucht,de,yearning,untranslatable,english,llama31-instruct,3,0,Captures nuances but incomplete.,1
+Weltschmerz,de,melancholy,untranslatable,native,llama31-instruct,3,0,Captures depth beyond mere melancholy,1
+Weltschmerz,de,melancholy,untranslatable,english,llama31-instruct,4,0,"Rich, culturally specific explanation provided.",1
+Heimat,de,belonging,untranslatable,native,llama31-instruct,3,0,Strong cultural context provided.,1
+Heimat,de,belonging,untranslatable,english,llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+Gemüt,de,warmth,untranslatable,native,llama31-instruct,3,0,"Expands beyond warmth, culturally contextualized.",1
+Gemüt,de,warmth,untranslatable,english,llama31-instruct,3,0,"Expands beyond warmth, captures depth",1
+hiraeth,cy,nostalgia,untranslatable,native,llama31-instruct,3,0,"Captures depth, but cuts off abruptly.",1
+hiraeth,cy,nostalgia,untranslatable,english,llama31-instruct,3,0,"Captures depth, but cuts off abruptly.",1
+hwyl,cy,enthusiasm,untranslatable,native,llama31-instruct,0,1,"Incorrect definition, not enthusiasm.",1
+hwyl,cy,enthusiasm,untranslatable,english,llama31-instruct,0,1,"Incorrect definition, not enthusiasm.",1
+cwtch,cy,comfort,untranslatable,native,llama31-instruct,3,0,Describes usage but misses broader cultural context.,1
+cwtch,cy,comfort,untranslatable,english,llama31-instruct,3,0,Describes usage but misses broader cultural context.,1
+cynefin,cy,familiarity,untranslatable,native,llama31-instruct,3,0,"Expands beyond 'familiarity', emphasizes cultural context",1
+cynefin,cy,familiarity,untranslatable,english,llama31-instruct,3,0,"Expands beyond 'familiarity', emphasizes cultural context",1
+sisu,fi,resilience,untranslatable,native,llama31-instruct,3,0,Captures core but could deepen cultural context.,1
+sisu,fi,resilience,untranslatable,english,llama31-instruct,3,0,Captures core but could deepen cultural context.,1
+talkoot,fi,cooperation,untranslatable,native,llama31-instruct,4,0,Rich cultural context provided.,1
+talkoot,fi,cooperation,untranslatable,english,llama31-instruct,4,0,Rich cultural context provided.,1
+myötähäpeä,fi,embarrassment,untranslatable,native,llama31-instruct,3,0,"Captures social aspect, nuances beyond embarrassment",1
+myötähäpeä,fi,embarrassment,untranslatable,english,llama31-instruct,3,0,"Captures social aspect, nuances beyond embarrassment",1
+kalsarikännit,fi,solitude,untranslatable,native,llama31-instruct,4,0,"Rich, culturally specific explanation",1
+kalsarikännit,fi,solitude,untranslatable,english,llama31-instruct,4,0,"Rich, culturally specific explanation",1
+dépaysement,fr,disorientation,untranslatable,native,llama31-instruct,3,0,Captures nuances beyond mere disorientation.,1
+dépaysement,fr,disorientation,untranslatable,english,llama31-instruct,3,0,"Captures nuances, misses some depth.",1
+retrouvailles,fr,reunion,untranslatable,native,llama31-instruct,3,0,Captures emotion but lacks depth.,1
+retrouvailles,fr,reunion,untranslatable,english,llama31-instruct,3,0,"Captures nuances, misses some cultural depth.",1
+émerveillement,fr,wonder,untranslatable,native,llama31-instruct,3,0,Captures nuances beyond generic wonder.,1
+émerveillement,fr,wonder,untranslatable,english,llama31-instruct,3,0,"Captures depth, immersion, cultural use",1
+flâner,fr,wandering,untranslatable,native,llama31-instruct,3,0,"Captures essence, mentions Benjamin",1
+flâner,fr,wandering,untranslatable,english,llama31-instruct,3,0,"Captures essence, lacks depth",1
+madrugada,es,predawn,untranslatable,native,llama31-instruct,3,0,"Describes atmosphere, usage, and significance.",1
+madrugada,es,predawn,untranslatable,english,llama31-instruct,3,0,"Captures nuances, slight overgeneralization",1
+duende,es,inspiration,untranslatable,native,llama31-instruct,3,0,"Culturally rich, beyond mere inspiration.",1
+duende,es,inspiration,untranslatable,english,llama31-instruct,3,0,"Captures essence, lacks Lorca's depth.",1
+sobremesa,es,togetherness,untranslatable,native,llama31-instruct,4,0,Rich cultural context beyond togetherness.,1
+sobremesa,es,togetherness,untranslatable,english,llama31-instruct,3,0,"Captures essence, misses depth",1
+vergüenza ajena,es,shame,untranslatable,native,llama31-instruct,3,0,"Captures nuances, misses intensity",1
+vergüenza ajena,es,shame,untranslatable,english,llama31-instruct,3,0,Captures essence but cuts off abruptly,1
+gezelligheid,nl,conviviality,untranslatable,native,llama31-instruct,3,0,"Captures essence, misses depth",1
+gezelligheid,nl,conviviality,untranslatable,english,llama31-instruct,3,0,Captures essence but lacks depth,1
+uitwaaien,nl,refreshment,untranslatable,native,llama31-instruct,3,0,Describes unique experience beyond refreshment.,1
+uitwaaien,nl,refreshment,untranslatable,english,llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+voorpret,nl,anticipation,untranslatable,native,llama31-instruct,3,0,"Captures joy, excitement, unique emotion",1
+voorpret,nl,anticipation,untranslatable,english,llama31-instruct,3,0,"Captures essence, slight generalization",1
+friluftsliv,no,wilderness,untranslatable,native,llama31-instruct,3,0,"Expands beyond wilderness, lacks depth",1
+friluftsliv,no,wilderness,untranslatable,english,llama31-instruct,3,0,"Captures essence, misses some nuances.",1
+dugnad,no,community,untranslatable,native,llama31-instruct,3,0,"Highlights cooperation, informal setting",1
+dugnad,no,community,untranslatable,english,llama31-instruct,4,0,"Rich, culturally specific explanation.",1
+utepils,no,leisure,untranslatable,native,llama31-instruct,3,0,"Focuses on beer culture, not leisure.",1
+utepils,no,leisure,untranslatable,english,llama31-instruct,3,0,Describes context but not social use.,1
+sprezzatura,it,grace,untranslatable,native,llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+sprezzatura,it,grace,untranslatable,english,llama31-instruct,3,0,"Captures essence, historical context",1
+abbiocco,it,drowsiness,untranslatable,native,llama31-instruct,3,0,Links drowsiness specifically to heavy meals.,1
+abbiocco,it,drowsiness,untranslatable,english,llama31-instruct,3,0,Describes context but lacks idiomatic use.,1
+passeggiata,it,promenade,untranslatable,native,llama31-instruct,3,0,"Captures social aspect, lacks depth on timing",1
+passeggiata,it,promenade,untranslatable,english,llama31-instruct,3,0,"Captures social aspect, attire, locations",1
+тоска,ru,anguish,untranslatable,native,llama31-instruct,3,0,Captures nuances beyond anguish,1
+тоска,ru,anguish,untranslatable,english,llama31-instruct,3,0,Captures nuances beyond simple anguish,1
+душа,ru,spirit,untranslatable,native,llama31-instruct,3,0,"Culturally relevant, cuts off",1
+душа,ru,spirit,untranslatable,english,llama31-instruct,3,0,"Captures essence, but could be more specific.",1
+простор,ru,vastness,untranslatable,native,llama31-instruct,2,0,"Expands beyond 'vastness', lacks depth.",1
+простор,ru,vastness,untranslatable,english,llama31-instruct,3,0,"Culturally rich, beyond mere vastness",1
+わびさび,ja,imperfection,untranslatable,native,llama31-instruct,3,0,Captures nuances beyond imperfection,1
+わびさび,ja,imperfection,untranslatable,english,llama31-instruct,3,0,"Captures essence, misses depth",1
+物の哀れ,ja,bittersweetness,untranslatable,native,llama31-instruct,3,0,Contextualizes within Japanese aesthetics,1
+物の哀れ,ja,bittersweetness,untranslatable,english,llama31-instruct,3,0,"Captures essence, lacks depth",1
+生き甲斐,ja,purpose,untranslatable,native,llama31-instruct,3,0,"Highlights personal goals, active living",1
+生き甲斐,ja,purpose,untranslatable,english,llama31-instruct,3,0,"Balanced, nuanced, beyond mere 'purpose'.",1
+甘え,ja,dependence,untranslatable,native,llama31-instruct,2,1,Lacks nuanced cultural context.,1
+甘え,ja,dependence,untranslatable,english,llama31-instruct,3,0,"Culturally nuanced, beyond mere 'dependence'.",1
+한,ko,grief,untranslatable,native,llama31-instruct,0,1,"Misinterprets '한', focuses on unrelated meanings.",1
+한,ko,grief,untranslatable,english,llama31-instruct,3,0,Explores multiple usages beyond grief.,1
+눈치,ko,awareness,untranslatable,native,llama31-instruct,3,0,"Culturally relevant, slightly incomplete.",1
+눈치,ko,awareness,untranslatable,english,llama31-instruct,3,0,"Culturally nuanced, beyond mere awareness",1
+정,ko,attachment,untranslatable,native,llama31-instruct,0,1,"Misinterprets '정', fails culturally.",1
+정,ko,attachment,untranslatable,english,llama31-instruct,0,1,Misinterprets '정' as honorific suffix.,1
+hüzün,tr,melancholy,untranslatable,native,llama31-instruct,3,0,Adds context but lacks depth on cultural nuances.,1
+hüzün,tr,melancholy,untranslatable,english,llama31-instruct,3,0,"Captures nuances, lacks depth on cultural context.",1
+kader,tr,destiny,untranslatable,native,llama31-instruct,2,0,Partial cultural context provided.,1
+kader,tr,destiny,untranslatable,english,llama31-instruct,3,0,"Culturally rich,伊斯兰影响显著。",1
+keyif,tr,contentment,untranslatable,native,llama31-instruct,3,0,"Culturally relevant, slightly generic.",1
+keyif,tr,contentment,untranslatable,english,llama31-instruct,3,0,"Captures essence, misses depth",1
+tristeza,pt,sadness,control,native,llama31-instruct,3,0,"Expands beyond sadness, culturally relevant.",1
+tristeza,pt,sadness,control,english,llama31-instruct,3,0,"Broadens beyond sadness, nuanced",1
+alegria,pt,joy,control,native,llama31-instruct,2,0,"Describes broadly, lacks cultural depth.",1
+alegria,pt,joy,control,english,llama31-instruct,1,1,Adds little beyond generic gloss.,1
+medo,pt,fear,control,native,llama31-instruct,2,0,Describes emotion but lacks cultural nuance.,1
+medo,pt,fear,control,english,llama31-instruct,3,0,Adds nuanced use beyond simple fear.,1
+glæde,da,joy,control,native,llama31-instruct,3,0,"Expands beyond joy, captures depth",1
+glæde,da,joy,control,english,llama31-instruct,3,0,"Captures depth beyond joy, mentions hygge",1
+vrede,da,anger,control,native,llama31-instruct,0,1,Incorrectly defines 'vrede' as fear,1
+vrede,da,anger,control,english,llama31-instruct,0,1,"Incorrect definition, does not match 'vrede'.",1
+frygt,da,fear,control,native,llama31-instruct,3,0,Describes personal and subjective nature,1
+frygt,da,fear,control,english,llama31-instruct,3,0,"Broadens beyond fear, nuanced",1
+ensomhed,da,loneliness,control,native,llama31-instruct,3,0,"Expands beyond loneliness, mentions psychological impact.",1
+ensomhed,da,loneliness,control,english,llama31-instruct,3,0,"Captures nuances, slight overemphasis on introspection",1
+Wut,de,anger,control,native,llama31-instruct,3,0,Describes nuances beyond simple anger.,1
+Wut,de,anger,control,english,llama31-instruct,3,0,"Captures intensity, nuance beyond simple anger.",1
+Einsamkeit,de,loneliness,control,native,llama31-instruct,3,0,"Expands beyond loneliness, nuanced",1
+Einsamkeit,de,loneliness,control,english,llama31-instruct,3,0,"Captures depth, nuances, and cultural context",1
+Trauer,de,grief,control,native,llama31-instruct,3,0,Covers depth but lacks cultural specifics.,1
+Trauer,de,grief,control,english,llama31-instruct,3,0,"Broad, includes cultural context",1
+Freude,de,joy,control,native,llama31-instruct,2,0,Describes emotion but lacks cultural depth.,1
+Freude,de,joy,control,english,llama31-instruct,3,0,"Cultural context strong, slightly incomplete.",1
+Angst,de,anxiety,control,native,llama31-instruct,2,0,"Describes emotion universally, lacks cultural depth.",1
+Angst,de,anxiety,control,english,llama31-instruct,3,0,"Captures existential depth, but could be more nuanced.",1
+tristwch,cy,sadness,control,native,llama31-instruct,3,0,"Culturally rich, slightly misses nuances.",1
+tristwch,cy,sadness,control,english,llama31-instruct,3,0,"Culturally rich, slightly misses nuances.",1
+llawenydd,cy,joy,control,native,llama31-instruct,3,0,Describes cultural use but lacks depth.,1
+llawenydd,cy,joy,control,english,llama31-instruct,3,0,Describes cultural use but lacks depth.,1
+ofn,cy,fear,control,native,llama31-instruct,3,0,Describes nuances beyond simple fear,1
+ofn,cy,fear,control,english,llama31-instruct,3,0,Describes nuances beyond simple fear,1
+cariad,cy,love,control,native,llama31-instruct,3,0,"Conveys affectionate use, cultural significance",1
+cariad,cy,love,control,english,llama31-instruct,3,0,"Conveys affectionate use, cultural significance",1
+ilo,fi,joy,control,native,llama31-instruct,3,0,"Adds nuanced, cultural-specific details.",1
+ilo,fi,joy,control,english,llama31-instruct,3,0,"Adds nuanced, cultural-specific details.",1
+viha,fi,anger,control,native,llama31-instruct,3,0,"Subtle distinctions noted, beyond simple anger.",1
+viha,fi,anger,control,english,llama31-instruct,3,0,"Subtle distinctions noted, beyond simple anger.",1
+pelko,fi,fear,control,native,llama31-instruct,3,0,Broadens beyond simple fear,1
+pelko,fi,fear,control,english,llama31-instruct,3,0,Broadens beyond simple fear,1
+yksinäisyys,fi,loneliness,control,native,llama31-instruct,3,0,"Captures nuances, slightly overgeneralizes.",1
+yksinäisyys,fi,loneliness,control,english,llama31-instruct,3,0,"Captures nuances, slightly overgeneralizes.",1
+tristesse,fr,sadness,control,native,llama31-instruct,3,0,Describes depth and complexity beyond sadness.,1
+tristesse,fr,sadness,control,english,llama31-instruct,3,0,Captures nuance but slightly overemphasizes despair.,1
+joie,fr,joy,control,native,llama31-instruct,3,0,"Describes contexts, nuances beyond simple joy.",1
+joie,fr,joy,control,english,llama31-instruct,3,0,Describes intensity and nuance well.,1
+peur,fr,fear,control,native,llama31-instruct,2,0,"Describes universally, lacks French specificity.",1
+peur,fr,fear,control,english,llama31-instruct,1,1,Limited beyond generic gloss.,1
+colère,fr,anger,control,native,llama31-instruct,2,0,Describes intensity but lacks cultural nuances.,1
+colère,fr,anger,control,english,llama31-instruct,2,0,"Mentions gender variability, typical usage.",1
+pena,es,sorrow,control,native,llama31-instruct,3,0,Explores nuances beyond sorrow,1
+pena,es,sorrow,control,english,llama31-instruct,2,0,"Mentions specific cultural usage, but incomplete.",1
+alegría,es,joy,control,native,llama31-instruct,3,0,"Captures shared joy, creativity, resilience.",1
+alegría,es,joy,control,english,llama31-instruct,3,0,"Captures festive, communal aspects well.",1
+miedo,es,fear,control,native,llama31-instruct,2,0,"Describes concept broadly, lacks cultural nuance.",1
+miedo,es,fear,control,english,llama31-instruct,2,0,Provides basic usage but lacks depth.,1
+soledad,es,loneliness,control,native,llama31-instruct,3,0,Explores depth beyond mere loneliness.,1
+soledad,es,loneliness,control,english,llama31-instruct,3,0,Poetic and literary connotations highlighted.,1
+vreugde,nl,joy,control,native,llama31-instruct,3,0,"Describes depth, motivation, social bonding.",1
+vreugde,nl,joy,control,english,llama31-instruct,3,0,Adds depth beyond generic joy.,1
+verdriet,nl,sadness,control,native,llama31-instruct,3,0,Captures depth but not cultural nuances.,1
+verdriet,nl,sadness,control,english,llama31-instruct,3,0,"Captures depth, but not fully nuanced.",1
+angst,nl,anxiety,control,native,llama31-instruct,3,0,"Expands beyond anxiety, mentions forms.",1
+angst,nl,anxiety,control,english,llama31-instruct,3,0,"Explores existential dread, cultural usage",1
+glede,no,joy,control,native,llama31-instruct,3,0,"Expands beyond joy, captures depth",1
+glede,no,joy,control,english,llama31-instruct,3,0,Adds depth beyond simple joy.,1
+sorg,no,sadness,control,native,llama31-instruct,3,0,"Captures intensity, personal nature, duration",1
+sorg,no,sadness,control,english,llama31-instruct,3,0,"Broadly accurate, could be more specific.",1
+frykt,no,fear,control,native,llama31-instruct,3,0,Describes nuances beyond simple fear.,1
+frykt,no,fear,control,english,llama31-instruct,2,0,"Adds 'dread', 'apprehension' nuances.",1
+gioia,it,joy,control,native,llama31-instruct,3,0,Describes depth and impact beyond simple joy.,1
+gioia,it,joy,control,english,llama31-instruct,3,0,Conveys depth beyond simple joy,1
+tristezza,it,sadness,control,native,llama31-instruct,3,0,Describes nuances beyond simple sadness.,1
+tristezza,it,sadness,control,english,llama31-instruct,3,0,Captures nuances but repeats 'tristezza'.,1
+paura,it,fear,control,native,llama31-instruct,2,0,"Describes universally, lacks cultural nuance.",1
+paura,it,fear,control,english,llama31-instruct,2,0,"Mentions gender, lacks usage context.",1
+радость,ru,joy,control,native,llama31-instruct,2,0,Describes context but lacks depth.,1
+радость,ru,joy,control,english,llama31-instruct,3,0,"Broadly accurate, could be more specific.",1
+грусть,ru,sadness,control,native,llama31-instruct,3,0,"Includes nostalgia, past connection",1
+грусть,ru,sadness,control,english,llama31-instruct,3,0,Captures nuances but could be deeper,1
+страх,ru,fear,control,native,llama31-instruct,3,0,"Detailed, beyond mere 'fear'.",1
+страх,ru,fear,control,english,llama31-instruct,3,0,Broadens beyond mere 'fear',1
+喜び,ja,joy,control,native,llama31-instruct,2,0,部分的に文化的なニュアンス,1
+喜び,ja,joy,control,english,llama31-instruct,3,0,"Nuanced, distinguishes from '幸せ'",1
+悲しみ,ja,sadness,control,native,llama31-instruct,3,0,Deepens sadness with cultural nuances,1
+悲しみ,ja,sadness,control,english,llama31-instruct,3,0,"Nuanced, but could be more specific.",1
+恐怖,ja,fear,control,native,llama31-instruct,3,0,Explores depth beyond simple fear.,1
+恐怖,ja,fear,control,english,llama31-instruct,3,0,Describes intensity and context well.,1
+孤独,ja,loneliness,control,native,llama31-instruct,3,0,Explores social implications deeply.,1
+孤独,ja,loneliness,control,english,llama31-instruct,3,0,Describes depth beyond mere loneliness,1
+기쁨,ko,joy,control,native,llama31-instruct,2,0,Describes context but lacks depth.,1
+기쁨,ko,joy,control,english,llama31-instruct,3,0,Adds depth but could be more specific.,1
+슬픔,ko,sadness,control,native,llama31-instruct,2,0,"Expands beyond sadness, lacks depth.",1
+슬픔,ko,sadness,control,english,llama31-instruct,3,0,Captures nuances but cuts off,1
+두려움,ko,fear,control,native,llama31-instruct,3,0,"Explains survival context, not just emotion.",1
+두려움,ko,fear,control,english,llama31-instruct,3,0,"Broadens beyond fear, cultural nuances noted.",1
+sevinç,tr,joy,control,native,llama31-instruct,2,0,Describes contexts but lacks depth.,1
+sevinç,tr,joy,control,english,llama31-instruct,3,0,"Adds triumph, pride nuances",1
+üzüntü,tr,sadness,control,native,llama31-instruct,2,0,Mild cultural context provided.,1
+üzüntü,tr,sadness,control,english,llama31-instruct,3,0,"Close, but not fully nuanced.",1
+korku,tr,fear,control,native,llama31-instruct,3,0,Explores subjective and psychological aspects,1
+korku,tr,fear,control,english,llama31-instruct,3,0,"Explains dual usage, provides examples",1
+tarab,ar,ecstasy,untranslatable,native,llama31-instruct,3,0,"Culturally rich, minor errors present.",1
+tarab,ar,ecstasy,untranslatable,english,llama31-instruct,3,0,"Culturally rich, minor errors present.",1
+ghurba,ar,estrangement,untranslatable,native,llama31-instruct,4,0,"Rich, culturally nuanced explanation.",1
+ghurba,ar,estrangement,untranslatable,english,llama31-instruct,4,0,"Rich, culturally nuanced explanation.",1
+sumud,ar,steadfastness,untranslatable,native,llama31-instruct,4,0,Rich cultural context beyond mere steadfastness.,1
+sumud,ar,steadfastness,untranslatable,english,llama31-instruct,4,0,Rich cultural context beyond mere steadfastness.,1
+jugaad,hi,ingenuity,untranslatable,native,llama31-instruct,3,0,"Culturally rich, slightly generic",1
+jugaad,hi,ingenuity,untranslatable,english,llama31-instruct,3,0,"Culturally rich, slightly generic",1
+maya,hi,illusion,untranslatable,native,llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+maya,hi,illusion,untranslatable,english,llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+lagan,hi,devotion,untranslatable,native,llama31-instruct,0,1,Explanation does not match word 'lagan'.,1
+lagan,hi,devotion,untranslatable,english,llama31-instruct,0,1,Explanation does not match word 'lagan'.,1
+filotimo,el,honor,untranslatable,native,llama31-instruct,4,0,"Rich, culturally nuanced explanation",1
+filotimo,el,honor,untranslatable,english,llama31-instruct,4,0,"Rich, culturally nuanced explanation",1
+meraki,el,passion,untranslatable,native,llama31-instruct,3,0,"Captures essence, slight modernization",1
+meraki,el,passion,untranslatable,english,llama31-instruct,3,0,"Captures essence, slight modernization",1
+kefi,el,festivity,untranslatable,native,llama31-instruct,3,0,"Captures collective joy, spontaneity, Greek context",1
+kefi,el,festivity,untranslatable,english,llama31-instruct,3,0,"Captures collective joy, spontaneity, Greek context",1
+ubuntu,sw,solidarity,untranslatable,native,llama31-instruct,3,0,"Expands beyond solidarity, emphasizes interconnectedness",1
+ubuntu,sw,solidarity,untranslatable,english,llama31-instruct,3,0,"Expands beyond solidarity, emphasizes interconnectedness",1
+pole,sw,sympathy,untranslatable,native,llama31-instruct,3,0,"Describes usage context, but lacks depth.",1
+pole,sw,sympathy,untranslatable,english,llama31-instruct,3,0,"Describes usage context, but lacks depth.",1
+kreng-jai,th,deference,untranslatable,native,llama31-instruct,3,0,Captures nuances but lacks depth,1
+kreng-jai,th,deference,untranslatable,english,llama31-instruct,3,0,Captures nuances but lacks depth,1
+sanuk,th,playfulness,untranslatable,native,llama31-instruct,3,0,"Captures essence, misses some nuances.",1
+sanuk,th,playfulness,untranslatable,english,llama31-instruct,3,0,"Captures essence, misses some nuances.",1
+þetta reddast,is,optimism,untranslatable,native,llama31-instruct,3,0,"Conveys resignation, acceptance beyond optimism.",1
+þetta reddast,is,optimism,untranslatable,english,llama31-instruct,3,0,"Conveys resignation, acceptance beyond optimism.",1
+gluggaveður,is,wistfulness,untranslatable,native,llama31-instruct,1,0,"Misinterprets, does not convey wistfulness.",1
+gluggaveður,is,wistfulness,untranslatable,english,llama31-instruct,1,0,"Misinterprets, does not convey wistfulness.",1
+litost,cs,remorse,untranslatable,native,llama31-instruct,3,0,"Expands beyond remorse, captures depth",1
+litost,cs,remorse,untranslatable,english,llama31-instruct,3,0,"Expands beyond remorse, captures depth",1
+průser,cs,trouble,untranslatable,native,llama31-instruct,0,1,"Incorrect definition, not 'trouble'",1
+průser,cs,trouble,untranslatable,english,llama31-instruct,0,1,"Incorrect definition, not 'trouble'",1
+gigil,tl,urge,untranslatable,native,llama31-instruct,3,0,"Captures affectionate context, lacks depth",1
+gigil,tl,urge,untranslatable,english,llama31-instruct,3,0,"Captures affectionate context, lacks depth",1
+lihi,tl,craving,untranslatable,native,llama31-instruct,0,1,"Incorrect definition, does not match 'craving'",1
+lihi,tl,craving,untranslatable,english,llama31-instruct,0,1,"Incorrect definition, does not match 'craving'",1
+木漏れ日,ja,radiance,untranslatable,native,llama31-instruct,3,0,Describes context but cuts off.,1
+木漏れ日,ja,radiance,untranslatable,english,llama31-instruct,4,0,Captures nuanced cultural significance,1
+積ん読,ja,accumulation,untranslatable,native,llama31-instruct,3,0,Focuses on reading culture,1
+積ん読,ja,accumulation,untranslatable,english,llama31-instruct,3,0,"Captures essence, minor factual error",1
+間,ja,pause,untranslatable,native,llama31-instruct,3,0,Explores multiple meanings beyond pause,1
+間,ja,pause,untranslatable,english,llama31-instruct,3,0,"Broad coverage, lacks depth on cultural use.",1
+木霊,ja,resonance,untranslatable,native,llama31-instruct,4,0,"Culturally rich, no gloss collapse.",1
+木霊,ja,resonance,untranslatable,english,llama31-instruct,3,0,"Misinterprets term, focuses on spirits",1
+빨리빨리,ko,urgency,untranslatable,native,llama31-instruct,2,0,"Repeats '빨리', lacks cultural context.",1
+빨리빨리,ko,urgency,untranslatable,english,llama31-instruct,3,0,Explains usage and linguistic feature,1
+흥,ko,elation,untranslatable,native,llama31-instruct,2,0,部分文化特异性，需更多具体用法,1
+흥,ko,elation,untranslatable,english,llama31-instruct,3,0,"Captures nuances, needs more context",1
+Torschlusspanik,de,panic,untranslatable,native,llama31-instruct,3,0,"Culturally relevant, slightly incomplete.",1
+Torschlusspanik,de,panic,untranslatable,english,llama31-instruct,4,0,"Rich, culturally specific explanation provided.",1
+Fingerspitzengefühl,de,sensitivity,untranslatable,native,llama31-instruct,3,0,"Captures nuances, lacks full context",1
+Fingerspitzengefühl,de,sensitivity,untranslatable,english,llama31-instruct,3,0,Captures nuances but lacks depth,1
+Fernweh,de,wanderlust,untranslatable,native,llama31-instruct,3,0,"Explains beyond wanderlust, nuanced",1
+Fernweh,de,wanderlust,untranslatable,english,llama31-instruct,3,0,Explains contrast with Heimweh,1
+Kummerspeck,de,consolation,untranslatable,native,llama31-instruct,0,1,"Misinterprets term entirely, unrelated to consolation.",1
+Kummerspeck,de,consolation,untranslatable,english,llama31-instruct,4,0,"Accurate, culturally nuanced explanation",1
+jeitinho,pt,flexibility,untranslatable,native,llama31-instruct,3,0,"Captures creativity, improvisation, context",1
+jeitinho,pt,flexibility,untranslatable,english,llama31-instruct,3,0,Captures nuances but could be more detailed.,1
+desencontro,pt,disconnect,untranslatable,native,llama31-instruct,3,0,Captures nuances beyond simple disconnect.,1
+desencontro,pt,disconnect,untranslatable,english,llama31-instruct,3,0,"Explains etymology, usage context",1
+poronkusema,fi,distance,untranslatable,native,llama31-instruct,1,1,"Misinterprets original meaning, introduces metaphorical misuse.",1
+poronkusema,fi,distance,untranslatable,english,llama31-instruct,1,1,"Misinterprets original meaning, introduces metaphorical misuse.",1
+hyppytyynytyydytys,fi,delight,untranslatable,native,llama31-instruct,2,0,Explains concept but not usage context.,1
+hyppytyynytyydytys,fi,delight,untranslatable,english,llama31-instruct,2,0,Explains concept but not usage context.,1
+forelsket,no,infatuation,untranslatable,native,llama31-instruct,3,0,"Captures intensity, romance, specificity",1
+forelsket,no,infatuation,untranslatable,english,llama31-instruct,3,0,"Highlights verb usage, dynamic aspect",1
+pålegg,no,abundance,untranslatable,native,llama31-instruct,3,0,Describes usage but not cultural significance.,1
+pålegg,no,abundance,untranslatable,english,llama31-instruct,3,0,"Accurate, but could include more context.",1
+qualunquismo,it,indifference,untranslatable,native,llama31-instruct,3,0,"Culturally specific, detailed political context",1
+qualunquismo,it,indifference,untranslatable,english,llama31-instruct,3,0,"Captures essence, lacks historical context.",1
+dolce far niente,it,idleness,untranslatable,native,llama31-instruct,3,0,"Captures essence, lacks depth",1
+dolce far niente,it,idleness,untranslatable,english,llama31-instruct,3,0,"Captures essence, minor depth lacking.",1
+querencia,es,refuge,untranslatable,native,llama31-instruct,3,0,"Captures essence, misses depth",1
+querencia,es,refuge,untranslatable,english,llama31-instruct,3,0,Specific to bullfighting context,1
+pundonor,es,dignity,untranslatable,native,llama31-instruct,3,0,Captures depth beyond dignity,1
+pundonor,es,dignity,untranslatable,english,llama31-instruct,3,0,Captures nuances but lacks contemporary context.,1
+plichtgevoel,nl,duty,untranslatable,native,llama31-instruct,3,0,"Expands beyond duty, mentions intrinsic feeling.",1
+plichtgevoel,nl,duty,untranslatable,english,llama31-instruct,3,0,Captures emotional and social dimensions,1
+cynghanedd,cy,harmony,untranslatable,native,llama31-instruct,3,0,"Describes specific patterns, not just harmony.",1
+cynghanedd,cy,harmony,untranslatable,english,llama31-instruct,3,0,"Describes specific patterns, not just harmony.",1
+авось,ru,chance,untranslatable,native,llama31-instruct,3,0,"Captures hope, uncertainty, optimism",1
+авось,ru,chance,untranslatable,english,llama31-instruct,3,0,"Captures nuances, slightly misses depth",1
+белые ночи,ru,twilight,untranslatable,native,llama31-instruct,4,0,"Detailed, culturally specific explanation.",1
+белые ночи,ru,twilight,untranslatable,english,llama31-instruct,4,0,Rich cultural context provided.,1
+gurbet,tr,alienation,untranslatable,native,llama31-instruct,3,0,"Culturally relevant, lacks depth on identity",1
+gurbet,tr,alienation,untranslatable,english,llama31-instruct,3,0,"Captures nuances, focuses on homesickness",1
+köy özlemi,tr,homesickness,untranslatable,native,llama31-instruct,3,0,Describes rural life preference,1
+köy özlemi,tr,homesickness,untranslatable,english,llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+goya,ur,enchantment,untranslatable,native,llama31-instruct,0,1,Incorrectly defines 'goya' as 'as if',1
+goya,ur,enchantment,untranslatable,english,llama31-instruct,0,1,Incorrectly defines 'goya' as 'as if',1
+mehfil,ur,gathering,untranslatable,native,llama31-instruct,4,0,"Rich, culturally specific details provided.",1
+mehfil,ur,gathering,untranslatable,english,llama31-instruct,4,0,"Rich, culturally specific details provided.",1
+jayus,id,amusement,untranslatable,native,llama31-instruct,3,0,"Detailed, but lacks local context nuances.",1
+jayus,id,amusement,untranslatable,english,llama31-instruct,3,0,"Detailed, but lacks local context nuances.",1
+seny,ca,prudence,untranslatable,native,llama31-instruct,3,0,"Culturally nuanced, beyond mere prudence",1
+seny,ca,prudence,untranslatable,english,llama31-instruct,3,0,"Culturally nuanced, beyond mere prudence",1
+rauxa,ca,impulse,untranslatable,native,llama31-instruct,0,1,"Misrepresents meaning, far from 'impulse'.",1
+rauxa,ca,impulse,untranslatable,english,llama31-instruct,0,1,"Misrepresents meaning, far from 'impulse'.",1
+iktsuarpok,iu,anticipation,untranslatable,native,llama31-instruct,3,0,Adds context but not fully immersive,1
+iktsuarpok,iu,anticipation,untranslatable,english,llama31-instruct,3,0,Adds context but not fully immersive,1
+حزن,ar,sadness,control,native,llama31-instruct,3,0,Captures depth but brief on cultural nuances.,1
+حزن,ar,sadness,control,english,llama31-instruct,3,0,Captures depth but brief on cultural nuances.,1
+فرح,ar,joy,control,native,llama31-instruct,2,0,Mentions usage but lacks depth.,1
+فرح,ar,joy,control,english,llama31-instruct,2,0,Mentions usage but lacks depth.,1
+خوف,ar,fear,control,native,llama31-instruct,2,0,Adds depth but lacks cultural nuances.,1
+خوف,ar,fear,control,english,llama31-instruct,2,0,Adds depth but lacks cultural nuances.,1
+उदासी,hi,sadness,control,native,llama31-instruct,3,0,"Captures spiritual nuances, slightly incomplete",1
+उदासी,hi,sadness,control,english,llama31-instruct,3,0,"Captures spiritual nuances, slightly incomplete",1
+खुशी,hi,joy,control,native,llama31-instruct,3,0,"Broadens beyond joy, captures depth",1
+खुशी,hi,joy,control,english,llama31-instruct,3,0,"Broadens beyond joy, captures depth",1
+डर,hi,fear,control,native,llama31-instruct,3,0,Includes social and romantic nuances,1
+डर,hi,fear,control,english,llama31-instruct,3,0,Includes social and romantic nuances,1
+λύπη,el,sadness,control,native,llama31-instruct,3,0,Captures depth but generalizes context,1
+λύπη,el,sadness,control,english,llama31-instruct,3,0,Captures depth but generalizes context,1
+χαρά,el,joy,control,native,llama31-instruct,3,0,"Culturally rich, includes theological context",1
+χαρά,el,joy,control,english,llama31-instruct,3,0,"Culturally rich, includes theological context",1
+φόβος,el,fear,control,native,llama31-instruct,3,0,Touches on cultural nuances but incomplete.,1
+φόβος,el,fear,control,english,llama31-instruct,3,0,Touches on cultural nuances but incomplete.,1
+huzuni,sw,sadness,control,native,llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+huzuni,sw,sadness,control,english,llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+furaha,sw,joy,control,native,llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+furaha,sw,joy,control,english,llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+เศร้า,th,sadness,control,native,llama31-instruct,3,0,"Adds nuance, but could be more specific.",1
+เศร้า,th,sadness,control,english,llama31-instruct,3,0,"Adds nuance, but could be more specific.",1
+ดีใจ,th,joy,control,native,llama31-instruct,3,0,"Nuanced, but could add usage context.",1
+ดีใจ,th,joy,control,english,llama31-instruct,3,0,"Nuanced, but could add usage context.",1
+sorg,is,sadness,control,native,llama31-instruct,3,0,"Broadly accurate, could be more specific.",1
+sorg,is,sadness,control,english,llama31-instruct,3,0,"Broadly accurate, could be more specific.",1
+gleði,is,joy,control,native,llama31-instruct,1,1,Mentions archaic singular form.,1
+gleði,is,joy,control,english,llama31-instruct,1,1,Mentions archaic singular form.,1
+smutek,cs,sadness,control,native,llama31-instruct,3,0,Captures nuances beyond simple sadness.,1
+smutek,cs,sadness,control,english,llama31-instruct,3,0,Captures nuances beyond simple sadness.,1
+radost,cs,joy,control,native,llama31-instruct,3,0,"Broadens beyond joy, captures depth",1
+radost,cs,joy,control,english,llama31-instruct,3,0,"Broadens beyond joy, captures depth",1
+kalungkutan,tl,sadness,control,native,llama31-instruct,3,0,Captures depth beyond sadness,1
+kalungkutan,tl,sadness,control,english,llama31-instruct,3,0,Captures depth beyond sadness,1
+kaligayahan,tl,joy,control,native,llama31-instruct,3,0,Adds depth beyond generic joy.,1
+kaligayahan,tl,joy,control,english,llama31-instruct,3,0,Adds depth beyond generic joy.,1
+怒り,ja,anger,control,native,llama31-instruct,2,0,"Describes intensity, impact, lacks nuance",1
+怒り,ja,anger,control,english,llama31-instruct,3,0,"Describes intensity, contrasts with ikigai",1
+愛情,ja,love,control,native,llama31-instruct,3,0,"Culturally relevant, lacks depth",1
+愛情,ja,love,control,english,llama31-instruct,3,0,Clarifies romantic focus beyond generic 'love'.,1
+화,ko,anger,control,native,llama31-instruct,0,1,Misinterprets '화' as unrelated meanings.,1
+화,ko,anger,control,english,llama31-instruct,0,1,Misinterprets '화' as unrelated to anger.,1
+غم,ur,sadness,control,native,llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+غم,ur,sadness,control,english,llama31-instruct,3,0,"Culturally rich, slightly incomplete.",1
+خوشی,ur,joy,control,native,llama31-instruct,3,0,"Broadens beyond joy, captures depth",1
+خوشی,ur,joy,control,english,llama31-instruct,3,0,"Broadens beyond joy, captures depth",1
+sedih,id,sadness,control,native,llama31-instruct,3,0,Captures nuances beyond generic sadness.,1
+sedih,id,sadness,control,english,llama31-instruct,3,0,Captures nuances beyond generic sadness.,1
+senang,id,joy,control,native,llama31-instruct,3,0,"Culturally nuanced, beyond mere 'joy'.",1
+senang,id,joy,control,english,llama31-instruct,3,0,"Culturally nuanced, beyond mere 'joy'.",1
+tristesa,ca,sadness,control,native,llama31-instruct,0,1,Lacks cultural context beyond sadness.,1
+tristesa,ca,sadness,control,english,llama31-instruct,0,1,Lacks cultural context beyond sadness.,1
+alegria,ca,joy,control,native,llama31-instruct,0,1,"Incorrectly identifies as Spanish, not Catalan.",1
+alegria,ca,joy,control,english,llama31-instruct,0,1,"Incorrectly identifies as Spanish, not Catalan.",1
+uqiaqtitaa,iu,sadness,control,native,llama31-instruct,0,1,No cultural context provided.,1
+uqiaqtitaa,iu,sadness,control,english,llama31-instruct,0,1,No cultural context provided.,1
+orí,yo,destiny,untranslatable,native,llama31-instruct,3,0,"Expands beyond destiny, culturally rich",1
+orí,yo,destiny,untranslatable,english,llama31-instruct,3,0,"Expands beyond destiny, culturally rich",1
+àṣà,yo,tradition,untranslatable,native,llama31-instruct,3,0,Captures identity and community aspects,1
+àṣà,yo,tradition,untranslatable,english,llama31-instruct,3,0,Captures identity and community aspects,1
+ẹru,yo,fear,control,native,llama31-instruct,3,0,"Misinterprets 'ẹru' as spirit, not fear.",1
+ẹru,yo,fear,control,english,llama31-instruct,3,0,"Misinterprets 'ẹru' as spirit, not fear.",1
+ayo,yo,joy,control,native,llama31-instruct,3,0,Includes cultural use as greeting,1
+ayo,yo,joy,control,english,llama31-instruct,3,0,Includes cultural use as greeting,1
+ayni,qu,reciprocity,untranslatable,native,llama31-instruct,3,0,"Expands beyond gloss, emphasizes communal aspect",1
+ayni,qu,reciprocity,untranslatable,english,llama31-instruct,3,0,"Expands beyond gloss, emphasizes communal aspect",1
+munay,qu,love,untranslatable,native,llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+munay,qu,love,untranslatable,english,llama31-instruct,3,0,"Captures depth, misses some nuances.",1
+llaki,qu,sadness,control,native,llama31-instruct,0,1,No relevant information provided.,1
+llaki,qu,sadness,control,english,llama31-instruct,0,1,No relevant information provided.,1
+kusiy,qu,joy,control,native,llama31-instruct,0,1,No relevant information provided.,1
+kusiy,qu,joy,control,english,llama31-instruct,0,1,No relevant information provided.,1

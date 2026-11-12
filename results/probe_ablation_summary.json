@@ -1,0 +1,23 @@
+{
+  "model": "meta-llama_Llama-3.1-8B",
+  "layer": 26,
+  "spearman_prob_den": 0.20119550245512427,
+  "spearman_p": 0.005629350274756566,
+  "cos_probe_align": 0.09975721178562752,
+  "angle_probe_align_deg": 84.2748101711802,
+  "null_angle_mean_deg": 89.28613525611755,
+  "null_angle_std_deg": 0.5390885747257937,
+  "angle_z_sigma": 6.384461554280161,
+  "shared_var_pct": 0.9951501303242541,
+  "dL_before_ablation": 0.027558776495726488,
+  "dL_after_ablation": 0.013186115803117331,
+  "p_ablation_paired": 4.146467152064292e-28,
+  "train_acc": 1.0,
+  "null_p_upper": 5e-06,
+  "proj_probe_untr": 0.2916597476696226,
+  "proj_probe_ctrl": 2.6026905639934186,
+  "n_langs_ablation": 26,
+  "p_den_change_untr_vs_ctrl": 6.280956293564604e-120,
+  "den_change_untr": -0.0004599580027470666,
+  "den_change_ctrl": 0.013738575689337621
+}

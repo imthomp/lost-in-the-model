@@ -1,0 +1,31 @@
+Based on the evaluation, here are all the sources that came up as mandatory or important cites, organized by urgency:
+
+Must Cite (differentiation requires it)
+Wendler et al., ACL 2024 — "Do Llamas Work in English? On the Latent Language of Multilingual Transformers"
+arXiv: 2402.10588 | ACL Anthology
+The closest prior work. Tests English-pivot via logit-lens on Llama-2, but only on ordinary translatable nouns — never on untranslatable/culture-specific words.
+Schut et al., ICLR 2025 — "Do Multilingual LLMs Think In English?"
+arXiv: 2502.15603 | OpenReview
+Logit-lens + activation-steering showing LLMs make key decisions in English-shaped representation space. Must be cited in the abstract or first two paragraphs.
+Dumas et al., ACL 2025 — "Separating Tongue from Thought: Activation Patching Reveals Language-Agnostic Concept Representations in Transformers"
+ACL Anthology: 2025.acl-long.1536
+Your activation patching (Mechanism 1) is methodologically downstream of this paper. Their finding that patching improves translation for ordinary concepts is in direct, productive tension with your finding that untranslatables resist patching.
+Havaldar et al., WASSA 2023 — "Multilingual Language Models are not Multicultural: A Case Study in Emotion"
+ACL Anthology: 2023.wassa-1.19 | Won best paper at WASSA 2023
+The canonical predecessor for Anglocentric anchoring in multilingual encoders. Reviewers in cross-cultural NLP will expect a direct comparison.
+Jung et al., arXiv May 2026 — "Discovering Lexical Gaps Using Embeddings from Multilingual LLMs"
+arXiv: 2605.24310 (May 23, 2026)
+Critical concurrent work. Essentially measures a dataset-scale version of Δ_L for Korean–English emotion gap words (AUC 0.81). Two days before the ARR May 25 deadline. Must be cited as concurrent and explicitly bracketed.
+
+Should Cite (reviewers will notice if absent)
+Brinkmann et al., NAACL 2025 — "Large Language Models Share Representations of Latent Grammatical Concepts Across Typologically Diverse Languages"
+ACL Anthology: 2025.naacl-long.312
+SAE evidence that morphosyntactic features are language-agnostic across Llama-3-8B and Aya-23-8B. Counter-evidence to pure English-pivot; distinguish your cultural-lexical finding from their grammatical finding.
+Gururaja et al., 2024 — "From Insights to Actions: The Impact of Interpretability and Analysis Research on NLP"
+arXiv: 2406.12618
+Useful for framing the interpretability/analysis track context (growth rate data, track norms). Not a primary cite but useful for the introduction's motivation.
+
+One additional thing to verify before submission
+The evaluation flagged an arXiv paper on cross-layer transcoders (arXiv 2511.10840, "Tracing Multilingual Representations in LLMs with Cross-Layer Transcoders") as relevant to the English-pivot debate. I'd recommend pulling it and checking whether it needs a citation — the evaluation noted it explicitly mediates between the Wendler/Schut and Brinkmann positions, which is directly relevant to how you frame your own contribution.
+
+The five non-negotiable cites before you write a single word of the introduction are: Wendler 2024, Schut 2025, Dumas 2025, Havaldar 2023, and Jung 2026. The rest are meaningful but won't individually cost you an acceptance.

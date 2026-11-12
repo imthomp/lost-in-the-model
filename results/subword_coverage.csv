@@ -1,0 +1,11 @@
+lang,mono_model,mean_subwords,frac_split,mono_delta,mbert_delta,n_anchors
+da,Maltehb/danish-bert-botxo,2.75,0.875,-0.026149,-0.059308,8
+de,dbmdz/bert-base-german-cased,2.5714,0.9286,-0.145666,-0.01727,14
+es,dccuchile/bert-base-spanish-wwm-cased,2.5,0.9,-0.235305,-0.029725,10
+fi,TurkuNLP/bert-base-finnish-cased-v1,2.8,1.0,-0.122169,-0.039522,10
+fr,camembert-base,2.25,1.0,-0.010595,-0.084395,8
+it,dbmdz/bert-base-italian-cased,2.5,1.0,-0.177824,-0.043005,8
+nl,GroNLP/bert-base-dutch-cased,3.8571,1.0,-0.268275,0.026705,7
+no,NbAiLab/nb-bert-base,2.0,0.75,-0.020626,-0.037646,8
+pt,neuralmind/bert-base-portuguese-cased,2.75,1.0,-0.151692,-0.049655,8
+ru,DeepPavlov/rubert-base-cased,2.625,1.0,-0.059096,0.035598,8

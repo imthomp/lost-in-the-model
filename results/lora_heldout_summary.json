@@ -1,0 +1,15 @@
+{
+  "model": "meta-llama/Llama-3.1-8B",
+  "epochs": 3,
+  "rank": 8,
+  "holdout_frac": 0.4,
+  "seed": 0,
+  "n_train_words": 113,
+  "n_heldout_words": 75,
+  "heldout_base_dL_out": -0.03547350673890066,
+  "heldout_lora_dL_out": -0.0123957348705074,
+  "heldout_out_change": 0.023077771868393257,
+  "heldout_base_dL_in": -0.05802094452519383,
+  "heldout_lora_dL_in": -0.0596898020833333,
+  "heldout_in_change": -0.001668857558139468
+}

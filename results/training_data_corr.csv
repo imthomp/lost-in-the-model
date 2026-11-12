@@ -1,0 +1,43 @@
+model,lang,delta,train_size,size_label,n_untr,n_ctrl,layer
+mbert,pt,-0.049655,0.98,Wikipedia articles (M),5,3,6
+mbert,da,-0.059308,0.26,Wikipedia articles (M),4,4,6
+mbert,de,-0.01727,2.35,Wikipedia articles (M),9,5,6
+mbert,cy,-0.104591,0.09,Wikipedia articles (M),5,4,6
+mbert,fi,-0.039522,0.48,Wikipedia articles (M),6,4,6
+mbert,fr,-0.084395,2.08,Wikipedia articles (M),4,4,6
+mbert,es,-0.029725,1.5,Wikipedia articles (M),6,4,6
+mbert,nl,0.026705,1.97,Wikipedia articles (M),4,3,6
+mbert,no,-0.037646,0.49,Wikipedia articles (M),5,3,6
+mbert,it,-0.043005,1.54,Wikipedia articles (M),5,3,6
+mbert,ru,0.035598,1.56,Wikipedia articles (M),5,3,6
+mbert,tr,-0.067553,0.32,Wikipedia articles (M),5,3,6
+mbert,el,0.049618,0.18,Wikipedia articles (M),3,3,6
+mbert,sw,0.090349,0.05,Wikipedia articles (M),2,2,6
+mbert,is,0.007688,0.05,Wikipedia articles (M),2,2,6
+mbert,cs,0.118167,0.42,Wikipedia articles (M),2,2,6
+mbert,tl,-0.014827,0.1,Wikipedia articles (M),2,2,6
+mbert,ca,0.012375,0.63,Wikipedia articles (M),2,2,6
+xlmr,pt,-0.104958,23.2,CC-100 (GB),5,3,6
+xlmr,da,0.019142,5.2,CC-100 (GB),4,4,6
+xlmr,de,-0.053457,66.6,CC-100 (GB),9,5,6
+xlmr,cy,-0.052938,0.3,CC-100 (GB),5,4,6
+xlmr,fi,-0.030392,4.3,CC-100 (GB),6,4,6
+xlmr,fr,-0.025369,55.7,CC-100 (GB),4,4,6
+xlmr,es,-0.04134,45.7,CC-100 (GB),6,4,6
+xlmr,nl,-0.085118,18.4,CC-100 (GB),4,3,6
+xlmr,no,-0.044731,4.4,CC-100 (GB),5,3,6
+xlmr,it,-0.078742,26.8,CC-100 (GB),5,3,6
+xlmr,ru,-0.005029,50.0,CC-100 (GB),5,3,6
+xlmr,ja,-0.041412,26.1,CC-100 (GB),8,6,6
+xlmr,ko,0.037813,7.8,CC-100 (GB),5,4,6
+xlmr,tr,-0.067845,8.2,CC-100 (GB),5,3,6
+xlmr,ar,-0.151956,17.7,CC-100 (GB),3,3,6
+xlmr,hi,-0.062061,5.8,CC-100 (GB),3,3,6
+xlmr,el,0.015964,8.5,CC-100 (GB),3,3,6
+xlmr,sw,0.07503,0.5,CC-100 (GB),2,2,6
+xlmr,th,-0.121501,10.3,CC-100 (GB),2,2,6
+xlmr,is,-0.004959,0.5,CC-100 (GB),2,2,6
+xlmr,cs,0.00326,11.3,CC-100 (GB),2,2,6
+xlmr,tl,-0.001221,0.8,CC-100 (GB),2,2,6
+xlmr,ur,-0.164632,0.9,CC-100 (GB),2,2,6
+xlmr,ca,-0.058203,2.0,CC-100 (GB),2,2,6

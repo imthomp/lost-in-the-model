@@ -1,0 +1,52 @@
+word,lang,sent_idx,sentence
+敬語,ja,0,日本のビジネス文化では敬語の使い方が非常に重要です。
+敬語,ja,1,彼女は敬語を丁寧に使って、上司に報告した。
+敬語,ja,2,敬語を学ぶことは、日本語習得の大きな課題のひとつです。
+タメ口,ja,0,初対面なのにタメ口で話しかけてきたので驚いた。
+タメ口,ja,1,親友とはいつもタメ口で話している。
+タメ口,ja,2,上司にタメ口を使うのは非常に失礼な行為だ。
+謙譲語,ja,0,「いただく」は謙譲語の代表的な例です。
+謙譲語,ja,1,謙譲語は自分を低めることで相手への敬意を示します。
+謙譲語,ja,2,ビジネスの場では謙譲語を正しく使うことが求められます。
+丁寧語,ja,0,丁寧語は相手への基本的な礼儀を示す言葉遣いです。
+丁寧語,ja,1,「です・ます」体は丁寧語の基本形です。
+丁寧語,ja,2,店員はお客様に丁寧語で話しかけます。
+존댓말,ko,0,처음 만나는 사람에게는 존댓말을 사용하는 것이 예의입니다.
+존댓말,ko,1,그는 어른들 앞에서 항상 존댓말을 썼다.
+존댓말,ko,2,한국어에서 존댓말은 사회적 관계를 반영합니다.
+반말,ko,0,친한 친구 사이에서는 보통 반말을 사용한다.
+반말,ko,1,모르는 사람에게 반말을 쓰면 실례가 될 수 있다.
+반말,ko,2,그들은 금방 친해져서 반말로 대화하기 시작했다.
+경어,ko,0,한국 사회에서 경어는 나이와 직위에 따라 달라집니다.
+경어,ko,1,경어를 제대로 사용하는 것은 사회생활에서 매우 중요합니다.
+경어,ko,2,그는 선배에게 경어를 사용하여 존경심을 표현했다.
+siezen,de,0,"Im Berufsleben ist es üblich, neue Kollegen zu siezen."
+siezen,de,1,"Sie können mich ruhig siezen, wir kennen uns kaum."
+siezen,de,2,"Ob man jemanden siezt oder duzt, hängt von der Situation ab."
+duzen,de,0,"In vielen Start-ups ist es normal, alle Mitarbeiter zu duzen."
+duzen,de,1,"Nach Jahren als Nachbarn schlugen sie vor, sich zu duzen."
+duzen,de,2,Das Duzen unter Fremden ist in manchen Kulturen ungewöhnlich.
+vouvoyer,fr,0,Il est d'usage de vouvoyer son supérieur hiérarchique en France.
+vouvoyer,fr,1,Je préfère vouvoyer les inconnus par respect.
+vouvoyer,fr,2,Vouvoyer quelqu'un montre une certaine distance formelle.
+tutoyer,fr,0,"Entre amis, on se tutoie naturellement."
+tutoyer,fr,1,Elle lui a proposé de se tutoyer après plusieurs réunions.
+tutoyer,fr,2,Tutoyer son professeur peut sembler impoli dans certains contextes.
+ครับ,th,0,ผมจะไปพรุ่งนี้ครับ
+ครับ,th,1,ขอบคุณมากครับ สำหรับความช่วยเหลือ
+ครับ,th,2,คุณต้องการอะไรเพิ่มเติมไหมครับ
+ค่ะ,th,0,หนูเข้าใจแล้วค่ะ
+ค่ะ,th,1,ขอโทษนะคะ ฉันมาสายนิดหน่อย
+ค่ะ,th,2,ยินดีต้อนรับค่ะ
+นะ,th,0,ไปด้วยกันนะ อย่าทิ้งกัน
+นะ,th,1,ระวังด้วยนะ ถนนลื่น
+นะ,th,2,กินข้าวก่อนนะ ค่อยออกไป
+Anda,id,0,Apakah Anda sudah membaca laporan tersebut?
+Anda,id,1,Kami mengundang Anda untuk hadir dalam acara ini.
+Anda,id,2,Silakan Anda duduk di kursi yang tersedia.
+kamu,id,0,Kamu mau ikut ke mana hari ini?
+kamu,id,1,Aku pikir kamu sudah tahu masalah ini.
+kamu,id,2,"Kamu kelihatan lelah, istirahat dulu saja."
+bapak,id,0,"Selamat pagi, Bapak. Ada yang bisa saya bantu?"
+bapak,id,1,Bapak direktur sedang ada rapat penting.
+bapak,id,2,"Izin melapor, Bapak, tugas sudah selesai."

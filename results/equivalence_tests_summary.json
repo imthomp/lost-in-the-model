@@ -1,0 +1,89 @@
+{
+  "middle_llama3_L6": {
+    "label": "Middle layer (Llama-3-8B L6)",
+    "model": "meta-llama_Meta-Llama-3-8B",
+    "layer": 6,
+    "n_lang": 26,
+    "mean": 0.10455925000000003,
+    "ci90_lo": 0.07351146185897439,
+    "ci90_hi": 0.1352366791666667,
+    "eps": 0.02,
+    "tost": "different"
+  },
+  "mistral_L26": {
+    "label": "Mistral L26 (English-centric)",
+    "model": "mistralai_Mistral-7B-v0.1",
+    "layer": 26,
+    "n_lang": 26,
+    "mean": 0.05165527307692308,
+    "ci90_lo": 0.029062200961538467,
+    "ci90_hi": 0.07544972,
+    "eps": 0.02,
+    "tost": "different"
+  },
+  "gemma_L23": {
+    "label": "Gemma L23 (English-centric)",
+    "model": "google_gemma-7b",
+    "layer": 23,
+    "n_lang": 26,
+    "mean": 0.07396963205128203,
+    "ci90_lo": 0.04351981230769231,
+    "ci90_hi": 0.10451725769230767,
+    "eps": 0.02,
+    "tost": "different"
+  },
+  "mbert_L6": {
+    "label": "bert-base-multilingual-cased L6 (encoder, matched)",
+    "model": "bert-base-multilingual-cased",
+    "layer": 6,
+    "n_lang": 19,
+    "mean": 0.027115184210526312,
+    "ci90_lo": 0.005073381140350884,
+    "ci90_hi": 0.05047854999999997,
+    "note": "CIs from stats_matched (95%, not 90%)",
+    "eps": 0.02,
+    "tost": "inconclusive"
+  },
+  "xlmr_L4": {
+    "label": "xlm-roberta-large L4 (encoder, matched)",
+    "model": "xlm-roberta-large",
+    "layer": 4,
+    "n_lang": 26,
+    "mean": 0.006791826923076922,
+    "ci90_lo": -0.015365343108974357,
+    "ci90_hi": 0.029611385416666643,
+    "note": "CIs from stats_matched (95%, not 90%)",
+    "eps": 0.02,
+    "tost": "inconclusive"
+  },
+  "xlmr_L18": {
+    "label": "xlm-roberta-large L18 (encoder, matched)",
+    "model": "xlm-roberta-large",
+    "layer": 18,
+    "n_lang": 26,
+    "mean": 0.03851790641025642,
+    "ci90_lo": 0.02490518599358974,
+    "ci90_hi": 0.05245793000000001,
+    "note": "CIs from stats_matched (95%, not 90%)",
+    "eps": 0.02,
+    "tost": "different"
+  },
+  "disc_density_rho": {
+    "label": "Discourse density Spearman rho (within untranslatables)",
+    "n": 105,
+    "rho": 0.007036021248611107,
+    "p": 0.9432102550268624,
+    "ci90_lo": -0.15459361261069515,
+    "ci90_hi": 0.1682988512416973,
+    "eps_rho": 0.2,
+    "tost": "equivalent"
+  },
+  "register_vs_unt_L26": {
+    "label": "Register vs untranslatable L26 (MW test)",
+    "register_mean": 0.6024,
+    "unt_mean": 0.5902,
+    "mw_p": 0.8003,
+    "raw_delta": 0.0122000000000001,
+    "note": "MW non-significant; groups have similar means (indistinguishable profile)"
+  }
+}

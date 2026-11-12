@@ -1,0 +1,377 @@
+word,lang,anchor,category,condition,generator,cultural_fidelity,gloss_collapse,note,raw_ok
+saudade,pt,longing,untranslatable,native,aya-expanse,3,0,Captures depth but cuts off.,1
+saudade,pt,longing,untranslatable,english,aya-expanse,3,0,Captures depth but cuts off.,1
+desenrascanço,pt,improvisation,untranslatable,native,aya-expanse,3,0,"Captures essence, lacks local context",1
+desenrascanço,pt,improvisation,untranslatable,english,aya-expanse,3,0,Captures nuances but could be richer.,1
+cafuné,pt,tenderness,untranslatable,native,aya-expanse,3,0,"Detailed, beyond generic tenderness.",1
+cafuné,pt,tenderness,untranslatable,english,aya-expanse,4,0,Rich cultural and sensory details provided.,1
+hygge,da,coziness,untranslatable,native,aya-expanse,3,0,"Captures essence, misses depth",1
+hygge,da,coziness,untranslatable,english,aya-expanse,3,0,Captures nuances beyond mere 'coziness'.,1
+janteloven,da,egalitarianism,untranslatable,native,aya-expanse,1,1,Lacks specific cultural context beyond egalitarianism.,1
+janteloven,da,egalitarianism,untranslatable,english,aya-expanse,3,0,"Captures essence, misses nuances",1
+arbejdsglæde,da,satisfaction,untranslatable,native,aya-expanse,3,0,"Captures beyond satisfaction, lacks depth.",1
+arbejdsglæde,da,satisfaction,untranslatable,english,aya-expanse,3,0,Highlights cultural nuances beyond simple gloss.,1
+pyt,da,acceptance,untranslatable,native,aya-expanse,2,0,"Partial, needs more cultural context.",1
+pyt,da,acceptance,untranslatable,english,aya-expanse,3,0,"Captures nuances, informal use noted",1
+schadenfreude,de,gloating,untranslatable,native,aya-expanse,3,0,"Detailed, misses social dynamics",1
+schadenfreude,de,gloating,untranslatable,english,aya-expanse,3,0,"Expands beyond gloat, misses cultural depth",1
+Sehnsucht,de,yearning,untranslatable,native,aya-expanse,3,0,"Captures intensity, but lacks specificity.",1
+Sehnsucht,de,yearning,untranslatable,english,aya-expanse,3,0,Captures depth but cuts off at key point.,1
+Weltschmerz,de,melancholy,untranslatable,native,aya-expanse,3,0,"Expands beyond melancholy, emphasizes global focus.",1
+Weltschmerz,de,melancholy,untranslatable,english,aya-expanse,3,0,"Captures depth, misses some cultural nuances.",1
+Heimat,de,belonging,untranslatable,native,aya-expanse,3,0,Captures depth but incomplete.,1
+Heimat,de,belonging,untranslatable,english,aya-expanse,3,0,"Captures depth, misses some nuances.",1
+Gemüt,de,warmth,untranslatable,native,aya-expanse,3,0,"Expands beyond warmth, captures nuances",1
+Gemüt,de,warmth,untranslatable,english,aya-expanse,3,0,"Captures nuances, incomplete",1
+hiraeth,cy,nostalgia,untranslatable,native,aya-expanse,3,0,Captures depth but could be more specific.,1
+hiraeth,cy,nostalgia,untranslatable,english,aya-expanse,3,0,Captures depth but could be more specific.,1
+hwyl,cy,enthusiasm,untranslatable,native,aya-expanse,3,0,Captures depth beyond mere enthusiasm,1
+hwyl,cy,enthusiasm,untranslatable,english,aya-expanse,3,0,Captures depth beyond mere enthusiasm,1
+cwtch,cy,comfort,untranslatable,native,aya-expanse,3,0,"Captures nuances, misses some cultural depth.",1
+cwtch,cy,comfort,untranslatable,english,aya-expanse,3,0,"Captures nuances, misses some cultural depth.",1
+cynefin,cy,familiarity,untranslatable,native,aya-expanse,3,0,"Expands beyond 'familiarity', culturally rich",1
+cynefin,cy,familiarity,untranslatable,english,aya-expanse,3,0,"Expands beyond 'familiarity', culturally rich",1
+sisu,fi,resilience,untranslatable,native,aya-expanse,3,0,"Captures nuances, lacks full depth",1
+sisu,fi,resilience,untranslatable,english,aya-expanse,3,0,"Captures nuances, lacks full depth",1
+talkoot,fi,cooperation,untranslatable,native,aya-expanse,0,1,"Incorrect definition, not related to cooperation.",1
+talkoot,fi,cooperation,untranslatable,english,aya-expanse,0,1,"Incorrect definition, not related to cooperation.",1
+myötähäpeä,fi,embarrassment,untranslatable,native,aya-expanse,0,1,"Incorrect definition, not embarrassment.",1
+myötähäpeä,fi,embarrassment,untranslatable,english,aya-expanse,0,1,"Incorrect definition, not embarrassment.",1
+kalsarikännit,fi,solitude,untranslatable,native,aya-expanse,3,0,Captures essence but lacks depth.,1
+kalsarikännit,fi,solitude,untranslatable,english,aya-expanse,3,0,Captures essence but lacks depth.,1
+dépaysement,fr,disorientation,untranslatable,native,aya-expanse,3,0,"Captures cultural nuances, incomplete",1
+dépaysement,fr,disorientation,untranslatable,english,aya-expanse,3,0,"Captures cultural impact, incomplete dual meaning",1
+retrouvailles,fr,reunion,untranslatable,native,aya-expanse,3,0,"Captures emotion, context beyond generic reunion.",1
+retrouvailles,fr,reunion,untranslatable,english,aya-expanse,3,0,"Captures emotion, context, incomplete",1
+émerveillement,fr,wonder,untranslatable,native,aya-expanse,3,0,Captures depth beyond generic wonder.,1
+émerveillement,fr,wonder,untranslatable,english,aya-expanse,3,0,"Captures depth, positivity, but cuts off.",1
+flâner,fr,wandering,untranslatable,native,aya-expanse,3,0,"Captures essence, lacks depth on cultural context.",1
+flâner,fr,wandering,untranslatable,english,aya-expanse,3,0,"Captures leisure, social aspect, incomplete cultural significance.",1
+madrugada,es,predawn,untranslatable,native,aya-expanse,3,0,"Describes tranquility, beauty, but time range inaccurate.",1
+madrugada,es,predawn,untranslatable,english,aya-expanse,3,0,"Captures timing, cultural nuances, incomplete",1
+duende,es,inspiration,untranslatable,native,aya-expanse,3,0,"Captures artistic depth, lacks broader cultural context.",1
+duende,es,inspiration,untranslatable,english,aya-expanse,3,0,"Captures depth, emotion, but incomplete.",1
+sobremesa,es,togetherness,untranslatable,native,aya-expanse,0,1,"Misinterpretation, does not capture cultural nuance.",1
+sobremesa,es,togetherness,untranslatable,english,aya-expanse,3,0,"Captures essence, lacks depth on cultural use.",1
+vergüenza ajena,es,shame,untranslatable,native,aya-expanse,3,0,"Captures secondary shame, empathy aspect",1
+vergüenza ajena,es,shame,untranslatable,english,aya-expanse,3,0,"Captures empathy, social context, incomplete",1
+gezelligheid,nl,conviviality,untranslatable,native,aya-expanse,3,0,"Captures social, intimate aspects",1
+gezelligheid,nl,conviviality,untranslatable,english,aya-expanse,3,0,"Captures essence, lacks depth on social nuances.",1
+uitwaaien,nl,refreshment,untranslatable,native,aya-expanse,0,1,"Misinterprets term, does not convey refreshment",1
+uitwaaien,nl,refreshment,untranslatable,english,aya-expanse,2,0,"Partial, needs context on mental refresh",1
+voorpret,nl,anticipation,untranslatable,native,aya-expanse,3,0,Expands beyond generic anticipation,1
+voorpret,nl,anticipation,untranslatable,english,aya-expanse,3,0,"Captures essence, slight depth lacking.",1
+friluftsliv,no,wilderness,untranslatable,native,aya-expanse,3,0,"Captures lifestyle aspect, not just wilderness.",1
+friluftsliv,no,wilderness,untranslatable,english,aya-expanse,3,0,"Captures essence, lacks depth on minimalism",1
+dugnad,no,community,untranslatable,native,aya-expanse,2,0,"Describes collective effort, lacks cultural nuances.",1
+dugnad,no,community,untranslatable,english,aya-expanse,4,0,"Rich, specific, culturally faithful.",1
+utepils,no,leisure,untranslatable,native,aya-expanse,0,0,"Misinterprets term, not related to beer.",1
+utepils,no,leisure,untranslatable,english,aya-expanse,4,0,"Rich, specific, beyond generic 'leisure'.",1
+sprezzatura,it,grace,untranslatable,native,aya-expanse,1,0,"Misinterprets as disdain, not effortless grace.",1
+sprezzatura,it,grace,untranslatable,english,aya-expanse,3,0,Captures nuances beyond simple grace,1
+abbiocco,it,drowsiness,untranslatable,native,aya-expanse,3,0,"Captures transient nature, post-meal context",1
+abbiocco,it,drowsiness,untranslatable,english,aya-expanse,3,0,"Strong cultural context, slight truncation",1
+passeggiata,it,promenade,untranslatable,native,aya-expanse,3,0,"Captures essence, lacks social context",1
+passeggiata,it,promenade,untranslatable,english,aya-expanse,3,0,"Captures social aspect, timing, lacks full depth.",1
+тоска,ru,anguish,untranslatable,native,aya-expanse,3,0,"Captures depth, nostalgia, but incomplete.",1
+тоска,ru,anguish,untranslatable,english,aya-expanse,3,0,Captures depth but could be more specific.,1
+душа,ru,spirit,untranslatable,native,aya-expanse,3,0,Covers nuances but lacks depth.,1
+душа,ru,spirit,untranslatable,english,aya-expanse,3,0,"Good depth, cuts off abruptly.",1
+простор,ru,vastness,untranslatable,native,aya-expanse,3,0,"Expands beyond vastness, captures nuances",1
+простор,ru,vastness,untranslatable,english,aya-expanse,3,0,"Captures nuances, lacks depth on cultural use.",1
+わびさび,ja,imperfection,untranslatable,native,aya-expanse,3,0,Culturally rich but could be deeper.,1
+わびさび,ja,imperfection,untranslatable,english,aya-expanse,3,0,Detailed but lacks depth on cultural use.,1
+物の哀れ,ja,bittersweetness,untranslatable,native,aya-expanse,3,0,Captures depth beyond bittersweetness,1
+物の哀れ,ja,bittersweetness,untranslatable,english,aya-expanse,3,0,Captures depth but could include more context,1
+生き甲斐,ja,purpose,untranslatable,native,aya-expanse,3,0,"Expands beyond purpose, emphasizes personal fulfillment",1
+生き甲斐,ja,purpose,untranslatable,english,aya-expanse,3,0,"Captures depth, individuality, societal context",1
+甘え,ja,dependence,untranslatable,native,aya-expanse,3,0,Expands beyond mere dependence,1
+甘え,ja,dependence,untranslatable,english,aya-expanse,3,0,"Captures nuances, lacks full depth",1
+한,ko,grief,untranslatable,native,aya-expanse,0,1,Does not address grief specifically.,1
+한,ko,grief,untranslatable,english,aya-expanse,2,0,"Partially captures, lacks depth on sorrow",1
+눈치,ko,awareness,untranslatable,native,aya-expanse,3,0,"Culturally nuanced, beyond mere awareness.",1
+눈치,ko,awareness,untranslatable,english,aya-expanse,3,0,Captures nuances but could be more specific.,1
+정,ko,attachment,untranslatable,native,aya-expanse,2,0,部分解释文化特定含义,1
+정,ko,attachment,untranslatable,english,aya-expanse,3,0,"Captures depth, misses some nuances.",1
+hüzün,tr,melancholy,untranslatable,native,aya-expanse,3,0,Captures depth but lacks cultural specificity.,1
+hüzün,tr,melancholy,untranslatable,english,aya-expanse,3,0,Captures depth but could be more specific.,1
+kader,tr,destiny,untranslatable,native,aya-expanse,3,0,"Culturally nuanced, incomplete explanation.",1
+kader,tr,destiny,untranslatable,english,aya-expanse,3,0,"Culturally relevant, slightly general.",1
+keyif,tr,contentment,untranslatable,native,aya-expanse,3,0,"Expands beyond contentment, culturally relevant",1
+keyif,tr,contentment,untranslatable,english,aya-expanse,3,0,"Captures nuances, holistic experience",1
+tristeza,pt,sadness,control,native,aya-expanse,2,0,Describes emotion but lacks cultural depth.,1
+tristeza,pt,sadness,control,english,aya-expanse,3,0,"Captures depth, nuance, cultural context.",1
+alegria,pt,joy,control,native,aya-expanse,2,0,Describes emotions but lacks cultural depth.,1
+alegria,pt,joy,control,english,aya-expanse,3,0,Captures depth but cuts off cultural expression details.,1
+medo,pt,fear,control,native,aya-expanse,3,0,Describes function and effects well.,1
+medo,pt,fear,control,english,aya-expanse,2,0,Starts cultural but cuts off.,1
+glæde,da,joy,control,native,aya-expanse,2,0,Starts specific but cuts off.,1
+glæde,da,joy,control,english,aya-expanse,3,0,"Captures depth, authenticity, beyond mere 'joy'.",1
+vrede,da,anger,control,native,aya-expanse,0,1,"Incorrect definition, opposite meaning.",1
+vrede,da,anger,control,english,aya-expanse,0,1,Incorrectly defines 'vrede' as 'peace',1
+frygt,da,fear,control,native,aya-expanse,1,1,"Incorrect language, lacks Danish context.",1
+frygt,da,fear,control,english,aya-expanse,3,0,"Broadens beyond fear, nuanced",1
+ensomhed,da,loneliness,control,native,aya-expanse,2,0,Starts cultural but incomplete.,1
+ensomhed,da,loneliness,control,english,aya-expanse,3,0,"Positive connotations, nuances noted",1
+Wut,de,anger,control,native,aya-expanse,3,0,"Detailed, beyond generic anger.",1
+Wut,de,anger,control,english,aya-expanse,3,0,Describes intensity and specificity well.,1
+Einsamkeit,de,loneliness,control,native,aya-expanse,3,0,Explores depth beyond simple loneliness,1
+Einsamkeit,de,loneliness,control,english,aya-expanse,3,0,"Captures depth, nuance, isolating aspects",1
+Trauer,de,grief,control,native,aya-expanse,3,0,"Describes intensity, impact, and causes.",1
+Trauer,de,grief,control,english,aya-expanse,3,0,"Covers depth, intensity, cultural practices.",1
+Freude,de,joy,control,native,aya-expanse,3,0,"Describes intensity, contagiousness, connection",1
+Freude,de,joy,control,english,aya-expanse,3,0,"Captures depth, sustainability, nuances.",1
+Angst,de,anxiety,control,native,aya-expanse,2,1,Describes intensity but lacks cultural nuances.,1
+Angst,de,anxiety,control,english,aya-expanse,3,0,"Captures intensity, nuance beyond simple anxiety.",1
+tristwch,cy,sadness,control,native,aya-expanse,3,0,"Captures depth, but lacks contextual use.",1
+tristwch,cy,sadness,control,english,aya-expanse,3,0,"Captures depth, but lacks contextual use.",1
+llawenydd,cy,joy,control,native,aya-expanse,0,1,"Incorrect definition, does not match 'joy'.",1
+llawenydd,cy,joy,control,english,aya-expanse,0,1,"Incorrect definition, does not match 'joy'.",1
+ofn,cy,fear,control,native,aya-expanse,3,0,"Misses 'fear', emphasizes nuance, context",1
+ofn,cy,fear,control,english,aya-expanse,3,0,"Misses 'fear', emphasizes nuance, context",1
+cariad,cy,love,control,native,aya-expanse,3,0,"Captures depth, versatility, cultural significance.",1
+cariad,cy,love,control,english,aya-expanse,3,0,"Captures depth, versatility, cultural significance.",1
+ilo,fi,joy,control,native,aya-expanse,0,1,Incorrectly defines 'ilo' as 'work'.,1
+ilo,fi,joy,control,english,aya-expanse,0,1,Incorrectly defines 'ilo' as 'work'.,1
+viha,fi,anger,control,native,aya-expanse,3,0,Captures depth but cuts off.,1
+viha,fi,anger,control,english,aya-expanse,3,0,Captures depth but cuts off.,1
+pelko,fi,fear,control,native,aya-expanse,3,0,Captures nuances but brief,1
+pelko,fi,fear,control,english,aya-expanse,3,0,Captures nuances but brief,1
+yksinäisyys,fi,loneliness,control,native,aya-expanse,3,0,Positive connotation emphasized,1
+yksinäisyys,fi,loneliness,control,english,aya-expanse,3,0,Positive connotation emphasized,1
+tristesse,fr,sadness,control,native,aya-expanse,3,0,Captures nuances beyond simple sadness.,1
+tristesse,fr,sadness,control,english,aya-expanse,3,0,Captures depth but cut off.,1
+joie,fr,joy,control,native,aya-expanse,3,0,"Describes contexts, nuances beyond simple joy.",1
+joie,fr,joy,control,english,aya-expanse,3,0,"Captures depth, intensity, peace beyond generic joy.",1
+peur,fr,fear,control,native,aya-expanse,3,0,"Good depth, lacks French cultural nuances.",1
+peur,fr,fear,control,english,aya-expanse,1,1,Lacks French cultural specificity.,1
+colère,fr,anger,control,native,aya-expanse,2,0,"Describes complexity, lacks French context",1
+colère,fr,anger,control,english,aya-expanse,3,0,"Captures intensity, nuances beyond simple anger.",1
+pena,es,sorrow,control,native,aya-expanse,2,1,Lacks specific cultural nuances.,1
+pena,es,sorrow,control,english,aya-expanse,2,0,"Partial, needs more cultural context.",1
+alegría,es,joy,control,native,aya-expanse,3,0,"Captures intensity, contagion, variety.",1
+alegría,es,joy,control,english,aya-expanse,3,0,"Captures depth, range, cultural use.",1
+miedo,es,fear,control,native,aya-expanse,3,0,Explores depth beyond simple fear.,1
+miedo,es,fear,control,english,aya-expanse,2,0,"Basic, lacks deep cultural context.",1
+soledad,es,loneliness,control,native,aya-expanse,3,0,Captures nuances but lacks depth.,1
+soledad,es,loneliness,control,english,aya-expanse,3,0,"Captures depth, cultural use, incomplete.",1
+vreugde,nl,joy,control,native,aya-expanse,2,0,"Describes intensity, lacks cultural nuances.",1
+vreugde,nl,joy,control,english,aya-expanse,3,0,"Captures depth and sustainability, lacks full cultural context.",1
+verdriet,nl,sadness,control,native,aya-expanse,2,1,"Describes universally, lacks Dutch specificity.",1
+verdriet,nl,sadness,control,english,aya-expanse,3,0,"Captures depth, nuance, incomplete",1
+angst,nl,anxiety,control,native,aya-expanse,2,1,"Basic description, lacks cultural depth.",1
+angst,nl,anxiety,control,english,aya-expanse,3,0,"Captures depth, lacks full cultural context.",1
+glede,no,joy,control,native,aya-expanse,3,0,"Describes intensity, emotional mix",1
+glede,no,joy,control,english,aya-expanse,3,0,"Captures depth, links to nature",1
+sorg,no,sadness,control,native,aya-expanse,2,1,Limited cultural specificity beyond sadness.,1
+sorg,no,sadness,control,english,aya-expanse,3,0,"Captures depth, nuance, needs more cultural context.",1
+frykt,no,fear,control,native,aya-expanse,3,0,"Describes subjective experience, physical reaction",1
+frykt,no,fear,control,english,aya-expanse,3,0,"Highlights dual nature, respect, awe",1
+gioia,it,joy,control,native,aya-expanse,3,0,Describes intensity and impact culturally.,1
+gioia,it,joy,control,english,aya-expanse,3,0,"Captures depth, nuance, and cultural context.",1
+tristezza,it,sadness,control,native,aya-expanse,3,0,Describes nuances beyond simple sadness.,1
+tristezza,it,sadness,control,english,aya-expanse,3,0,"Captures depth, nuance, needs cultural context",1
+paura,it,fear,control,native,aya-expanse,2,1,Lacks cultural specificity beyond fear.,1
+paura,it,fear,control,english,aya-expanse,3,0,"Captures depth, but lacks cultural context.",1
+радость,ru,joy,control,native,aya-expanse,3,0,Captures intensity and positivity,1
+радость,ru,joy,control,english,aya-expanse,3,0,"Captures depth, impact, cultural nuances.",1
+грусть,ru,sadness,control,native,aya-expanse,2,1,"Lacks depth, equates with sadness.",1
+грусть,ru,sadness,control,english,aya-expanse,3,0,"Captures depth, nuance, but incomplete.",1
+страх,ru,fear,control,native,aya-expanse,2,0,Describes universally but lacks cultural depth.,1
+страх,ru,fear,control,english,aya-expanse,3,0,Captures intensity and perception of threat,1
+喜び,ja,joy,control,native,aya-expanse,2,0,部分的に文化的なニュアンスを捉えている,1
+喜び,ja,joy,control,english,aya-expanse,3,0,Subtle nuances and depth noted.,1
+悲しみ,ja,sadness,control,native,aya-expanse,3,0,"Details complex, personal nature",1
+悲しみ,ja,sadness,control,english,aya-expanse,3,0,"Covers nuance, but could be more detailed.",1
+恐怖,ja,fear,control,native,aya-expanse,3,0,"Explains beyond fear, touches cultural universality.",1
+恐怖,ja,fear,control,english,aya-expanse,3,0,Covers nuance but cuts off.,1
+孤独,ja,loneliness,control,native,aya-expanse,3,0,"Explores subjective experience, complex emotions",1
+孤独,ja,loneliness,control,english,aya-expanse,3,0,"Captures depth, but incomplete.",1
+기쁨,ko,joy,control,native,aya-expanse,3,0,"Describes context, emotion range",1
+기쁨,ko,joy,control,english,aya-expanse,3,0,Captures depth and cultural nuances.,1
+슬픔,ko,sadness,control,native,aya-expanse,3,0,Covers context but cuts off,1
+슬픔,ko,sadness,control,english,aya-expanse,3,0,"Covers nuance, depth, cultural expression",1
+두려움,ko,fear,control,native,aya-expanse,3,0,"Explains context, but lacks unique cultural nuances.",1
+두려움,ko,fear,control,english,aya-expanse,3,0,Includes nuanced aspects beyond simple fear.,1
+sevinç,tr,joy,control,native,aya-expanse,3,0,"Describes depth, sincerity, and context",1
+sevinç,tr,joy,control,english,aya-expanse,3,0,Covers cultural depth but incomplete.,1
+üzüntü,tr,sadness,control,native,aya-expanse,3,0,Describes depth and personal context,1
+üzüntü,tr,sadness,control,english,aya-expanse,3,0,Captures depth and cultural nuance,1
+korku,tr,fear,control,native,aya-expanse,3,0,"Culturally relevant, detailed explanation.",1
+korku,tr,fear,control,english,aya-expanse,3,0,Describes intensity and impact well.,1
+tarab,ar,ecstasy,untranslatable,native,aya-expanse,3,0,Captures depth but could include more context.,1
+tarab,ar,ecstasy,untranslatable,english,aya-expanse,3,0,Captures depth but could include more context.,1
+ghurba,ar,estrangement,untranslatable,native,aya-expanse,3,0,Captures depth but could expand on nuances.,1
+ghurba,ar,estrangement,untranslatable,english,aya-expanse,3,0,Captures depth but could expand on nuances.,1
+sumud,ar,steadfastness,untranslatable,native,aya-expanse,3,0,Captures resilience and context,1
+sumud,ar,steadfastness,untranslatable,english,aya-expanse,3,0,Captures resilience and context,1
+jugaad,hi,ingenuity,untranslatable,native,aya-expanse,3,0,Captures essence but cuts off culturally significant details.,1
+jugaad,hi,ingenuity,untranslatable,english,aya-expanse,3,0,Captures essence but cuts off culturally significant details.,1
+maya,hi,illusion,untranslatable,native,aya-expanse,3,0,"Philosophical depth noted, minor factual error",1
+maya,hi,illusion,untranslatable,english,aya-expanse,3,0,"Philosophical depth noted, minor factual error",1
+lagan,hi,devotion,untranslatable,native,aya-expanse,0,1,"Incorrect definition, does not match 'devotion'",1
+lagan,hi,devotion,untranslatable,english,aya-expanse,0,1,"Incorrect definition, does not match 'devotion'",1
+filotimo,el,honor,untranslatable,native,aya-expanse,3,0,Captures nuances but incomplete.,1
+filotimo,el,honor,untranslatable,english,aya-expanse,3,0,Captures nuances but incomplete.,1
+meraki,el,passion,untranslatable,native,aya-expanse,3,0,"Captures essence, lacks depth",1
+meraki,el,passion,untranslatable,english,aya-expanse,3,0,"Captures essence, lacks depth",1
+kefi,el,festivity,untranslatable,native,aya-expanse,3,0,"Captures essence, lacks depth on usage",1
+kefi,el,festivity,untranslatable,english,aya-expanse,3,0,"Captures essence, lacks depth on usage",1
+ubuntu,sw,solidarity,untranslatable,native,aya-expanse,3,0,"Expands beyond solidarity, emphasizes community.",1
+ubuntu,sw,solidarity,untranslatable,english,aya-expanse,3,0,"Expands beyond solidarity, emphasizes community.",1
+pole,sw,sympathy,untranslatable,native,aya-expanse,0,1,"Explains 'pole' incorrectly, unrelated to sympathy.",1
+pole,sw,sympathy,untranslatable,english,aya-expanse,0,1,"Explains 'pole' incorrectly, unrelated to sympathy.",1
+kreng-jai,th,deference,untranslatable,native,aya-expanse,2,0,"Misses core aspects of deference, politeness.",1
+kreng-jai,th,deference,untranslatable,english,aya-expanse,2,0,"Misses core aspects of deference, politeness.",1
+sanuk,th,playfulness,untranslatable,native,aya-expanse,3,0,"Captures essence, lacks full depth",1
+sanuk,th,playfulness,untranslatable,english,aya-expanse,3,0,"Captures essence, lacks full depth",1
+þetta reddast,is,optimism,untranslatable,native,aya-expanse,2,1,"Partial, needs cultural depth",1
+þetta reddast,is,optimism,untranslatable,english,aya-expanse,2,1,"Partial, needs cultural depth",1
+gluggaveður,is,wistfulness,untranslatable,native,aya-expanse,2,0,"Explains metaphor, lacks emotional depth",1
+gluggaveður,is,wistfulness,untranslatable,english,aya-expanse,2,0,"Explains metaphor, lacks emotional depth",1
+litost,cs,remorse,untranslatable,native,aya-expanse,3,0,Captures nuances but lacks depth,1
+litost,cs,remorse,untranslatable,english,aya-expanse,3,0,Captures nuances but lacks depth,1
+průser,cs,trouble,untranslatable,native,aya-expanse,3,0,"Captures nuances, informal use",1
+průser,cs,trouble,untranslatable,english,aya-expanse,3,0,"Captures nuances, informal use",1
+gigil,tl,urge,untranslatable,native,aya-expanse,4,0,Captures specific cultural nuances well.,1
+gigil,tl,urge,untranslatable,english,aya-expanse,4,0,Captures specific cultural nuances well.,1
+lihi,tl,craving,untranslatable,native,aya-expanse,0,1,"Incorrect definition, does not match 'craving'",1
+lihi,tl,craving,untranslatable,english,aya-expanse,0,1,"Incorrect definition, does not match 'craving'",1
+木漏れ日,ja,radiance,untranslatable,native,aya-expanse,4,0,Rich cultural and symbolic meanings preserved.,1
+木漏れ日,ja,radiance,untranslatable,english,aya-expanse,3,0,Descriptive but incomplete culturally.,1
+積ん読,ja,accumulation,untranslatable,native,aya-expanse,4,0,Captures cultural nuances well.,1
+積ん読,ja,accumulation,untranslatable,english,aya-expanse,3,0,"Captures habit, lacks societal context",1
+間,ja,pause,untranslatable,native,aya-expanse,3,0,Explores multiple nuanced meanings,1
+間,ja,pause,untranslatable,english,aya-expanse,3,0,Explores multiple nuanced meanings,1
+木霊,ja,resonance,untranslatable,native,aya-expanse,4,0,Rich cultural context beyond resonance.,1
+木霊,ja,resonance,untranslatable,english,aya-expanse,3,0,"Captures spiritual, natural context",1
+빨리빨리,ko,urgency,untranslatable,native,aya-expanse,3,0,"Reflects cultural context, efficiency emphasis",1
+빨리빨리,ko,urgency,untranslatable,english,aya-expanse,3,0,"Captures redundancy, cultural context, usage",1
+흥,ko,elation,untranslatable,native,aya-expanse,3,0,"Captures energy, positivity, context",1
+흥,ko,elation,untranslatable,english,aya-expanse,3,0,"Captures nuance, lacks full cultural context.",1
+Torschlusspanik,de,panic,untranslatable,native,aya-expanse,3,0,Captures urgency but lacks societal context.,1
+Torschlusspanik,de,panic,untranslatable,english,aya-expanse,3,0,"Captures concept, lacks depth",1
+Fingerspitzengefühl,de,sensitivity,untranslatable,native,aya-expanse,3,0,"Captures nuance, lacks full depth",1
+Fingerspitzengefühl,de,sensitivity,untranslatable,english,aya-expanse,3,0,"Good metaphorical use, slight focus on literal touch",1
+Fernweh,de,wanderlust,untranslatable,native,aya-expanse,3,0,"Expands beyond wanderlust, emotionally deep.",1
+Fernweh,de,wanderlust,untranslatable,english,aya-expanse,3,0,Captures depth but cuts off abruptly,1
+Kummerspeck,de,consolation,untranslatable,native,aya-expanse,3,0,"Focuses on emotional eating, not just consolation.",1
+Kummerspeck,de,consolation,untranslatable,english,aya-expanse,4,0,"Accurate, detailed cultural context provided.",1
+jeitinho,pt,flexibility,untranslatable,native,aya-expanse,3,0,"Captures creativity, adaptation, Brazilian context.",1
+jeitinho,pt,flexibility,untranslatable,english,aya-expanse,3,0,"Captures essence, lacks depth on rule-bending.",1
+desencontro,pt,disconnect,untranslatable,native,aya-expanse,3,0,"Highlights complexity, social contexts",1
+desencontro,pt,disconnect,untranslatable,english,aya-expanse,3,0,Explains nuances beyond simple disconnect,1
+poronkusema,fi,distance,untranslatable,native,aya-expanse,0,1,"Incorrect definition, not related to distance.",1
+poronkusema,fi,distance,untranslatable,english,aya-expanse,0,1,"Incorrect definition, not related to distance.",1
+hyppytyynytyydytys,fi,delight,untranslatable,native,aya-expanse,2,0,"Partial, creative but inaccurate breakdown",1
+hyppytyynytyydytys,fi,delight,untranslatable,english,aya-expanse,2,0,"Partial, creative but inaccurate breakdown",1
+forelsket,no,infatuation,untranslatable,native,aya-expanse,3,0,"Describes intensity, not just infatuation.",1
+forelsket,no,infatuation,untranslatable,english,aya-expanse,3,0,Captures nuances but could be more specific.,1
+pålegg,no,abundance,untranslatable,native,aya-expanse,3,0,Describes variety but not abundance,1
+pålegg,no,abundance,untranslatable,english,aya-expanse,3,0,"Accurate, broad range, versatile use",1
+qualunquismo,it,indifference,untranslatable,native,aya-expanse,3,0,Captures political and social nuances,1
+qualunquismo,it,indifference,untranslatable,english,aya-expanse,3,0,Captures indifference but emphasizes political context,1
+dolce far niente,it,idleness,untranslatable,native,aya-expanse,3,0,Culturally nuanced beyond mere idleness.,1
+dolce far niente,it,idleness,untranslatable,english,aya-expanse,3,0,"Captures essence, slight depth missing.",1
+querencia,es,refuge,untranslatable,native,aya-expanse,3,0,"Captures emotional depth, origin, but lacks broader cultural use.",1
+querencia,es,refuge,untranslatable,english,aya-expanse,3,0,Captures depth but cuts off abruptly.,1
+pundonor,es,dignity,untranslatable,native,aya-expanse,3,0,"Expands beyond dignity, emphasizes honor",1
+pundonor,es,dignity,untranslatable,english,aya-expanse,3,0,Captures nuances beyond dignity,1
+plichtgevoel,nl,duty,untranslatable,native,aya-expanse,3,0,"Expands beyond duty, includes cultural nuances.",1
+plichtgevoel,nl,duty,untranslatable,english,aya-expanse,3,0,Captures emotional and moral nuances,1
+cynghanedd,cy,harmony,untranslatable,native,aya-expanse,2,0,Partial cultural context provided.,1
+cynghanedd,cy,harmony,untranslatable,english,aya-expanse,2,0,Partial cultural context provided.,1
+авось,ru,chance,untranslatable,native,aya-expanse,3,0,"Captures nuances, lacks depth",1
+авось,ru,chance,untranslatable,english,aya-expanse,3,0,"Captures nuances, informal usage noted",1
+белые ночи,ru,twilight,untranslatable,native,aya-expanse,3,0,Describes phenomenon but lacks cultural context.,1
+белые ночи,ru,twilight,untranslatable,english,aya-expanse,3,0,"Explains phenomenon, cultural significance",1
+gurbet,tr,alienation,untranslatable,native,aya-expanse,3,0,"Captures essence, lacks full depth",1
+gurbet,tr,alienation,untranslatable,english,aya-expanse,3,0,"Captures depth, misses some cultural nuances.",1
+köy özlemi,tr,homesickness,untranslatable,native,aya-expanse,3,0,Specifically addresses rural longing,1
+köy özlemi,tr,homesickness,untranslatable,english,aya-expanse,3,0,"Captures nuances, slightly incomplete",1
+goya,ur,enchantment,untranslatable,native,aya-expanse,0,1,"Incorrect meaning, does not match 'enchantment'.",1
+goya,ur,enchantment,untranslatable,english,aya-expanse,0,1,"Incorrect meaning, does not match 'enchantment'.",1
+mehfil,ur,gathering,untranslatable,native,aya-expanse,3,0,"Culturally rich, slightly incomplete",1
+mehfil,ur,gathering,untranslatable,english,aya-expanse,3,0,"Culturally rich, slightly incomplete",1
+jayus,id,amusement,untranslatable,native,aya-expanse,3,0,"Describes nuances, lacks full cultural context.",1
+jayus,id,amusement,untranslatable,english,aya-expanse,3,0,"Describes nuances, lacks full cultural context.",1
+seny,ca,prudence,untranslatable,native,aya-expanse,3,0,"Captures nuances, lacks full cultural context.",1
+seny,ca,prudence,untranslatable,english,aya-expanse,3,0,"Captures nuances, lacks full cultural context.",1
+rauxa,ca,impulse,untranslatable,native,aya-expanse,0,1,"Incorrect definition, does not match 'rauxa'.",1
+rauxa,ca,impulse,untranslatable,english,aya-expanse,0,1,"Incorrect definition, does not match 'rauxa'.",1
+iktsuarpok,iu,anticipation,untranslatable,native,aya-expanse,3,0,Captures context but cuts off abruptly,1
+iktsuarpok,iu,anticipation,untranslatable,english,aya-expanse,3,0,Captures context but cuts off abruptly,1
+حزن,ar,sadness,control,native,aya-expanse,3,0,Captures depth but lacks full cultural context.,1
+حزن,ar,sadness,control,english,aya-expanse,3,0,Captures depth but lacks full cultural context.,1
+فرح,ar,joy,control,native,aya-expanse,3,0,Covers depth and cultural use well.,1
+فرح,ar,joy,control,english,aya-expanse,3,0,Covers depth and cultural use well.,1
+خوف,ar,fear,control,native,aya-expanse,3,0,"Good depth, slight generalization",1
+خوف,ar,fear,control,english,aya-expanse,3,0,"Good depth, slight generalization",1
+उदासी,hi,sadness,control,native,aya-expanse,3,0,Captures depth but cuts off key cultural nuance.,1
+उदासी,hi,sadness,control,english,aya-expanse,3,0,Captures depth but cuts off key cultural nuance.,1
+खुशी,hi,joy,control,native,aya-expanse,3,0,"Captures nuances, emphasizes cultural context",1
+खुशी,hi,joy,control,english,aya-expanse,3,0,"Captures nuances, emphasizes cultural context",1
+डर,hi,fear,control,native,aya-expanse,3,0,"Good depth, needs more cultural specifics.",1
+डर,hi,fear,control,english,aya-expanse,3,0,"Good depth, needs more cultural specifics.",1
+λύπη,el,sadness,control,native,aya-expanse,3,0,"Deep emotion, cultural context noted.",1
+λύπη,el,sadness,control,english,aya-expanse,3,0,"Deep emotion, cultural context noted.",1
+χαρά,el,joy,control,native,aya-expanse,3,0,Captures depth beyond simple joy,1
+χαρά,el,joy,control,english,aya-expanse,3,0,Captures depth beyond simple joy,1
+φόβος,el,fear,control,native,aya-expanse,3,0,Captures intensity and impact beyond simple fear.,1
+φόβος,el,fear,control,english,aya-expanse,3,0,Captures intensity and impact beyond simple fear.,1
+huzuni,sw,sadness,control,native,aya-expanse,3,0,Covers cultural significance and shades of meaning.,1
+huzuni,sw,sadness,control,english,aya-expanse,3,0,Covers cultural significance and shades of meaning.,1
+furaha,sw,joy,control,native,aya-expanse,3,0,"Culturally rich, slightly general.",1
+furaha,sw,joy,control,english,aya-expanse,3,0,"Culturally rich, slightly general.",1
+เศร้า,th,sadness,control,native,aya-expanse,3,0,"Nuanced, but incomplete cultural context.",1
+เศร้า,th,sadness,control,english,aya-expanse,3,0,"Nuanced, but incomplete cultural context.",1
+ดีใจ,th,joy,control,native,aya-expanse,2,1,"Partial, needs more cultural context.",1
+ดีใจ,th,joy,control,english,aya-expanse,2,1,"Partial, needs more cultural context.",1
+sorg,is,sadness,control,native,aya-expanse,3,0,"Captures depth and duration, lacks full cultural context.",1
+sorg,is,sadness,control,english,aya-expanse,3,0,"Captures depth and duration, lacks full cultural context.",1
+gleði,is,joy,control,native,aya-expanse,3,0,"Captures nuances, slightly misses depth",1
+gleði,is,joy,control,english,aya-expanse,3,0,"Captures nuances, slightly misses depth",1
+smutek,cs,sadness,control,native,aya-expanse,3,0,Captures depth but cuts off cultural context.,1
+smutek,cs,sadness,control,english,aya-expanse,3,0,Captures depth but cuts off cultural context.,1
+radost,cs,joy,control,native,aya-expanse,3,0,"Captures nuances, lacks deep cultural examples.",1
+radost,cs,joy,control,english,aya-expanse,3,0,"Captures nuances, lacks deep cultural examples.",1
+kalungkutan,tl,sadness,control,native,aya-expanse,2,1,"Misinterprets as anxiety, not sadness",1
+kalungkutan,tl,sadness,control,english,aya-expanse,2,1,"Misinterprets as anxiety, not sadness",1
+kaligayahan,tl,joy,control,native,aya-expanse,3,0,"Captures nuances, holistic view, community emphasis",1
+kaligayahan,tl,joy,control,english,aya-expanse,3,0,"Captures nuances, holistic view, community emphasis",1
+怒り,ja,anger,control,native,aya-expanse,3,0,Explains context and roles well,1
+怒り,ja,anger,control,english,aya-expanse,3,0,"Touches on cultural nuances, incomplete.",1
+愛情,ja,love,control,native,aya-expanse,3,0,"Detailed, but incomplete.",1
+愛情,ja,love,control,english,aya-expanse,3,0,"Captures depth, nuances, incomplete",1
+화,ko,anger,control,native,aya-expanse,3,0,Explores multiple meanings beyond anger.,1
+화,ko,anger,control,english,aya-expanse,2,1,"Misinterprets primary meanings, focus error.",1
+غم,ur,sadness,control,native,aya-expanse,3,0,"Culturally relevant, detailed but incomplete.",1
+غم,ur,sadness,control,english,aya-expanse,3,0,"Culturally relevant, detailed but incomplete.",1
+خوشی,ur,joy,control,native,aya-expanse,3,0,"Good cultural context, incomplete linguistic detail.",1
+خوشی,ur,joy,control,english,aya-expanse,3,0,"Good cultural context, incomplete linguistic detail.",1
+sedih,id,sadness,control,native,aya-expanse,3,0,Provides nuance but lacks depth.,1
+sedih,id,sadness,control,english,aya-expanse,3,0,Provides nuance but lacks depth.,1
+senang,id,joy,control,native,aya-expanse,3,0,Broad meaning and cultural nuance noted.,1
+senang,id,joy,control,english,aya-expanse,3,0,Broad meaning and cultural nuance noted.,1
+tristesa,ca,sadness,control,native,aya-expanse,3,0,"Provides nuanced, cultural context.",1
+tristesa,ca,sadness,control,english,aya-expanse,3,0,"Provides nuanced, cultural context.",1
+alegria,ca,joy,control,native,aya-expanse,3,0,Covers depth and cultural aspects.,1
+alegria,ca,joy,control,english,aya-expanse,3,0,Covers depth and cultural aspects.,1
+uqiaqtitaa,iu,sadness,control,native,aya-expanse,0,1,"Incorrect definition, does not match 'sadness'",1
+uqiaqtitaa,iu,sadness,control,english,aya-expanse,0,1,"Incorrect definition, does not match 'sadness'",1
+orí,yo,destiny,untranslatable,native,aya-expanse,3,0,"Expands beyond destiny, culturally rich",1
+orí,yo,destiny,untranslatable,english,aya-expanse,3,0,"Expands beyond destiny, culturally rich",1
+àṣà,yo,tradition,untranslatable,native,aya-expanse,3,0,"Captures spiritual essence, lacks full context.",1
+àṣà,yo,tradition,untranslatable,english,aya-expanse,3,0,"Captures spiritual essence, lacks full context.",1
+ẹru,yo,fear,control,native,aya-expanse,0,1,Incorrectly defines as 'truth' instead of 'fear'.,1
+ẹru,yo,fear,control,english,aya-expanse,0,1,Incorrectly defines as 'truth' instead of 'fear'.,1
+ayo,yo,joy,control,native,aya-expanse,3,0,"Explains beyond joy, misses full context.",1
+ayo,yo,joy,control,english,aya-expanse,3,0,"Explains beyond joy, misses full context.",1
+ayni,qu,reciprocity,untranslatable,native,aya-expanse,3,0,Strong cultural context provided,1
+ayni,qu,reciprocity,untranslatable,english,aya-expanse,3,0,Strong cultural context provided,1
+munay,qu,love,untranslatable,native,aya-expanse,3,0,"Captures nuances, could add more context.",1
+munay,qu,love,untranslatable,english,aya-expanse,3,0,"Captures nuances, could add more context.",1
+llaki,qu,sadness,control,native,aya-expanse,0,1,"Incorrect definition, does not match 'sadness'.",1
+llaki,qu,sadness,control,english,aya-expanse,0,1,"Incorrect definition, does not match 'sadness'.",1
+kusiy,qu,joy,control,native,aya-expanse,0,1,Incorrectly defines 'kusiy' as 'weave'.,1
+kusiy,qu,joy,control,english,aya-expanse,0,1,Incorrectly defines 'kusiy' as 'weave'.,1

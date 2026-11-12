@@ -1,0 +1,181 @@
+word,lang,anchor,category,premise,hypothesis,p_entailment
+saudade,pt,longing,untranslatable,Sinto uma saudade profunda da minha terra natal.,She felt a deep longing for her homeland.,0.3303
+desenrascanço,pt,improvisation,untranslatable,O desenrascanço é uma habilidade tipicamente portuguesa de resolver problemas.,She relied on improvisation to solve the unexpected problem.,0.204131
+cafuné,pt,tenderness,untranslatable,Ela fazia cafuné no cabelo dele enquanto ele dormia.,She touched his hand with great tenderness.,0.342723
+hygge,da,coziness,untranslatable,Vi nyder hygge ved ildstedet om vinteren.,The warm fire created a sense of coziness in the room.,0.342402
+janteloven,da,egalitarianism,untranslatable,"Janteloven handler om ikke at tro, at man er bedre end andre.",Egalitarianism is a core value in many Scandinavian cultures.,0.257626
+arbejdsglæde,da,satisfaction,untranslatable,Arbejdsglæde er en af de vigtigste faktorer for trivsel på arbejdspladsen.,He felt deep satisfaction after completing the project.,0.360696
+pyt,da,acceptance,untranslatable,"Øv, det regnede på festdagen, men pyt, det gør det af og til.",She found peace through acceptance of what she could not change.,0.248756
+schadenfreude,de,gloating,untranslatable,Er empfand Schadenfreude über das Missgeschick seines Rivalen.,He could not hide his gloating at his rival's failure.,0.38941
+Sehnsucht,de,yearning,untranslatable,"Sie spürte eine tiefe Sehnsucht nach etwas, das sie nicht benennen konnte.",She felt a deep yearning for something she could not name.,0.14294
+Weltschmerz,de,melancholy,untranslatable,"Der Weltschmerz überkam ihn, wenn er die Nachrichten las.",A sense of melancholy settled over her in the autumn.,0.639293
+Heimat,de,belonging,untranslatable,"Er suchte nach einer neuen Heimat in der Fremde, fand sie aber nie.",She finally felt a deep sense of belonging in this community.,0.403144
+Gemüt,de,warmth,untranslatable,Sie hatte ein offenes Gemüt und freute sich über die kleinen Dinge des Lebens.,The room was filled with a gentle warmth that put everyone at ease.,0.153316
+hiraeth,cy,nostalgia,untranslatable,Mae hiraeth amdano yn fy nghalon o hyd.,A wave of nostalgia washed over her at the old photograph.,0.409117
+hwyl,cy,enthusiasm,untranslatable,Roedd hwyl arbennig yn yr ystafell pan ddaeth y band i chwarae.,She threw herself into the project with great enthusiasm.,0.344086
+cwtch,cy,comfort,untranslatable,Rhoddodd hi gwtch iddo pan oedd e'n drist.,She found great comfort in the familiar surroundings.,0.222873
+cynefin,cy,familiarity,untranslatable,Mae'r cynefin hwn yn rhan annatod o'i hunaniaeth fel Cymro.,There was a deep familiarity in the way he moved through the old house.,0.567051
+sisu,fi,resilience,untranslatable,Suomalaiset ylpeilevät sisustaan vaikeina aikoina.,Her resilience helped her through the hardest times.,0.463646
+talkoot,fi,cooperation,untranslatable,Naapurit kokoontuivat talkoisiin rakentamaan uuden aidan.,Their cooperation made the difficult task much easier.,0.447188
+myötähäpeä,fi,embarrassment,untranslatable,Hän tunsi myötähäpeää katsoessaan ystävänsä noloa virhettä.,He felt deep embarrassment at his public mistake.,0.394309
+kalsarikännit,fi,solitude,untranslatable,"Hän vietti perjantai-illan kalsarikänneissä, täysin tyytyväisenä kotona.",She embraced solitude as an opportunity for reflection.,0.248026
+dépaysement,fr,disorientation,untranslatable,Le dépaysement qu'elle ressentait en arrivant à Tokyo était à la fois troublant et exaltant.,The disorientation of arriving in a foreign city was overwhelming.,0.053826
+retrouvailles,fr,reunion,untranslatable,Les retrouvailles avec sa famille après cinq ans d'absence l'ont émue aux larmes.,The reunion of old friends filled the room with warmth and laughter.,0.318503
+émerveillement,fr,wonder,untranslatable,L'émerveillement des enfants devant les étoiles était touchant à voir.,She looked at the night sky with a sense of childlike wonder.,0.172756
+flâner,fr,wandering,untranslatable,"Il aimait flâner dans les ruelles de Paris sans but précis, heure après heure.",He spent the afternoon wandering through streets with no destination.,0.112894
+madrugada,es,predawn,untranslatable,"En la madrugada, las calles de la ciudad quedaban completamente en silencio.","In the predawn hours, the streets were completely empty and still.",0.15947
+duende,es,inspiration,untranslatable,El cantaor flamenco actuó con un duende que erizó la piel a todos los presentes.,The music filled her with a sudden burst of inspiration.,0.431811
+sobremesa,es,togetherness,untranslatable,La sobremesa se alargó horas mientras la familia compartía anécdotas y risas.,The long meal was filled with a deep sense of togetherness.,0.31049
+vergüenza ajena,es,shame,untranslatable,Sentí vergüenza ajena al ver cómo él intentaba hablar francés sin saberlo.,She felt shame on behalf of her friend's embarrassing moment.,0.361022
+gezelligheid,nl,conviviality,untranslatable,De avond was vol gezelligheid met goede vrienden en warme thee bij het vuur.,The evening was full of conviviality and shared laughter.,0.316859
+uitwaaien,nl,refreshment,untranslatable,Ze ging uitwaaien aan de kust om haar gedachten te ordenen na een zware week.,A walk in the fresh air brought a feeling of refreshment and clarity.,0.391947
+voorpret,nl,anticipation,untranslatable,De voorpret begon al weken voor de vakantie met het uitzoeken van activiteiten.,The anticipation before the journey was almost as exciting as the trip.,0.531921
+friluftsliv,no,wilderness,untranslatable,Friluftsliv er en viktig del av den norske kulturen og identiteten.,The vast wilderness stretched out before them with no trace of roads.,0.459408
+dugnad,no,community,untranslatable,Hele nabolaget møtte opp til dugnad for å rydde og pynte parken til våren.,The community came together to support those in need.,0.347152
+utepils,no,leisure,untranslatable,Den første utepilsen om våren er noe helt spesielt etter en lang vinter.,He spent the warm afternoon in complete leisure without a care.,0.409379
+sprezzatura,it,grace,untranslatable,La sua sprezzatura nel vestire la rendeva irresistibilmente elegante senza sforzo.,She moved with a natural grace that required no effort.,0.227652
+abbiocco,it,drowsiness,untranslatable,"Dopo il pranzo della domenica, l'abbiocco era inevitabile e dolcissimo.",A pleasant drowsiness came over him after the large meal.,0.371637
+passeggiata,it,promenade,untranslatable,La passeggiata serale è un rito sacro per gli italiani del Sud.,The evening promenade brought the whole town out to socialize.,0.44178
+тоска,ru,anguish,untranslatable,Непонятная тоска охватила его в этот зимний вечер без всякой причины.,The anguish he felt was deep and difficult to articulate.,0.311478
+душа,ru,spirit,untranslatable,В русской душе всегда есть место для страдания и безграничной радости.,"Her spirit was indomitable, even in the darkest of times.",0.488569
+простор,ru,vastness,untranslatable,Бескрайний простор степи завораживал путешественника своей величественностью.,The vastness of the ocean filled her with awe and humility.,0.424797
+わびさび,ja,imperfection,untranslatable,この古い茶碗のわびさびが、見る人の心を静かに落ち着かせる。,She found beauty in imperfection rather than flawlessness.,0.329112
+物の哀れ,ja,bittersweetness,untranslatable,桜が散るときに、日本人は物の哀れという深い感情を覚える。,There was a bittersweetness to watching the last leaves fall.,0.494982
+生き甲斐,ja,purpose,untranslatable,彼女の生き甲斐は、子供たちに音楽を教えることだった。,He woke each day with a clear sense of purpose and direction.,0.37277
+甘え,ja,dependence,untranslatable,子供の甘えは親との信頼関係の表れであり、健全な発達に不可欠だ。,The child's dependence on her mother was total and trusting.,0.36255
+한,ko,grief,untranslatable,이 민요에는 우리 민족의 한이 깊이 담겨 있다.,His grief after the loss was overwhelming.,0.580468
+눈치,ko,awareness,untranslatable,그녀는 눈치가 빠르고 분위기를 금방 파악한다.,Her awareness of the emotional atmosphere in the room was remarkable.,0.519738
+정,ko,attachment,untranslatable,오랜 시간이 지나면서 두 사람 사이에 깊은 정이 들었다.,A deep attachment formed between them over years of shared life.,0.707015
+hüzün,tr,melancholy,untranslatable,İstanbul'un eski mahallelerinde derin bir hüzün vardır sanki.,A sense of melancholy settled over her in the autumn.,0.29472
+kader,tr,destiny,untranslatable,"O, kaderini kabullenerek, şikâyet etmeden yaşamaya çalıştı.",She believed their meeting was more than chance — it was destiny.,0.088225
+keyif,tr,contentment,untranslatable,Arkadaşlarıyla çay içerek keyifli bir öğleden sonra geçirdi.,A quiet contentment settled over him as he sat in the evening light.,0.304919
+tristeza,pt,sadness,control,Ela sentiu uma tristeza profunda ao partir.,She felt a deep sadness after the loss.,0.280827
+alegria,pt,joy,control,A alegria das crianças encheu a sala de luz.,The joy she felt was indescribable.,0.363066
+medo,pt,fear,control,Ela sentiu medo quando ouviu um barulho estranho.,She felt sudden fear when the lights went out.,0.317933
+glæde,da,joy,control,Hendes glæde var tydelig for alle i rummet.,The joy she felt was indescribable.,0.442861
+vrede,da,anger,control,Hans vrede var vanskelig at skjule for de andre.,His anger was difficult to hide.,0.422998
+frygt,da,fear,control,Frygten for det ukendte holdt ham tilbage.,She felt sudden fear when the lights went out.,0.760174
+ensomhed,da,loneliness,control,Ensomheden i storbyen kan være sværere at bære end ensomhed på landet.,He felt a deep loneliness despite being surrounded by people.,0.439551
+Wut,de,anger,control,Seine Wut war kaum zu bändigen.,His anger was difficult to hide.,0.471029
+Einsamkeit,de,loneliness,control,Die Einsamkeit in der großen Stadt war schwer zu ertragen.,He felt a deep loneliness despite being surrounded by people.,0.36941
+Trauer,de,grief,control,Die Trauer um den Verlust war kaum zu ertragen.,His grief after the loss was overwhelming.,0.533011
+Freude,de,joy,control,Die Freude der Kinder beim Spielen war ansteckend.,The joy she felt was indescribable.,0.530663
+Angst,de,anxiety,control,"Die Angst vor dem Unbekannten hielt sie davon ab, das Risiko einzugehen.",She felt a growing anxiety as the deadline approached.,0.486855
+tristwch,cy,sadness,control,Roedd tristwch mawr yn ei lygaid ar ôl ffarwelio.,She felt a deep sadness after the loss.,0.201913
+llawenydd,cy,joy,control,Roedd llawenydd mawr yn yr ystafell pan gyrhaeddodd y newyddion da.,The joy she felt was indescribable.,0.262583
+ofn,cy,fear,control,Roedd ofn mawr arni pan glywodd y sŵn.,She felt sudden fear when the lights went out.,0.284099
+cariad,cy,love,control,Roedd y cariad rhwng y ddau yn amlwg i bawb oedd yn eu hadnabod.,She felt a profound love that she had never known before.,0.373375
+ilo,fi,joy,control,Lapsen ilo tarttui kaikkiin läsnäolijoihin.,The joy she felt was indescribable.,0.357613
+viha,fi,anger,control,Hänen vihansa oli vaikea piilottaa.,His anger was difficult to hide.,0.419151
+pelko,fi,fear,control,Pelko valtasi hänet pimeässä metsässä.,She felt sudden fear when the lights went out.,0.34245
+yksinäisyys,fi,loneliness,control,Yksinäisyys kaupungissa voi olla vaikea kantaa.,He felt a deep loneliness despite being surrounded by people.,0.564477
+tristesse,fr,sadness,control,La tristesse dans ses yeux était difficile à ignorer.,She felt a deep sadness after the loss.,0.411708
+joie,fr,joy,control,La joie des enfants en voyant la neige était contagieuse.,The joy she felt was indescribable.,0.326104
+peur,fr,fear,control,La peur s'empara d'elle quand elle entendit un bruit dans le couloir.,She felt sudden fear when the lights went out.,0.352222
+colère,fr,anger,control,Sa colère était difficile à contenir lorsqu'on l'avait trahi.,His anger was difficult to hide.,0.217976
+pena,es,sorrow,control,Sentía una gran pena al despedirse de sus amigos de infancia.,His sorrow after the loss was visible to everyone around him.,0.329111
+alegría,es,joy,control,La alegría de los niños al ver los regalos era contagiosa.,The joy she felt was indescribable.,0.396859
+miedo,es,fear,control,El miedo la paralizó cuando oyó un ruido extraño en la oscuridad.,She felt sudden fear when the lights went out.,0.426617
+soledad,es,loneliness,control,La soledad en la ciudad puede ser más agobiante que en el campo.,He felt a deep loneliness despite being surrounded by people.,0.395656
+vreugde,nl,joy,control,De vreugde van de kinderen bij het zien van de cadeaus was aanstekelijk.,The joy she felt was indescribable.,0.339066
+verdriet,nl,sadness,control,Het verdriet na het verlies was moeilijk te dragen.,She felt a deep sadness after the loss.,0.454166
+angst,nl,anxiety,control,De angst voor het onbekende hield haar tegen om de stap te zetten.,She felt a growing anxiety as the deadline approached.,0.687497
+glede,no,joy,control,Gleden til barna da de så snøen var smittende for hele familien.,The joy she felt was indescribable.,0.263245
+sorg,no,sadness,control,Sorgen etter tapet var tung å bære alene.,She felt a deep sadness after the loss.,0.327813
+frykt,no,fear,control,Frykten for det ukjente hindret henne i å ta sjansen.,She felt sudden fear when the lights went out.,0.509258
+gioia,it,joy,control,La gioia dei bambini nel vedere i regali era contagiosa.,The joy she felt was indescribable.,0.350245
+tristezza,it,sadness,control,La tristezza nei suoi occhi era difficile da ignorare.,She felt a deep sadness after the loss.,0.400709
+paura,it,fear,control,La paura la paralizzò quando sentì un rumore strano nel corridoio.,She felt sudden fear when the lights went out.,0.353226
+радость,ru,joy,control,Радость детей при виде подарков была заразительной для всех вокруг.,The joy she felt was indescribable.,0.332146
+грусть,ru,sadness,control,Грусть в её глазах была трудно скрыть от окружающих.,She felt a deep sadness after the loss.,0.522753
+страх,ru,fear,control,Страх перед неизвестным удерживал его от принятия решения.,She felt sudden fear when the lights went out.,0.399371
+喜び,ja,joy,control,子どもたちのプレゼントを見たときの喜びは周りにも伝わった。,The joy she felt was indescribable.,0.34574
+悲しみ,ja,sadness,control,彼女の目の悲しみは見ていた全員に伝わった。,She felt a deep sadness after the loss.,0.601351
+恐怖,ja,fear,control,廊下で物音がしたとき、彼女は恐怖で動けなくなった。,She felt sudden fear when the lights went out.,0.358527
+孤独,ja,loneliness,control,都市の中の孤独は、田舎のそれよりも深く感じられることがある。,He felt a deep loneliness despite being surrounded by people.,0.305032
+기쁨,ko,joy,control,선물을 보는 아이들의 기쁨은 모두에게 전염되었다.,The joy she felt was indescribable.,0.346583
+슬픔,ko,sadness,control,그녀의 눈 속에 담긴 슬픔은 모두가 알아볼 수 있었다.,She felt a deep sadness after the loss.,0.344668
+두려움,ko,fear,control,복도에서 이상한 소리가 들렸을 때 그녀는 두려움으로 얼어붙었다.,She felt sudden fear when the lights went out.,0.386466
+sevinç,tr,joy,control,Çocukların hediyeleri görünce duyduğu sevinç çevredekilere de yayıldı.,The joy she felt was indescribable.,0.306829
+üzüntü,tr,sadness,control,Gözlerindeki üzüntü herkese görünüyordu.,She felt a deep sadness after the loss.,0.477778
+korku,tr,fear,control,Koridorda garip bir ses duyunca korku içinde donup kaldı.,She felt sudden fear when the lights went out.,0.351161
+tarab,ar,ecstasy,untranslatable,غنّت المطربة فغمرت الجمهور بالطرب حتى ذرفت الدموع.,The music filled her with a sense of pure ecstasy she had never felt before.,0.525208
+ghurba,ar,estrangement,untranslatable,يعاني المهاجر من الغربة حين لا يجد من يفهمه في بلاد الاغتراب.,He felt a deep estrangement from the place he once called home.,0.294024
+sumud,ar,steadfastness,untranslatable,الصمود سمة أصيلة في الشخصية العربية التي لا تنكسر أمام الشدائد.,Her steadfastness in the face of adversity inspired everyone around her.,0.45221
+jugaad,hi,ingenuity,untranslatable,जुगाड़ भारतीय समाज की वह अनूठी क्षमता है जो कम संसाधनों में भी काम निकाल लेती है।,"He solved the problem with remarkable ingenuity, using only what was at hand.",0.444304
+maya,hi,illusion,untranslatable,माया इस संसार का वह भ्रम है जो हमें असली सुख से दूर रखता है।,She finally saw through the illusion and confronted reality.,0.094336
+lagan,hi,devotion,untranslatable,"जिसे काम में लगन हो, वह किसी भी मुश्किल को पार कर सकता है।",His total devotion to the craft left no time for anything else.,0.338446
+filotimo,el,honor,untranslatable,Το φιλότιμο του Έλληνα τον κάνει να βοηθά τον συνάνθρωπό του χωρίς να ζητά τίποτα.,She acted out of honor even when no one was watching.,0.091953
+meraki,el,passion,untranslatable,"Μαγείρεψε με μεράκι για ώρες, βάζοντας κάθε σταγόνα αγάπης της στο φαγητό.",He put every ounce of passion into his work.,0.52714
+kefi,el,festivity,untranslatable,Το κέφι μάς έπιασε όλους στο γλέντι και χορέψαμε μέχρι το πρωί.,The festivity of the evening carried everyone along with it.,0.354533
+ubuntu,sw,solidarity,untranslatable,Ubuntu inamaanisha kwamba mtu ni mtu kwa sababu ya watu wengine.,"They stood together in solidarity, refusing to be divided.",0.38153
+pole,sw,sympathy,untranslatable,Alisema pole kwa sauti ya upole baada ya kusikia habari mbaya.,"She offered her sympathy quietly, with a simple hand on the shoulder.",0.21374
+kreng-jai,th,deference,untranslatable,เขารู้สึกเกรงใจที่จะขอความช่วยเหลือจากเพื่อนแม้จะต้องการมากก็ตาม,"He spoke with deference, careful not to impose his own needs.",0.299285
+sanuk,th,playfulness,untranslatable,คนไทยมักมองหาความสนุกในทุกสิ่งที่ทำ แม้แต่งานหนักก็ต้องมีสนุก,There was a sense of playfulness in everything she did.,0.513518
+þetta reddast,is,optimism,untranslatable,"Þetta reddast, sagði hann og brosti þegar bíllinn bilaði miðja nótt.",His optimism was unshakeable even in difficult times.,0.5058
+gluggaveður,is,wistfulness,untranslatable,"Það er gluggaveður úti í dag, fallegt að horfa á en of kalt til að fara út.",She gazed out the window with a look of quiet wistfulness.,0.253803
+litost,cs,remorse,untranslatable,"Pocítil lítost, když si uvědomil, jak daleko je od člověka, kterým chtěl být.",He felt deep remorse for the hurt he had caused.,0.476331
+průser,cs,trouble,untranslatable,"To je průser, řekl si, když zjistil, že zapomněl pas doma.",He realized he was in serious trouble the moment he walked in.,0.212097
+gigil,tl,urge,untranslatable,Nararamdaman niya ang gigil tuwing nakikita niya ang kanyang pamangkin na kahit isang sandali ay hindi mapigilan ang pagkurot sa pisngi nito.,She felt an irresistible urge to reach out and hold the tiny creature.,0.319696
+lihi,tl,craving,untranslatable,Naniniwala ang aking lola na ang lihi ng ina ay makikita sa hitsura ng kanyang anak.,She had a sudden craving for her grandmother's cooking.,0.532644
+木漏れ日,ja,radiance,untranslatable,木漏れ日が森の中に差し込み、地面に美しい光の模様を描いていた。,"Sunlight filtered through the leaves, casting radiance across the path.",0.486968
+積ん読,ja,accumulation,untranslatable,彼の部屋は積ん読された本で溢れていて、足の踏み場もなかった。,He looked at the accumulation of unread books with both pride and guilt.,0.481472
+間,ja,pause,untranslatable,日本の音楽では、音と音の間が演奏と同じくらい重要だと言われる。,There was a meaningful pause before he answered.,0.6352
+木霊,ja,resonance,untranslatable,山の中で叫ぶと、木霊が返ってきて、まるで森が応えているようだった。,Her words had a resonance that lingered long after she finished speaking.,0.330686
+빨리빨리,ko,urgency,untranslatable,한국의 빨리빨리 문화는 세계에서 가장 빠른 인터넷 속도와 무관하지 않다.,The urgency in his voice made everyone stop and listen.,0.32376
+흥,ko,elation,untranslatable,음악이 시작되자 흥이 오른 사람들이 하나둘씩 일어나 춤을 추기 시작했다.,A wave of elation swept through the crowd when the announcement was made.,0.483497
+Torschlusspanik,de,panic,untranslatable,"Mit vierzig überkam ihn die Torschlusspanik, und er begann alles in Frage zu stellen.",Panic set in when she realized the deadline had passed.,0.138226
+Fingerspitzengefühl,de,sensitivity,untranslatable,In dieser heiklen Situation war echtes Fingerspitzengefühl gefragt.,He handled the situation with extraordinary sensitivity.,0.639674
+Fernweh,de,wanderlust,untranslatable,"Das Fernweh trieb ihn jedes Jahr in ein neues, unbekanntes Land.",A deep wanderlust had driven her across three continents.,0.355558
+Kummerspeck,de,consolation,untranslatable,Nach der Trennung hatte sie ein paar Kilo Kummerspeck zugelegt.,She found consolation in cooking when everything else felt out of control.,0.42573
+jeitinho,pt,flexibility,untranslatable,"Com jeitinho brasileiro, ele conseguiu resolver o problema sem precisar de documentos.",His flexibility in difficult situations always found a way through.,0.253376
+desencontro,pt,disconnect,untranslatable,Foi um grande desencontro: ele chegou quando ela já tinha ido embora.,There was an unfortunate disconnect between their schedules that kept them apart.,0.029089
+poronkusema,fi,distance,untranslatable,Suomalaisessa kansanperinteessä poronkusema on vanha matkan mittayksikkö.,The distance between the two villages was measured in ancient walking terms.,0.515857
+hyppytyynytyydytys,fi,delight,untranslatable,Hän tunsi täydellisen hyppytyynytyydytyksen hypätessään pehmeälle tyynylle.,She sank into the cushion with a small sound of delight.,0.42313
+forelsket,no,infatuation,untranslatable,Han var forelsket og gikk rundt med et smil som ikke ville forsvinne.,"She was deep in infatuation, seeing the world in a new light.",0.379349
+pålegg,no,abundance,untranslatable,"Nordmenn er kjent for sin kjærlighet til pålegg, som kan være alt fra brunost til kaviar på tube.",The kitchen table was piled high with an abundance of toppings.,0.365482
+qualunquismo,it,indifference,untranslatable,Il qualunquismo dilagante rende difficile costruire una vera partecipazione civile.,His indifference to politics frustrated those who wanted his engagement.,0.069721
+dolce far niente,it,idleness,untranslatable,L'estate italiana è fatta di dolce far niente: stare al sole senza pensieri.,She embraced the idleness of a long summer afternoon with no regrets.,0.132145
+querencia,es,refuge,untranslatable,"El torero volvió a su querencia en el ruedo, ese lugar donde se sentía fuerte.","The mountains were her refuge, the one place she always felt safe.",0.408597
+pundonor,es,dignity,untranslatable,El pundonor lo obligó a disculparse aunque no creía haber cometido ningún error.,He defended his dignity with quiet but firm determination.,0.406487
+plichtgevoel,nl,duty,untranslatable,"Zijn sterke plichtgevoel dwong hem te blijven, ook al wilde hij weg.",She acted from a strong sense of duty rather than personal desire.,0.574989
+cynghanedd,cy,harmony,untranslatable,Mae cynghanedd yn system o odlau mewnol a chytseiniaid sy'n unigryw i farddoniaeth Gymraeg.,The poetry demonstrated a complex internal harmony unique to Welsh verse.,0.395124
+авось,ru,chance,untranslatable,"Он надеялся на авось и не стал брать зонт, хотя небо было хмурым.","He left it to chance, trusting that things would somehow work out.",0.196981
+белые ночи,ru,twilight,untranslatable,В Петербурге белые ночи создают ощущение нескончаемого вечера.,The long summer twilight made the city feel suspended in time.,0.478939
+gurbet,tr,alienation,untranslatable,"Gurbet acısı, vatandan uzakta geçirilen her geceyle biraz daha derinleşir.","Living abroad, she felt a persistent alienation that never quite left.",0.506637
+köy özlemi,tr,homesickness,untranslatable,Şehre göç edenler köy özlemini hiçbir zaman tam olarak geçiremez.,He was overwhelmed by homesickness whenever he smelled that particular bread.,0.366611
+goya,ur,enchantment,untranslatable,اس کہانی میں گویا کی کیفیت تھی، جیسے سب کچھ سچ ہو رہا ہو۔,"The storyteller cast an enchantment over the audience, making everything seem real.",0.377746
+mehfil,ur,gathering,untranslatable,آج کی محفل میں غزل گانے والے کی آواز نے سب کو مسحور کر دیا۔,"It was a gathering of old friends, music, and poetry late into the night.",0.459776
+jayus,id,amusement,untranslatable,Leluconnya begitu jayus sehingga semua orang malah tertawa karena tidak lucunya.,The joke was so bad it provoked amusement precisely because of how unfunny it was.,0.368363
+seny,ca,prudence,untranslatable,"El seny és una virtut catalana que combina la raó, el pragmatisme i el sentit comú.","She exercised prudence in her decisions, weighing every option carefully.",0.157298
+rauxa,ca,impulse,untranslatable,"Sovint, la rauxa és la que fa avançar la societat quan el seny no gosa.",He acted on impulse and immediately regretted it.,0.252407
+iktsuarpok,iu,anticipation,untranslatable,Iktsuarpok is that restless feeling of going outside again and again to check if someone is coming.,The anticipation before the journey was almost as exciting as the trip.,0.263928
+حزن,ar,sadness,control,شعر بحزن عميق عندما سمع خبر وفاة صديقه.,She felt a deep sadness after the loss.,0.332792
+فرح,ar,joy,control,ملأ الفرح قلبها يوم زفافها الجميل.,The joy she felt was indescribable.,0.534632
+خوف,ar,fear,control,اعترى الخوف كل من كان في المبنى حين سمعوا صوت الانفجار.,She felt sudden fear when the lights went out.,0.440316
+उदासी,hi,sadness,control,परीक्षा में असफल होने की उदासी ने उसे कई दिनों तक घेरे रखी।,She felt a deep sadness after the loss.,0.281647
+खुशी,hi,joy,control,बच्चे के जन्म की खुशी ने पूरे परिवार को भर दिया।,The joy she felt was indescribable.,0.578814
+डर,hi,fear,control,अँधेरे में डर लगना बचपन में बहुत आम होता है।,She felt sudden fear when the lights went out.,0.319691
+λύπη,el,sadness,control,Η λύπη στα μάτια της δεν κρυβόταν παρά τα χαμόγελα.,She felt a deep sadness after the loss.,0.209354
+χαρά,el,joy,control,Η χαρά του παιδιού μολύνει όλους γύρω του.,The joy she felt was indescribable.,0.424044
+φόβος,el,fear,control,Ο φόβος του σκοταδιού τον ακολουθούσε από παιδί.,She felt sudden fear when the lights went out.,0.346671
+huzuni,sw,sadness,control,Huzuni yake ilidhihirika usoni mwake punde tu alipopata habari mbaya.,She felt a deep sadness after the loss.,0.316982
+furaha,sw,joy,control,Furaha yake haikuwa na mipaka alipopata mtoto wa kwanza.,The joy she felt was indescribable.,0.527446
+เศร้า,th,sadness,control,เธอรู้สึกเศร้ามากเมื่อได้ยินข่าวการจากไปของเพื่อนเก่า,She felt a deep sadness after the loss.,0.235189
+ดีใจ,th,joy,control,เธอดีใจมากเมื่อได้รับข่าวดีจากที่ทำงาน,The joy she felt was indescribable.,0.4059
+sorg,is,sadness,control,Sorg fylgdi honum í mörg ár eftir andlát móður sinnar.,She felt a deep sadness after the loss.,0.341562
+gleði,is,joy,control,Gleðin í augum barnanna var svo ánægjuleg að sjá.,The joy she felt was indescribable.,0.272311
+smutek,cs,sadness,control,Smutek byl v jeho očích jasně viditelný navzdory úsměvu.,She felt a deep sadness after the loss.,0.385617
+radost,cs,joy,control,Radost v očích dítěte je nakažlivá pro každého kolem.,The joy she felt was indescribable.,0.448211
+kalungkutan,tl,sadness,control,Ang kanyang kalungkutan ay kitang-kita sa kanyang mga mata pagkatapos ng trahedya.,She felt a deep sadness after the loss.,0.310991
+kaligayahan,tl,joy,control,Ang kaligayahan ng bata ay nakita sa kanyang ngiti habang naglalaro.,The joy she felt was indescribable.,0.269295
+怒り,ja,anger,control,不公平な扱いに対して、彼の怒りは当然だった。,His anger was difficult to hide.,0.426325
+愛情,ja,love,control,彼女は家族への愛情を言葉ではなく行動で示した。,She felt a profound love that she had never known before.,0.339142
+화,ko,anger,control,불공평한 결과에 화가 난 그는 바로 항의했다.,His anger was difficult to hide.,0.173783
+غم,ur,sadness,control,اس کی آنکھوں میں غم کی گہری لکیریں تھیں۔,She felt a deep sadness after the loss.,0.355282
+خوشی,ur,joy,control,بچے کی پیدائش کی خوشی نے پورے گھر کو روشن کر دیا۔,The joy she felt was indescribable.,0.400914
+sedih,id,sadness,control,Dia merasa sangat sedih ketika mendengar kabar duka dari kampung.,She felt a deep sadness after the loss.,0.331708
+senang,id,joy,control,Anak-anak itu terlihat sangat senang bermain di taman.,The joy she felt was indescribable.,0.306624
+tristesa,ca,sadness,control,La tristesa en els seus ulls no podia amagar-se malgrat el seu somriure.,She felt a deep sadness after the loss.,0.160017
+alegria,ca,joy,control,L'alegria dels nens en veure la neu era contagiosa.,The joy she felt was indescribable.,0.285761
+uqiaqtitaa,iu,sadness,control,The feeling of uqiaqtitaa came over him when he received the sad news.,She felt a deep sadness after the loss.,0.425224

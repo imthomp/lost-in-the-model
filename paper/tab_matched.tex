@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{llrrl}
+\toprule
+\textbf{Model} & \textbf{Layer} & $p_{\text{match}}$ & $p_{\text{adj}}$ & \textbf{Verdict} \\
+\midrule
+\textbf{Llama-3.1-8B} & \textbf{L26 (out)} & \textbf{.146} & \textbf{.028} & \textbf{survives} \\
+\textbf{Llama-3-70B} & \textbf{L68 (out)} & \textbf{.597} & \textbf{.807} & \textbf{survives} \\
+\textbf{Aya} & \textbf{L30 (out)} & \textbf{.059} & \textbf{.018} & \textbf{adj.\ only$^\dagger$} \\
+Mistral-7B & L26 (out) & .001 & $<$.001 & confounded \\
+Gemma-7B & L23 (out) & $<$.001 & $<$.001 & reversed ($+$) \\
+mBERT & L11 (out) & .448 & .103 & confounded \\
+XLM-R & L18 (out) & $<$.001 & $<$.001 & reversed ($+$) \\
+\bottomrule
+\end{tabular}
+\caption{Per-language matched (caliper) and covariate-adjusted significance at each model's output-preparation layer. Flattening survives both controls in Llama-3.1-8B and Llama-3-70B; Aya passes the covariate-adjusted test but the matched permutation is marginal ($p=\valayaMatchedP$, $^\dagger$). English-centric decoders (Mistral, Gemma) and encoders are confounded or reversed. ``$+$'' = positive (anti-flattening) sign.}
+\label{tab:matched}
+\end{table}

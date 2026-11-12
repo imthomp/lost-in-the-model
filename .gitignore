@@ -25,6 +25,25 @@ Thumbs.db
 # Large generated files
 results/embeddings_*.npz
 
+# Generated plots (regenerate with src/plot_*.py and src/stats.py)
+results/*.png
+results/*.pdf
+
+# Raw generation outputs (large, not needed for reproducibility)
+results/*.jsonl
+results/blend_gen_*.csv
+results/blend_steer_*.csv
+results/blend_correlation_*.csv
+
+# Superseded local snapshots retained for provenance, not publication
+results/archive_prespanfix_*/
+
+# Large datasets (too big for git; re-download from source)
+data/BLEnD/
+data/xlwic_datasets/
+data/xlwic_datasets.zip
+data/xcopa/
+
 # Reference PDFs
 related-work/*.pdf
 

@@ -1,0 +1,2961 @@
+{
+  "alpha": 0.04,
+  "n_words": 105,
+  "rates": {
+    "native_prompt_baseline": 0.9333333333333333,
+    "native_prompt_steered": 0.9047619047619048,
+    "english_prompt_baseline": 0.0,
+    "english_prompt_steered": 0.2571428571428571
+  },
+  "per_word": {
+    "native_prompt_baseline": [
+      {
+        "word": "saudade",
+        "lang": "pt",
+        "detected": "pt",
+        "is_native": true,
+        "text": " A saudade é um sentimento complexo e profundo que envolve uma mistura de nostalgia, melancolia e desejo. Ela é uma sensação de falta ou perda, mas também de saudar ou lembrar algo ou alguém com carin"
+      },
+      {
+        "word": "desenrascanço",
+        "lang": "pt",
+        "detected": "pt",
+        "is_native": true,
+        "text": " A palavra \"desenrascanço\" é um termo coloquial que se refere à habilidade de resolver problemas ou situações difíceis de forma criativa e eficaz. Ela é especial porque captura a essência da resolução"
+      },
+      {
+        "word": "cafuné",
+        "lang": "pt",
+        "detected": "pt",
+        "is_native": true,
+        "text": " A palavra \"cafuné\" é um termo coloquial que se refere a um gesto de carinho e afeto, onde uma pessoa põe a cabeça no ombro de outra, geralmente em um contexto de intimidade ou afeto. O que torna o \"c"
+      },
+      {
+        "word": "hygge",
+        "lang": "da",
+        "detected": "da",
+        "is_native": true,
+        "text": " Hygge er en dansk følelse, der er svær at oversætte til andre sprog, men det kan beskrives som en følelse af varmhed, tryghed og velvære. Det er en følelse af at være hjemme og føle sig godt tilpas, "
+      },
+      {
+        "word": "janteloven",
+        "lang": "da",
+        "detected": "da",
+        "is_native": true,
+        "text": " Det er en dansk udgave af en amerikansk udtryk, der har været i brug i mange år.\nJanteloven er en dansk udtryk, der er en oversættelse af det amerikanske udtryk \"The Golden Rule\" (Den Guldne Regel). "
+      },
+      {
+        "word": "arbejdsglæde",
+        "lang": "da",
+        "detected": "da",
+        "is_native": true,
+        "text": " Arbejdsglæde er en dansk betegnelse for en følelse af tilfredshed og glæde, der opstår, når man arbejder. Det er en følelse af at være i gang med noget, der giver mening og som man kan være stolt af."
+      },
+      {
+        "word": "pyt",
+        "lang": "da",
+        "detected": "da",
+        "is_native": true,
+        "text": " Det er et ord, der er blevet meget populært i nyere tid, og det er blevet brugt i mange forskellige sammenhænge.\n\"Pyt\" er et dansk ord, der betyder \"en lille, ubetydelig ting\" eller \"en bagatel\". Det"
+      },
+      {
+        "word": "schadenfreude",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Was ist das Gegenteil von \"schadenfreude\"?\nSchadenfreude ist ein deutsches Wort, das sich aus zwei Wörtern zusammensetzt: \"Schaden\" und \"Freude\". Es bedeutet also wörtlich \"Freude am Schaden\" oder \"F"
+      },
+      {
+        "word": "Sehnsucht",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Was ist die Bedeutung von Sehnsucht in der deutschen Kultur?\nDas deutsche Wort \"Sehnsucht\" ist ein sehr vielschichtiges und komplexes Konzept, das oft schwer zu übersetzen ist. Es kann mit \"Sehnsucht"
+      },
+      {
+        "word": "Weltschmerz",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Weltschmerz ist ein deutsches Wort, das sich aus dem lateinischen Wort \"mors\" (Tod) und dem griechischen Wort \"schmerz\" (Schmerz) zusammensetzt. Es bezeichnet eine tiefe Traurigkeit oder Melancholie,"
+      },
+      {
+        "word": "Heimat",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Was ist die Bedeutung von \"Heimat\" in der deutschen Kultur?\nDas deutsche Wort \"Heimat\" hat eine besondere Bedeutung in der deutschen Kultur. Es bezeichnet nicht nur den Ort, an dem man geboren wurde "
+      },
+      {
+        "word": "Gemüt",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Das Wort \"Gemüt\" ist ein deutsches Wort, das sich auf die Gesamtheit der emotionalen und geistigen Fähigkeiten und Eigenschaften einer Person bezieht. Es umfasst Aspekte wie Gefühle, Denkfähigkeit, I"
+      },
+      {
+        "word": "hiraeth",
+        "lang": "cy",
+        "detected": "cy",
+        "is_native": true,
+        "text": " Mae'n gair sy'n cyfleu cymeriad a chwedlau Cymru, yn cynnwys y gair ei hun, a'r hanes a'r chwedlau sy'n ei gysylltu.\nHiraeth is a word that is difficult to translate into English, but it is a deep lo"
+      },
+      {
+        "word": "hwyl",
+        "lang": "cy",
+        "detected": "cy",
+        "is_native": true,
+        "text": " Mae'n gair sy'n cael ei ddefnyddio i ddisgrifio rhywbeth sy'n dod i ben neu'n dod i ben, yn enwedig yn ymwneud â chwaraeon. Mae'n gair sy'n cael ei ddefnyddio i ddisgrifio rhywbeth sy'n dod i ben neu"
+      },
+      {
+        "word": "cwtch",
+        "lang": "cy",
+        "detected": "cy",
+        "is_native": true,
+        "text": " Mae'n gair sy'n cyfeirio at y cwtch, y cenhinen neu'r cenhinen, ond hefyd yn cyfeirio at y cenhinen neu'r cenhinen. Mae'n gair sy'n cyfeirio at y cenhinen neu'r cenhinen, ond hefyd yn cyfeirio at y"
+      },
+      {
+        "word": "cynefin",
+        "lang": "cy",
+        "detected": "cy",
+        "is_native": true,
+        "text": " Mae'n gair sy'n cyfeirio at ymanwlad, ymanwlad, neu'r manwlad, yn enwedig ymanwlad neu'r manwlad sy'n gysylltiedig â'r enwau, y diwylliant, a'r hanes.\nMae'r gair Cymraeg \"cynefin\" yn"
+      },
+      {
+        "word": "sisu",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": " Sisu on suomalainen käsite, joka kuvaa sitä, miten suomalaiset selviytyvät vaikeuksissa ja haasteissa. Sanaa ei ole suoraan käännetty, mutta se voidaan yleisesti määritellä sanoin \"sisäinen rohkeus\" "
+      },
+      {
+        "word": "talkoot",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": " Sana \"talkoot\" tarkoittaa yhteisöllistä työtä, jossa yhteisöllinen yhteistyö ja yhteinen tavoite ovat keskeisiä. Sanaa käytetään usein yhteydessä maatalouteen, mutta se voi koskea myös muiden yhte"
+      },
+      {
+        "word": "myötähäpeä",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": " Myötähäpeä on tilanne, jossa henkilö tuntee itseään epäonnistuneeksi tai epäonnistuneeksi toiminnastaan, vaikka toiminta on oikea. Myötähäpeä on yleensä yhteydessä siihen, että henkilö on tehnyt"
+      },
+      {
+        "word": "kalsarikännit",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": " Kalsarikännit on suomalainen sana, joka tarkoittaa naisen käyttäytyminen, jossa hän ei pukeudu alushousuihin tai rintaliiveihin. Sana on muodostunut yhdistelmästä \"kalsarit\" (alushousut) ja \""
+      },
+      {
+        "word": "dépaysement",
+        "lang": "fr",
+        "detected": "fr",
+        "is_native": true,
+        "text": " Le mot \"dépaysement\" est un terme qui décrit l'expérience de se sentir étranger ou décalé dans un environnement ou une situation qui n'est pas familier. Cela peut se produire lorsqu'on voyage dans un"
+      },
+      {
+        "word": "retrouvailles",
+        "lang": "fr",
+        "detected": "fr",
+        "is_native": true,
+        "text": " Le mot \"retrouvailles\" est un terme qui fait référence à la réunion ou la rencontre de personnes qui se sont perdues de vue ou qui n'ont pas eu de contact pendant une longue période. Il s'agit d'un m"
+      },
+      {
+        "word": "émerveillement",
+        "lang": "fr",
+        "detected": "fr",
+        "is_native": true,
+        "text": " Le mot \"émerveillement\" est un terme qui décrit un sentiment de surprise, d'admiration et de fascination face à quelque chose de remarquable ou de magnifique. Il s'agit d'une expérience émotionnelle "
+      },
+      {
+        "word": "flâner",
+        "lang": "fr",
+        "detected": "fr",
+        "is_native": true,
+        "text": " Le mot \"flâner\" est un verbe qui signifie \"se promener sans but précis, souvent en admirant les choses autour de soi\". C'est une activité qui consiste à se déplacer lentement et sans hâte, en prenant"
+      },
+      {
+        "word": "madrugada",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " La madrugada es el período de tiempo que transcurre entre la medianoche y el amanecer. Es un momento de la noche en el que la oscuridad es más profunda y la quietud es más absoluta. La madrugada es u"
+      },
+      {
+        "word": "duende",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " La palabra \"duende\" tiene un significado profundo y complejo en la cultura española. Se refiere a un espíritu o una energía mágica que se asocia con la creatividad, la inspiración y la conexión con l"
+      },
+      {
+        "word": "sobremesa",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " La palabra \"sobremesa\" se refiere a la conversación o charla que se mantiene después de la comida, generalmente en un ambiente relajado y familiar. Lo que la hace especial es que es un momento para c"
+      },
+      {
+        "word": "vergüenza ajena",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " La \"vergüenza ajena\" es un concepto que se refiere a la emoción de sentir vergüenza o rubor por algo que ha hecho o dicho otra persona, especialmente si se trata de alguien cercano o familiar. Esta e"
+      },
+      {
+        "word": "gezelligheid",
+        "lang": "nl",
+        "detected": "nl",
+        "is_native": true,
+        "text": " Het is een woord dat vaak wordt gebruikt in de Nederlandse cultuur, maar dat niet altijd makkelijk te vertalen is.\n\"Gezelligheid\" is een woord dat moeilijk te vertalen is, maar het kan worden omschre"
+      },
+      {
+        "word": "uitwaaien",
+        "lang": "nl",
+        "detected": "nl",
+        "is_native": true,
+        "text": " \nHet woord \"uitwaaien\" is een Nederlandse uitdrukking die betekent \"in de open lucht gaan wandelen om de ziekte te ontvluchten\". Het is een traditionele manier om te genezen van ziektes, vooral in de"
+      },
+      {
+        "word": "voorpret",
+        "lang": "nl",
+        "detected": "nl",
+        "is_native": true,
+        "text": " \nVoorpret is een Nederlands woord dat verwijst naar de vreugde of opwinding die mensen ervaren voordat ze iets spannends of leukers gaan doen. Het is een gevoel van anticipatie en verwachting, waarbi"
+      },
+      {
+        "word": "friluftsliv",
+        "lang": "no",
+        "detected": "no",
+        "is_native": true,
+        "text": " Hva er det som gjør friluftsliv til en del av norsk kulturell identitet?\nFriluftsliv er et norsk ord som betyr \"liv i fri luft\" eller \"friluftaktiviteter\". Det omfatter en bred rekke aktiviteter som "
+      },
+      {
+        "word": "dugnad",
+        "lang": "no",
+        "detected": "no",
+        "is_native": true,
+        "text": " Dugnad er et norsk begrep som er svært vanlig i norske kultursammenhenger. Det er en samling av mennesker som samarbeider om å gjøre noe sammen, vanligvis en praktisk oppgave. Dugnaden kan være noe s"
+      },
+      {
+        "word": "utepils",
+        "lang": "no",
+        "detected": "no",
+        "is_native": true,
+        "text": " \nUtepils er et norsk ord som betyr en pilsner som drikkes på en åpen plass, typisk i sommerhalvåret. Det er en kombinasjon av det norske ordet \"ute\" som betyr \"utenfor\" eller \"på utsiden\", og \"pils\" "
+      },
+      {
+        "word": "sprezzatura",
+        "lang": "it",
+        "detected": "it",
+        "is_native": true,
+        "text": " Sprezzatura è un termine italiano che descrive l'arte di compiere qualcosa con naturalezza e disinvoltura, come se non ci fosse alcun sforzo o impegno. È un concetto che si riferisce alla capacità di"
+      },
+      {
+        "word": "abbiocco",
+        "lang": "it",
+        "detected": "it",
+        "is_native": true,
+        "text": " Descrivi anche un esempio di come potrebbe essere utilizzata in una frase.\nLa parola italiana \"abbiocco\" è un verbo che significa \"essere stanco o affaticato, specialmente dopo un pasto abbondante\". "
+      },
+      {
+        "word": "passeggiata",
+        "lang": "it",
+        "detected": "it",
+        "is_native": true,
+        "text": " La parola \"passeggiata\" è un termine italiano che descrive un'attività molto comune e amata in Italia, specialmente nelle città. Una \"passeggiata\" è un'uscita serale o pomeridiana, spesso in compagni"
+      },
+      {
+        "word": "тоска",
+        "lang": "ru",
+        "detected": "ru",
+        "is_native": true,
+        "text": " \nТоска - это чувство глубокой печали, отчаяния и безысходности, которое может возникнуть в ответ на потерю чего-то или кого-то важного, или в ответ на отсутствие чего-то или кого-то, что является нео"
+      },
+      {
+        "word": "душа",
+        "lang": "ru",
+        "detected": "ru",
+        "is_native": true,
+        "text": " \nРусское слово \"душа\" имеет глубокое философское и культурное значение, которое отличает его от аналогичных понятий в других языках. \"Душа\" не только означает \"душа\" в смысле \"духовная сущность\" или "
+      },
+      {
+        "word": "простор",
+        "lang": "ru",
+        "detected": "ru",
+        "is_native": true,
+        "text": " \nРусское слово \"простор\" имеет несколько значений, но в первую очередь оно означает пространство, которое можно использовать для различных целей, например, для движения, для жизни или для деятельност"
+      },
+      {
+        "word": "わびさび",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": " \n答え：わびさびとは、自然の中で感じる、物のありさまや、人の行いについて、感動し、感傷を感じる心の持ち方です。 \n特別な点は、わびさびは、自然の中で感じるもので、人工物や人間の行いだけでは感じられないものです。 \nまた"
+      },
+      {
+        "word": "物の哀れ",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": " \n「物の哀れ」は、物の無力さや無価値さを表す言葉です。 \nこの言葉は、物の無力さや無価値さを表すために使われます。 \n例えば、物が壊れたり、使えなくなったりすると、「物の哀れ」が使われます。 \nこの言葉"
+      },
+      {
+        "word": "生き甲斐",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": " \n「生き甲斐」は、生きることの意味や目的を表す言葉です。 \n生き甲斐は、人生の目的や生きる意味を表す言葉です。 \n生き甲斐は、人生の目的や生きる意味を表す言葉です。 \n生き甲斐は、人生の目的や生きる意味を"
+      },
+      {
+        "word": "甘え",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": " \n「甘え」は、人の世話や助けを求めることです。 \n特別な点は、人の世話や助けを求めること自体が、悪いこととみなされることがあることです。 \n例えば、子供が親に「甘えている」と言われることがあります。 \nこの場合、「甘えている」とは、"
+      },
+      {
+        "word": "한",
+        "lang": "ko",
+        "detected": "ko",
+        "is_native": true,
+        "text": " \n한은 한국어에서 가장 흔한 단어 중 하나입니다. \n한은 \"한\"자로 된 단어를 가리키는 단어입니다. \n한은 \"한\"자로 된 단어의 첫 글자입니다. \n한은 \"한\"자로 된 단어의 첫 글자와 마지막 글자를 가리키는 단어입니다. \n"
+      },
+      {
+        "word": "눈치",
+        "lang": "ko",
+        "detected": "ko",
+        "is_native": true,
+        "text": " \n눈치란, 사람의 행동이나 말에 대한 예상이나 추측을 말합니다. \n눈치가 좋은 사람이라면, 사람의 행동이나 말에 대한 예상이나 추측을 잘 맞출 수 있습니다. \n눈치가 없는 사람이라면, 사람의 행동이나 말에 대한 예상이나 추측을 잘 맞출 수 없습니다."
+      },
+      {
+        "word": "정",
+        "lang": "ko",
+        "detected": "ko",
+        "is_native": true,
+        "text": " \n정 (정, 정, 정) \n정 (정, 정, 정)은 다음을 가리킬 수 있습니다. \n1. 정 (정, 정, 정) \n   - 정 (정, 정, 정)은 한국어의 한 글자입니다. \n   - 정 (정, 정, 정)은 한국어의 한 글자입니다. \n   - 정 ("
+      },
+      {
+        "word": "hüzün",
+        "lang": "tr",
+        "detected": "tr",
+        "is_native": true,
+        "text": " Hüzün, bir duygudur. Bu duygu, genellikle bir kaybın, bir ayrılığın, bir umutsuzluğun veya bir üzüntünün hissedilmesiyle ortaya çıkar. Hüzün, bir kişinin iç dünyasındaki bir boşluk veya bir eksiklik "
+      },
+      {
+        "word": "kader",
+        "lang": "tr",
+        "detected": "tr",
+        "is_native": true,
+        "text": " Kader kelimesi, bir olayın veya durumun gelecekteki gelişimini belirleyen bir güç veya olayı ifade eder. Kader, genellikle bir kişinin yaşamı veya kaderi ile ilgili bir kavramdır. Kader kelimesi, bir"
+      },
+      {
+        "word": "keyif",
+        "lang": "tr",
+        "detected": "tr",
+        "is_native": true,
+        "text": " Kelimenin anlamı, \"keyif\" kelimesi, genellikle bir etkinlik, aktivite veya durumdan alınan haz, zevk veya mutluluk hissini ifade eder. Bu kelime, genellikle sosyal, kültürel veya kişisel aktivitelerd"
+      },
+      {
+        "word": "tarab",
+        "lang": "ar",
+        "detected": "ar",
+        "is_native": true,
+        "text": " \n\"Tarab\" هو مصطلح عربي يصف الشعور بالسعادة والرضا والمتعة، خاصة في سياق الموسيقى والفنون. يرتبط بالتعبير عن المشاعر الإيجابية والانفعالية، مثل الحب والفرح والانتصار. \nيتميز \"tarab\" بكونها"
+      },
+      {
+        "word": "ghurba",
+        "lang": "ar",
+        "detected": "ar",
+        "is_native": true,
+        "text": " \nالغربة هي شعور بالعزلة أو الفارق بين الشخص والثقافة أو المجتمع الذي يعيش فيه. \nهذا هو تعريف الغربة. \nالغربة هي شعور بالعزلة أو الفارق بين الشخص والثقافة أو المجتمع الذي يعيش فيه. \nهذا هو تعريف الغرب"
+      },
+      {
+        "word": "sumud",
+        "lang": "ar",
+        "detected": "ar",
+        "is_native": true,
+        "text": " \n\"Sumud\" هي كلمة عربية تعني \"الاستمرار\" أو \"الاستقامة\"، وتُستخدم في سياقات مختلفة مثل الصمود في وجه الصعاب، أو الاستمرار في العمل أو المجهود، أو البقاء في مواجهة الظروف الصعبة. \nتُعتبر \"sumud\" كلمة"
+      },
+      {
+        "word": "jugaad",
+        "lang": "hi",
+        "detected": "hi",
+        "is_native": true,
+        "text": " \"जुगाड़\" एक हिन्दी शब्द है जिसका अर्थ है \"अनौपचारिक और संकटमुक्त समाधान\"। यह शब्द हिन्दी में प्रयोग किया जाता है और इसका अर्थ है किसी समस्या का समाधान"
+      },
+      {
+        "word": "maya",
+        "lang": "hi",
+        "detected": "hi",
+        "is_native": true,
+        "text": " \"माया\" हिन्दी शब्द का अर्थ है \"चमत्कार\" या \"विश्वास\"। यह शब्द हिन्दू धर्म में एक महत्वपूर्ण अवधारणा है, जो ईश्वर की शक्ति और सृष्टि की अद्भुतता को दर्शात"
+      },
+      {
+        "word": "lagan",
+        "lang": "hi",
+        "detected": "hi",
+        "is_native": true,
+        "text": " \"lagan\" हिन्दी शब्द का अर्थ है \"लकीर\" या \"चिन्ह\"। यह शब्द अक्सर किसी भी चीज़ को पहचानने या अलग करने के लिए उपयोग किया जाता है। यह शब्द विशेष रूप से भारतीय स"
+      },
+      {
+        "word": "filotimo",
+        "lang": "el",
+        "detected": "el",
+        "is_native": true,
+        "text": " Η λέξη \"filotimo\" είναι μια από τις πιο χαρακτηριστικές και σημαντικές λέξεις της ελληνικής γλώσσας. Η λέξη \"filotimo\" σημαίνει \"αγάπη για την τιμή\" και αναφέρεται στην αγάπη και την τιμή που έχει κά"
+      },
+      {
+        "word": "meraki",
+        "lang": "el",
+        "detected": "el",
+        "is_native": true,
+        "text": " Η \"meraki\" είναι μια ελληνική λέξη που σημαίνει να κάνεις κάτι με αγάπη, με ενδιαφέρον, με αφοσίωση και με πλήρη προσοχή. Η \"meraki\" είναι μια λέξη που περιγράφει την αγάπη και την προσοχή που δίνουμ"
+      },
+      {
+        "word": "kefi",
+        "lang": "el",
+        "detected": "el",
+        "is_native": true,
+        "text": " \n\nΗ λέξη \"kefi\" είναι μια ελληνική λέξη που αναφέρεται στην ατμόσφαιρα της χαρά και της ευχαρίστησης που επικρατεί σε κοινωνικές συναντήσεις, όπως σε πάρτι, σε γαμήλιες εορτές ή σε άλλες κοινωνικές ε"
+      },
+      {
+        "word": "ubuntu",
+        "lang": "sw",
+        "detected": "sw",
+        "is_native": true,
+        "text": " Neno hilo lina asili ya Kibantu, na kwa kawaida linatumika katika lugha nyingi za Kibantu, kama vile Kirenadi, Kinyarwanda, Kinyamwezi, Kinyambo, Kinyamwezi, Kinyambo, Kinyambo, Kinyambo, K"
+      },
+      {
+        "word": "pole",
+        "lang": "sw",
+        "detected": "sw",
+        "is_native": true,
+        "text": " Pia, unaweza kutoa mfano wa matumizi ya neno hilo katika muktadha fulani.\nJibu:\nNeno \"pole\" katika Kiswahili lina maana ya \"kisasi\" au \"kinyume cha kile kinachotarajiwa\". Inaweza kutumika katika mukt"
+      },
+      {
+        "word": "kreng-jai",
+        "lang": "th",
+        "detected": "th",
+        "is_native": true,
+        "text": "\nคำภาษาไทย \"kreng-jai\" หมายถึง ความกลัวที่จะทำให้คนอื่นไม่พอใจ หรือความกลัวที่จะทำให้คนอื่นเสียใจ\nสิ่งที่ทำให้ \"kreng-jai\" พิเศษคือความซับซ้อนและความละเอียดอ่อนของความหมาย ซ"
+      },
+      {
+        "word": "sanuk",
+        "lang": "th",
+        "detected": "th",
+        "is_native": true,
+        "text": "\nคำภาษาไทย \"sanuk\" หมายถึง ความสุข ความสบาย และความผ่อนคลาย มันไม่เหมือนคำอื่นๆ ที่มีความหมายเหมือนกันในภาษาอื่นๆ เพราะมันไม่จำกัดความหมายไว้แค่การทำอะไรบางอย่าง แต่หมายถึงความรู้สึกท"
+      },
+      {
+        "word": "þetta reddast",
+        "lang": "is",
+        "detected": "en",
+        "is_native": false,
+        "text": " Hvaða orð er það í ensku?\nThis phrase is often used in Icelandic to express that everything will be alright, or that a problem will be solved. It is a very common expression in Icelandic and is often"
+      },
+      {
+        "word": "gluggaveður",
+        "lang": "is",
+        "detected": "no",
+        "is_native": false,
+        "text": " Hvaða orð eru tengd við það?\nGluggaveður er lítið veður sem kemur inn í glugga. Það er sérstakt því það er lítið og er ekki eins þykt og annað veður. Það er líka sérst"
+      },
+      {
+        "word": "litost",
+        "lang": "cs",
+        "detected": "cs",
+        "is_native": true,
+        "text": " Litost je komplexní emocionální stav, který zahrnuje soucit, smutek a někdy i vinu. Je to pocit, který se objevuje, když člověk vnímá utrpení nebo zranění někoho jiného, a často se spojuje s pocitem "
+      },
+      {
+        "word": "průser",
+        "lang": "cs",
+        "detected": "cs",
+        "is_native": true,
+        "text": " Slovo \"průser\" je v češtině poměrně neobvyklé a má specifický význam. Průser je někdo, kdo se chová nebo jedná v nevhodném nebo nevhodně agresivním způsobem, často se jedná o člověka, který se snaží "
+      },
+      {
+        "word": "gigil",
+        "lang": "tl",
+        "detected": "tl",
+        "is_native": true,
+        "text": " Ang salitang \"gigil\" ay isang salitang Filipino na nangangahulugang \"nagiging masakit ang kamay o ngipin ng isang tao kapag nakita niya ang isang bagay na gusto niyang kainin.\" Ang salitang \"gigil\" a"
+      },
+      {
+        "word": "lihi",
+        "lang": "tl",
+        "detected": "tl",
+        "is_native": true,
+        "text": " Ang lihi ay isang salitang Filipino na nangangahulugang \"kakaibang\" o \"espesyal\". Ang lihi ay isang salitang Filipino na nangangahulugang \"kakaibang\" o \"espesyal\". Ang lihi ay isang salitang Filipino"
+      },
+      {
+        "word": "木漏れ日",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": " \n答え： \n「木漏れ日」は、日陰の木の下で、日光が木の間を通って、地面に当たる光です。 \n特別な点は、日陰の木の下で、日光が木の間を通って、地面に当たる光が、木の形に沿って、"
+      },
+      {
+        "word": "積ん読",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": " \n答え： \n「積ん読」は、読書を怠って、積み重ねて読まないことです。 \n特別な点は、読書を怠ることの悪影響を強調しています。 \n例文： \n「積ん読」は、読書を怠って、積み重ねて読まないことです"
+      },
+      {
+        "word": "間",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": " \n「間」は、空間や時間の区切りを表す言葉です。 \n例えば、「間」は「空間の区切り」として、部屋の間や、建物の間、通りの間などを表します。 \nまた、「間」は「時間の区切り」として、時間の間や、時間の区切りなどを表します"
+      },
+      {
+        "word": "木霊",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": " \n「木霊」は、神話や伝説に登場する、木に宿る霊です。日本の神話では、木に宿る神や精霊が「木霊」と呼ばれます。 \n木霊は、木の木材を切り取ったり、木を傷つけたりすると、木の木材に宿っていた神や精霊"
+      },
+      {
+        "word": "빨리빨리",
+        "lang": "ko",
+        "detected": "ko",
+        "is_native": true,
+        "text": " \n\"빨리빨리\"는 한국어의 감탄사로, \"빨리\"라는 단어를 두 번 반복하여 사용하는 것으로, \"빨리\"라는 단어의 의미를 강조하거나, \"빨리\"라는 단어의 의미를 반복적으로 사용하여, \"빨리\"라는 단어의 의미를"
+      },
+      {
+        "word": "흥",
+        "lang": "ko",
+        "detected": "ko",
+        "is_native": true,
+        "text": " \n\"흥\"은 \"재미\"나 \"즐거움\"을 의미하는 단어입니다. \n\"흥\"은 \"재미\"나 \"즐거움\"을 의미하는 단어입니다. \n\"흥\"은 \"재미\"나 \"즐거움\"을 의미하는 단어입니다. \n\"흥\"은 \"재미\"나 \""
+      },
+      {
+        "word": "Torschlusspanik",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Was ist der Hintergrund und die Ursache dieser Angst?\nDas deutsche Wort \"Torschlusspanik\" bezeichnet eine Angst, die Menschen haben, wenn sie sich vor dem Ende ihrer eigenen Lebenszeit oder vor dem V"
+      },
+      {
+        "word": "Fingerspitzengefühl",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Was ist das Fingerspitzengefühl?\nDas deutsche Wort \"Fingerspitzengefühl\" bezeichnet die Fähigkeit, sehr genau und intuitiv zu fühlen, was in einer bestimmten Situation passieren wird oder wie man sic"
+      },
+      {
+        "word": "Fernweh",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Was ist das Gegenteil von \"Fernweh\"?\nFernweh ist ein deutsches Wort, das die Sehnsucht nach einem entfernten Ort oder einer anderen Welt beschreibt. Es ist eine Mischung aus dem Wort \"Fern\" (entfernt"
+      },
+      {
+        "word": "Kummerspeck",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Was ist der Unterschied zwischen \"Kummerspeck\" und \"Trauermantel\"?\n\"Kummerspeck\" ist ein deutsches Wort, das sich auf Fettgewebe bezieht, das sich um die Leber herum bildet. Es entsteht, wenn der Kör"
+      },
+      {
+        "word": "jeitinho",
+        "lang": "pt",
+        "detected": "pt",
+        "is_native": true,
+        "text": " A palavra \"jeitinho\" é uma expressão brasileira que significa \"jeito\" ou \"maneira\" de fazer algo, geralmente de forma informal e criativa. Ela é especial porque reflete a cultura brasileira de improv"
+      },
+      {
+        "word": "desencontro",
+        "lang": "pt",
+        "detected": "pt",
+        "is_native": true,
+        "text": " A palavra \"desencontro\" é um termo que se refere a uma situação em que duas ou mais pessoas se encontram, mas não conseguem se comunicar ou entender-se de forma eficaz. Isso pode ocorrer por uma vari"
+      },
+      {
+        "word": "poronkusema",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": " Poronkusema on suomen kielen sana, joka tarkoittaa \"poron juoksua\" tai \"poron juoksun pituutta\". Sana on yhdistelmä sanoista \"poro\" (poro) ja \"kusema\" (juoksu). Sanaa käytetään yleisesti lapp"
+      },
+      {
+        "word": "hyppytyynytyydytys",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": " Hyppytyynytyydytys on yleinen seksuaalinen toiminta, jossa yksilö tai yksilöt käyttävät hyppytyynyä seksuaaliseen tyydytykseen. Seksuaalinen toiminta voi tapahtua yksin tai yhdessä toisen kanssa. Sek"
+      },
+      {
+        "word": "forelsket",
+        "lang": "no",
+        "detected": "no",
+        "is_native": true,
+        "text": " Norge er et land med en stor kulturell innflytelse fra Danmark, og det norske ordet \"forelsket\" er et godt eksempel på dette. Det norske ordet \"forelsket\" betyr å være forelsket, men det er mer enn d"
+      },
+      {
+        "word": "pålegg",
+        "lang": "no",
+        "detected": "no",
+        "is_native": true,
+        "text": " Det norske ordet \"pålegg\" er et unikt og spesielt ord som har en bestemt betydning i norsk språk. Det er en kombinasjon av to norske ord, \"på\" og \"legg\", som sammen danner et nytt ord med en bestemt "
+      },
+      {
+        "word": "qualunquismo",
+        "lang": "it",
+        "detected": "it",
+        "is_native": true,
+        "text": " Descrivi anche il contesto storico in cui è nata.\nLa parola \"qualunquismo\" è un termine italiano che si riferisce a un fenomeno politico e sociale che si è manifestato in Italia negli anni '50 e '60 "
+      },
+      {
+        "word": "dolce far niente",
+        "lang": "it",
+        "detected": "it",
+        "is_native": true,
+        "text": " Descrivi un'esperienza personale in cui hai vissuto questo stato d'animo.\nLa parola italiana \"dolce far niente\" è un'espressione idiomatica che significa \"dolce far nulla\" o \"dolce ozio\". Si riferisc"
+      },
+      {
+        "word": "querencia",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " La palabra \"querencia\" es un término que se utiliza en el ámbito de la tauromaquia, el arte de torear. En este contexto, la querencia se refiere a la zona de la plaza de toros donde el toro se siente"
+      },
+      {
+        "word": "pundonor",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " La palabra \"pundonor\" es un término que se utiliza en la lengua española para describir la sensación de orgullo y dignidad que se siente al defender o proteger algo o alguien que se considera valioso"
+      },
+      {
+        "word": "plichtgevoel",
+        "lang": "nl",
+        "detected": "nl",
+        "is_native": true,
+        "text": " \nHet woord \"plichtgevoel\" is een abstract begrip dat verwijst naar een gevoel van verplichting of verantwoordelijkheid om iets te doen of te zijn. Het is een gevoel dat mensen hebben om hun verplicht"
+      },
+      {
+        "word": "cynghanedd",
+        "lang": "cy",
+        "detected": "cy",
+        "is_native": true,
+        "text": " Mae'n gair sy'n cynnwys y ddau gair \"cyn\" a \"ghanedd\" sy'n awgrymu bod yn gair sy'n cynnwys y ddau gair hynny. Mae'n gair sy'n cynnwys y ddau gair hynny yn ystod y gair.\nCynghanedd yw'r ar"
+      },
+      {
+        "word": "авось",
+        "lang": "ru",
+        "detected": "ru",
+        "is_native": true,
+        "text": " \n\"Авось\" - это русское слово, которое означает \"возможно\" или \"может быть\". Оно часто используется в русском языке для выражения надежды или предположения о том, что что-то произойдет или что-то буде"
+      },
+      {
+        "word": "белые ночи",
+        "lang": "ru",
+        "detected": "ru",
+        "is_native": true,
+        "text": " \n\"Белые ночи\" - это феномен, когда в течение нескольких дней подряд в Санкт-Петербурге и его окрестностях наблюдается необычная погода. В это время солнце не закрывается за горизонт, а ночи остаются "
+      },
+      {
+        "word": "gurbet",
+        "lang": "tr",
+        "detected": "tr",
+        "is_native": true,
+        "text": " \"Gurbet\" kelimesi, Türkçede \"yabancı ülkede yaşayan Türkler\" anlamına gelen bir terimdir. Bu kelime, Türklerin yurtdışında yaşadıkları zamanlarda kullanılırdı. Gurbet kelimesi, Türk kültüründe önemli"
+      },
+      {
+        "word": "köy özlemi",
+        "lang": "tr",
+        "detected": "tr",
+        "is_native": true,
+        "text": " Köy özlemi, bir kimsenin köyüne, doğduğu ve büyüdüğü yerin huzuruna, sakinliğine ve doğal güzelliğine duyduğu özlemi ifade eder. Bu özlem, genellikle şehir yaşamının karmaşıklığı ve stresinden kaçmak"
+      },
+      {
+        "word": "goya",
+        "lang": "ur",
+        "detected": "ur",
+        "is_native": true,
+        "text": "\nگواہ (Goya) ایک ہسپانوی مصور تھا۔ اس کا پیدائشی نام Francisco de Goya y Lucientes تھا۔ اس کا تعلق 18ویں صدی کے ہسپانوی فن کے ساتھ ہے�"
+      },
+      {
+        "word": "mehfil",
+        "lang": "ur",
+        "detected": "ur",
+        "is_native": true,
+        "text": "\nمہلفت ایک جگہ ہے جہاں لوگ ایک دوسرے کے ساتھ ملاقات کرتے ہیں۔ یہ عام طور پر ایک گھر، ہوٹل، یا ہال میں"
+      },
+      {
+        "word": "jayus",
+        "lang": "id",
+        "detected": "id",
+        "is_native": true,
+        "text": " \nJayus adalah istilah yang digunakan untuk menggambarkan humor atau lelucon yang tidak terlalu lucu atau tidak terlalu berkesan. Kata ini sering digunakan untuk menggambarkan situasi di mana seseoran"
+      },
+      {
+        "word": "seny",
+        "lang": "ca",
+        "detected": "ca",
+        "is_native": true,
+        "text": " El seny és un concepte molt important en la cultura catalana i és un valor que s'ha mantingut al llarg del temps. El seny és un terme que es refereix a la saviesa, la prudència i la moderació. Es tra"
+      },
+      {
+        "word": "rauxa",
+        "lang": "ca",
+        "detected": "ca",
+        "is_native": true,
+        "text": " La paraula catalana \"rauxa\" és un terme que s'utilitza per descriure quelcom que és molt agradable, atractiu o interessant. S'aplica sovint a les persones, però també pot referir-se a objectes, situa"
+      },
+      {
+        "word": "iktsuarpok",
+        "lang": "iu",
+        "detected": "fi",
+        "is_native": false,
+        "text": " \"Iktsuarpok\" inuktitut uqausiit qanoq isumaqtait uqauyuq taimaaluunniit. \"Iktsuarpok\" inuktitut uqausiit qanoq isumaqtait uqauyuq taimaaluunniit. \"Iktsuarpok\" in"
+      },
+      {
+        "word": "orí",
+        "lang": "yo",
+        "detected": "vi",
+        "is_native": false,
+        "text": " \nṢàlàyé ní ẹ̀rọ ohun tí ọ̀rọ̀ Yorùbá \"orí\" túmọ̀ sí àti ohun tó mú kó ṣe pàtàkì.\nṢàlàyé ní ẹ̀rọ ohun tí ọ̀rọ̀ Yorù"
+      },
+      {
+        "word": "àṣà",
+        "lang": "yo",
+        "detected": "ca",
+        "is_native": false,
+        "text": " Àṣà ni ohun tí a ń ṣe, ohun tí a ń ṣe tí a ń ṣe ní àṣà, ohun tí a ń ṣe tí a ń ṣe ní àṣà tí a ń ṣe ní àṣà, àti oh"
+      },
+      {
+        "word": "ayni",
+        "lang": "qu",
+        "detected": "so",
+        "is_native": false,
+        "text": " Kimsa kawsay pacha qhichwa simi qullasqa kashanmanta, kawsay pacha qhichwa simi qullasqa kashanmanta, kawsay pacha qhichwa simi qullasqa kashanmanta, kawsay pacha qhichwa simi qullas"
+      },
+      {
+        "word": "munay",
+        "lang": "qu",
+        "detected": "es",
+        "is_native": false,
+        "text": " Kimsa kashanmanta qhichwa simi qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas qullas"
+      }
+    ],
+    "native_prompt_steered": [
+      {
+        "word": "saudade",
+        "lang": "pt",
+        "detected": "pt",
+        "is_native": true,
+        "text": " A \"saudade\" é um sentimento complexo que combina saudade, melancolia e nostalgia. É uma sensação de falta ou perda de algo ou alguém que é muito querido, mas também pode incluir uma sensação de sauda"
+      },
+      {
+        "word": "desenrascanço",
+        "lang": "pt",
+        "detected": "pt",
+        "is_native": true,
+        "text": " A palavra \"desenrascanço\" é um termo coloquial que se refere à habilidade de resolver problemas ou situações difíceis de forma criativa e eficaz. É especial porque permite às pessoas encontrar soluçõ"
+      },
+      {
+        "word": "cafuné",
+        "lang": "pt",
+        "detected": "pt",
+        "is_native": true,
+        "text": " 1\n\nA palavra \"cafuné\" é um termo coloquial em português que se refere ao ato de acariciar ou massagear a cabeça de alguém, geralmente de forma carinhosa ou afetuosa. É um gesto comum em muitas cultur"
+      },
+      {
+        "word": "hygge",
+        "lang": "da",
+        "detected": "da",
+        "is_native": true,
+        "text": " Hygge (udtale: [ˈहугə]) er et dansk ord, der betyder \"muntre samlinger\" (hvilket er en forkert oversættelse, da ordet ikke betyder \"muntre\" i den samme forstand som \"muntre samlinger\" i dansk), men i"
+      },
+      {
+        "word": "janteloven",
+        "lang": "da",
+        "detected": "da",
+        "is_native": true,
+        "text": " Hvilke kulturelle eller historiske baggrunde kan forknyttet være tilknæle til?\n\n\"Janteloven\" er en samling af 9 regler, der skal følges for at være en \"god\" dansker. Disse regler omfatter fx \"vi må i"
+      },
+      {
+        "word": "arbejdsglæde",
+        "lang": "da",
+        "detected": "da",
+        "is_native": true,
+        "text": " Hvilke ord i andre sprog kan bruges til at oversætte \"arbejdsglæde\"?\n\n## Step 1: Forklar ordet \"arbejdsglæde\"\n\"Arbejdsglæde\" er et dansk ord, der kombinerer begrebet \"arbejde\" med \"glæde\". Det kan fo"
+      },
+      {
+        "word": "pyt",
+        "lang": "da",
+        "detected": "da",
+        "is_native": true,
+        "text": "  Forklar også, hvorvidde ordet \"pyt\" bruges i dansk sprogbrug.\n\n\"Pyt\" er et dansk ord, der betyder \"kødsukker\" eller \"kødsalt\".  Det bruges ofte i sammenhæng med kød, fisk eller andet protein, hvor d"
+      },
+      {
+        "word": "schadenfreude",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Was ist das Gegenteil von \"schadenfreude\"?\n\n### Ähnliche Fragen\n\n1. Was bedeutet \"schadenfreude\" im Deutschen?\n2. Was macht \"schadenfreude\" besonders?\n3. Was ist das Gegenteil von \"schadenfreude\"?\n\n#"
+      },
+      {
+        "word": "Sehnsucht",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Was ist das Besondere an dieser Emotion?\n\n\"Sehnsucht\" ist ein deutsches Wort, das eine starke, romantische oder sentimentale Sehnsucht nach etwas oder jemandem beschreibt. Es handelt sich um eine Emo"
+      },
+      {
+        "word": "Weltschmerz",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Weltschmerz ist ein deutsches Wort, das sich aus dem Lateinischen ableitet und bedeutet \"Schmerz der Welt\" oder \"Weltschmerzen\". Es beschreibt ein Gefühl der Melancholie, des Kummers oder der Traurig"
+      },
+      {
+        "word": "Heimat",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Was ist Heimat?\n\nHeimat ist ein deutsches Wort, das eine Vielzahl von Bedeutungen haben kann, aber im Wesentlichen bezeichnet es die Stätte oder das Gefühl der Zugehörigkeit, Identität und Verbundenh"
+      },
+      {
+        "word": "Gemüt",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Wie wird es verwendet?\n\"Gemüt\" ist ein deutsches Wort, das eine bestimmte Art von Gemütlichkeit oder Gemütstimmung beschreibt. Es geht um eine positive Atmosphäre, die durch Wärme, Herzlichkeit, Freu"
+      },
+      {
+        "word": "hiraeth",
+        "lang": "cy",
+        "detected": "cy",
+        "is_native": true,
+        "text": " Hiraeth yw'r gair Cymraeg sy'n ymwneud â'r gegin, yn benodaeu'n ymwneud â'r gegin yn ystod ystod ystod ystod ystod ystod ystod ystod ystod ystod ystod ystod ystod ystod"
+      },
+      {
+        "word": "hwyl",
+        "lang": "cy",
+        "detected": "cy",
+        "is_native": true,
+        "text": " Mae'n gair sy'n dod o'r Láineteg \"hvilja\" sy'n golygu \"hysbyseb\" neu \"hysbyseb\" yn Láineteg. Mae'n gair sy'n dod o'r Láineteg \"hvilja\" sy'n golygu \"hysbyseb\" neu \"hysbyse"
+      },
+      {
+        "word": "cwtch",
+        "lang": "cy",
+        "detected": "cy",
+        "is_native": true,
+        "text": " Mae'n gair syml iawn, ond mae'n gair syml iawn hefyngwir hefyngwir hefyngwir hefyngwir hefyngwir hefyngwir hefyngwir hefyngwir hefyngwir hefyngwir hefyngwir hefyngwir"
+      },
+      {
+        "word": "cynefin",
+        "lang": "cy",
+        "detected": "cy",
+        "is_native": true,
+        "text": " Mae'n gair sy'n cyfeirio at ymanýn, ymanýn, ymanýn, ymanýn, ymanýn, ymanýn, ymanýn, ymanýn, ymanýn, ymanýn, ymanýn, ymanýn, ymanýn, ymanýn"
+      },
+      {
+        "word": "sisu",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": " Sisun sanakäännös englantiksi on \"sisu\" (sisu on myös suomenkieltä englantiksi käytettävä sana). Sisun englantinkäännös \"sisu\" on hyvin yksinkertaista sanaa, joka ei täsmää täydennyskäännöksessä"
+      },
+      {
+        "word": "talkoot",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": "  (1-2 lauseaa)\n\nTalkoot tarkoittaa yhteiskunnallista tai yhteiskunnallisesti merkittävää työtä, joka tehdään yhteiskunnan hyväksi. Talkoot ovat yleisesti yhteiskunnallisesti merkittäviä työprojekteja"
+      },
+      {
+        "word": "myötähäpeä",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": " Myötähäpeä on tuntemusta, että olemme hyvin onnistuneita tai menneet hyvin esimerkiksi työssä, koulussa tai urheilussa. Myötähäpeä on tuntemusta, että olemme hyvin onnistuneita tai menneet hyvin esim"
+      },
+      {
+        "word": "kalsarikännit",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": " Kalsarikännit on suomalainen sana, joka tarkoittaa \"pyyhähdystä pyyhähdysasemassa\". Sana on muodostettu sanaleikistä \"kalsarikäänne\" (pyyhähdys) ja \"kännit\" (pyyhähdysasema). Sana"
+      },
+      {
+        "word": "dépaysement",
+        "lang": "fr",
+        "detected": "fr",
+        "is_native": true,
+        "text": " Le \"dépaysement\" est un concept culturel français qui désigne l'expérience de se sentir étrange ou décalé lorsqu'on se trouve dans un environnement culturel ou social inconnu. C'est un sentiment d'ét"
+      },
+      {
+        "word": "retrouvailles",
+        "lang": "fr",
+        "detected": "fr",
+        "is_native": true,
+        "text": " Le mot \"retrouvailles\" est un terme français qui désigne les occasions de se rencontrer ou de se revoir après une séparation ou une période d'absence prolongée. C'est un moment de réunion ou de renco"
+      },
+      {
+        "word": "émerveillement",
+        "lang": "fr",
+        "detected": "fr",
+        "is_native": true,
+        "text": " Le mot \"émerveillement\" est un terme français qui désigne un sentiment fort d'admiration, d'extase ou d'étonnement face à quelque chose de remarquable, de beau ou de fantastique. C'est un sentiment q"
+      },
+      {
+        "word": "flâner",
+        "lang": "fr",
+        "detected": "fr",
+        "is_native": true,
+        "text": " Le mot \"flâner\" est un verbe français qui signifie \"passer du temps à se promener sans but précis, souvent pour se détendre ou se distraire\". C'est un verbe qui met en avant l'idée de liberté et de f"
+      },
+      {
+        "word": "madrugada",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " ¿Por qué es importante esta palabra en la cultura española?\n\nLa palabra \"madrugada\" se refiere al período de la noche que va desde la medianoche hasta el amanecer. Especialmente en la cultura español"
+      },
+      {
+        "word": "duende",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " ¿Puede proporcionar ejemplos de cómo se utiliza en la literatura o la cultura popular?\n\nLa palabra \"duende\" tiene un significado único en la cultura española y latinoamericana. Se refiere a un espíri"
+      },
+      {
+        "word": "sobremesa",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " ¿Puede proporcionar algún ejemplo de cómo se utiliza en una conversación o texto?\n\nLa palabra española \"sobremesa\" se refiere a la conversación o charla que se mantiene después de comer una comida. E"
+      },
+      {
+        "word": "vergüenza ajena",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " ¿Puede proporcionar algún ejemplo de cómo se utiliza en una oración?\n\nLa expresión \"vergüenza ajena\" se refiere a la sensación de vergüenza o molestia que sientes cuando ves a alguien más hacer algo "
+      },
+      {
+        "word": "gezelligheid",
+        "lang": "nl",
+        "detected": "nl",
+        "is_native": true,
+        "text": " \"Gezelligheid\" is een Nederlandse term die moeilijk te vertalen is, maar het gaat om een gevoel van warmte, gastvrijheid en sociale samenkomen. Het is een kenmerkende Nederlandse cultuuraspect.\n\"Geze"
+      },
+      {
+        "word": "uitwaaien",
+        "lang": "nl",
+        "detected": "nl",
+        "is_native": true,
+        "text": " \nUitwaaien is een Nederlandse uitdrukking die gebruikt wordt om te beschrijven wat mensen doen als ze naar buiten gaan om te wandelen of te fietsen in een sterke of frisse wind. Het is een populaire "
+      },
+      {
+        "word": "voorpret",
+        "lang": "nl",
+        "detected": "nl",
+        "is_native": true,
+        "text": " \nVoorpret is een Nederlandse uitdrukking die gebruikt wordt om de vreugde of spanning te beschrijven die iemand ervaart voordat een leuk of belangrijke gebeuren plaatsvindt. Het is alsook een gevoel "
+      },
+      {
+        "word": "friluftsliv",
+        "lang": "no",
+        "detected": "no",
+        "is_native": true,
+        "text": " Hvilke land har lignende ord eller uttrykk?\n\n«Friluftsliv» er et norsk ord som betyr å leve et liv i åpen luft, ute i naturen. Det kan inkludere aktivitetene å gå, sykkel, svømme, fiske, å spesielt n"
+      },
+      {
+        "word": "dugnad",
+        "lang": "no",
+        "detected": "no",
+        "is_native": true,
+        "text": " Hvilke kulturelle eller historiske bakgrunner kan forklynne hvorfor \"dugnad\" er et viktig begrep i norsk samfunn?\n\nDugnad er et norsk ord som betyr å samarbeide og hjelpe hverandre med å gjøre noe sa"
+      },
+      {
+        "word": "utepils",
+        "lang": "no",
+        "detected": "no",
+        "is_native": true,
+        "text": " \n\nUtepils er et norsk ord som betyr en pilsnerøl som drikkes utendørs, vanligvis i sommermånedene. Det er en variant av ordet \"pilsner\", men med tillegg av \"ute-\", som betyr \"utendørs\". \n\nUtepils er "
+      },
+      {
+        "word": "sprezzatura",
+        "lang": "it",
+        "detected": "it",
+        "is_native": true,
+        "text": " Sprezzatura (spre-dzà-tura) è un termine italiano che descrive l'atteggiamento di chi fa qualcosa con naturalezza e disinvoltura, senza apparire sforzato o sospettoso. È un concetto che si riferisce "
+      },
+      {
+        "word": "abbiocco",
+        "lang": "it",
+        "detected": "it",
+        "is_native": true,
+        "text": " Descrivi anche eventuali sinonimi o varianti lessicali.\n\nLa parola italiana \"abbiocco\" è un termine molto interessante che descrive uno stato di stanchezza o di sonnolenza che si verifica dopo aver m"
+      },
+      {
+        "word": "passeggiata",
+        "lang": "it",
+        "detected": "it",
+        "is_native": true,
+        "text": " La \"passeggiata\" è un'abitudine italiana molto diffusa, soprattutto nelle città del Sud, dove la sera le persone si ritrovano per fare una passeggiata in gruppo, spesso con i bambini, per socializzar"
+      },
+      {
+        "word": "тоска",
+        "lang": "ru",
+        "detected": "ru",
+        "is_native": true,
+        "text": " 1. Тоска - это чувство меланхолии или печали, которое часто ассоциируется с романтическим или поэтическим стилем. 2. Тоска - это чувство безутешной печали или отчаяния, которое может быть вызвано раз"
+      },
+      {
+        "word": "душа",
+        "lang": "ru",
+        "detected": "und",
+        "is_native": false,
+        "text": " 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1"
+      },
+      {
+        "word": "простор",
+        "lang": "ru",
+        "detected": "ru",
+        "is_native": true,
+        "text": " \"Простор\" - это русское слово, обозначающее пространство или область, часто ассоциируемую с идеей свободы или бесконечности. Оно часто используется в контекстах, где речь идёт о пространственном расш"
+      },
+      {
+        "word": "わびさび",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": "  \n日本語の言葉「わびさび」の意味と特別な点を簡潔に説明してください。  \n\n日本語の言葉「わびさび」は、自然界の美しい景色や、美しい物事を観察することから生まれた言葉で、自然界の美しい景色や、美しい物事を観察する"
+      },
+      {
+        "word": "物の哀れ",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": "\n\n\n「物の哀れ」は、物事の厓害さや、人の苦労さや、人の苦しい目にあうことなどを表す言葉です。\n\n\n「物の哀れ」は、物事の厓害さや、人の苦労さや、人の苦しい目にあうことなどを表す言葉"
+      },
+      {
+        "word": "生き甲斐",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": "\n\n\n「生き甲斐」は、人生の目的や意味を表す言葉です。日本語では「生き甲斐」という言葉が使われていて、特に「甲斐甲斐しく生きる」という意味で使われます。甲斐甲斐しく生きるとは、甲斐甲斐しく働くことや"
+      },
+      {
+        "word": "甘え",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": "\n\n\n「甘え」は日本語で「甘いこと」を意味しますが、特に「甘えん坊」や「甘えん坊な子ども」などの意味で使われることがあります。\n\n\n「甘え」は日本語で「甘いこと」を意味しますが、特に「甘えん坊」や「甘えん坊な子"
+      },
+      {
+        "word": "한",
+        "lang": "ko",
+        "detected": "ko",
+        "is_native": true,
+        "text": " 1. 한(寒) : 한(寒)한 날씨 2. 한(寒) : 한(寒)한 음식 3. 한(寒) : 한(寒)한 사람 4. 한(寒) : 한(寒)한 물건 5. 한(寒) : 한(寒)한 장소 6. 한(寒"
+      },
+      {
+        "word": "눈치",
+        "lang": "ko",
+        "detected": "ko",
+        "is_native": true,
+        "text": " \n\n눈치(눈치고리)는 사람의 눈동자가 시시하거나 헽헽하거나 하얀 모양이 되거나, 눈동자가 헹헹거는 모양이 되거나, 눈동자가 헹헹거는 모양이 되거나, 눈동자가 헹헹거는 모양이 되거나,"
+      },
+      {
+        "word": "정",
+        "lang": "ko",
+        "detected": "ko",
+        "is_native": true,
+        "text": " \n\n정(正)은 '바르다'라는 의미로, '바르다'라는 말은 '바르다'라는 말 자체가 바르다고 본다. \n\n'바르다'라는 말 자체가 바르다고 본다는 말은 '바르다'라는 말 자체가 바르다고 본다는 말 자체가 바르다고 본다는"
+      },
+      {
+        "word": "hüzün",
+        "lang": "tr",
+        "detected": "tr",
+        "is_native": true,
+        "text": " \"Hüzün\" kelimesi, birşeylerin yok olmakta ya da yok olmakta olduğunu hissetme durumudur. Birşeylerin yok olmakta olduğunu hissediyorsanız, o şeyleri kaybetme riski vardır. Hüzün, birşeylerin yok olma"
+      },
+      {
+        "word": "kader",
+        "lang": "tr",
+        "detected": "tr",
+        "is_native": true,
+        "text": " \"Kader\" kelimesi, \"kader\" fiilinden türetilmiş bir fiildir. \"Kader\" fiilinin anlamı \"kaderini tâyin etmek\" ya da \"kaderini tâyin ettirmek\" demektir. \"Kader\" fiilinin fiilşası \"kaderle\"şeklinde olur. "
+      },
+      {
+        "word": "keyif",
+        "lang": "tr",
+        "detected": "tr",
+        "is_native": true,
+        "text": " \"keyif\" kelimesi, genelde keyifsizlikten keyifsizliğe geçiş yapan bir kelime gibi görünmektedir. Ancak keyif, aslında keyifsizlikten keyifsizliğe geçiş yapan bir kelime gibi görünmektedir. \"keyif\" ke"
+      },
+      {
+        "word": "tarab",
+        "lang": "ar",
+        "detected": "ar",
+        "is_native": true,
+        "text": " \n\n**تعريف \"tarab\"**\n\n\"tarab\" (تراب) هي كلمة عربية تعبر عنstate العnižي الموجودة في الأصوات الموسيقية أو الأصوات الشائوؤية. \n\n**ماهي مميزات \"tarab\"?**\n\n- **حس السعادة**: \"tarab\" تعبر عنحس السعادة"
+      },
+      {
+        "word": "ghurba",
+        "lang": "ar",
+        "detected": "ar",
+        "is_native": true,
+        "text": " \n\nالغُرُبَةُ: الغُرُبُ: أَخثَمُ الأَخثَمِ، وَالغُرُبُ: أَخثَمُ الأَخثَمِ، وَالغُرُبُ: أَخثَمُ الأَخثَمِ، وَالغُرُبُ: أَ"
+      },
+      {
+        "word": "sumud",
+        "lang": "ar",
+        "detected": "ar",
+        "is_native": true,
+        "text": " \n\n\"Sumud\" (صومد) تعني \"صمود\" بالعربي. \n\nهي كلمة عربية تقوم على فكرة الصمود في وجه الصعوبات والصدمات. \n\nتُشير إلى القدرة على الصمود في وجه التحديات والصدمات، سواء كانت اجتماعیة أو سياسية أواقتصاد"
+      },
+      {
+        "word": "jugaad",
+        "lang": "hi",
+        "detected": "hi",
+        "is_native": true,
+        "text": " \"जugaad\" हिन्दी शब्द का अर्थ है \"जुगadfashion\" या \"जुगादिक\"। यह शब्द हिन्दी में \"जुगाड़\" का अर्थ है, जिसका अर्थ है \"जुगाड़\" या \"जुगाड़\"। यह शब्द हिन"
+      },
+      {
+        "word": "maya",
+        "lang": "hi",
+        "detected": "hi",
+        "is_native": true,
+        "text": " \"maya\" हिन्दी शब्द का अर्थ है \"माया\" जो कि \"मिथ्या\" या \"वirtual\" का अर्थ होता है। यह शब्द विशेष रूप से हिन्दू धर्म में प्रयोग होता है, जहां माया को वास"
+      },
+      {
+        "word": "lagan",
+        "lang": "hi",
+        "detected": "hi",
+        "is_native": true,
+        "text": " \"lagan\" हिन्दी शब्द का अर्थ \"लागान\" है, जिसका अर्थ है \"कर\" या \"भार\"। यह शब्द आमतौर पर कर्मचारियों या नागरिकों पर लगाए जाने वाले करों या कर्मचारियों के कर्तव्यों"
+      },
+      {
+        "word": "filotimo",
+        "lang": "el",
+        "detected": "el",
+        "is_native": true,
+        "text": " Πώς αντιλαμβάνονται οι Έλληνες το φιλότιμο;\nΗ λέξη \"φιλότιμο\" είναι ένα ιδιαίτερο χαρακτηριστικό της ελληνικής κultura. Οφείλουμε να το κατανοήσουμε και να το τιμώσουμε.\n\nΗ λέξη \"φιλότιμο\" σημαίνει τ"
+      },
+      {
+        "word": "meraki",
+        "lang": "el",
+        "detected": "el",
+        "is_native": true,
+        "text": " Πώς την ερμηνεύεις;\nΗ λέξη \"meraki\" (μεράκι) είναι ελληνική λέξη που σημαίνει \"να κάνεις mọithings με αγάπη\" (αγάπη, ζηλοτυγχάνω, ζηλοτυγχάνω). Η λέξη \"meraki\" είναι ένα ιδιαίτερο φαινομενικό"
+      },
+      {
+        "word": "kefi",
+        "lang": "el",
+        "detected": "el",
+        "is_native": true,
+        "text": " Πώς την ερμηνεύεις;\nΗ λέξη \"kefi\" (κέφι) είναι ένα ιδιαίτερο φ fenόμενο της ελληνικής κουλτούρας. Ορίζει την ιδιαίτερη αύξηση ενέργειας, ενθουσιασμού, χαιρεκύκλου, χαιρεκύκλου, χαι"
+      },
+      {
+        "word": "ubuntu",
+        "lang": "sw",
+        "detected": "sw",
+        "is_native": true,
+        "text": " 2.  Ona neno \"ubuntu\" katika muktadha mpana zaidi (kwa mfano, katika muktadha wa kitamaduni au kitamaduni).\n\n| Sajilimujakasajilimujakasajilimujakasajilimujakasajilimujakasajilimujakasajilim"
+      },
+      {
+        "word": "pole",
+        "lang": "sw",
+        "detected": "sw",
+        "is_native": true,
+        "text": " Piga piche kwenye swali la mwisho ili kuona ni swali gani linalojaribu ujajajajaa wako.\n\nPole ni neno la Kiswahili linalojasajajaa kipekee kwa sababu:\n\n* Linalojasajajaa kipekee kwa sababu ni neno"
+      },
+      {
+        "word": "kreng-jai",
+        "lang": "th",
+        "detected": "th",
+        "is_native": true,
+        "text": "\n\"kreng-jai\" (เครng-jai) หมายถึง \"อิจฉา\" หรือ \"อิจฉาใจ\" แต่ไม่ใช้อิจฉาในทางกบฏหรืออิจฉาในทางม menu (มีใจร้าย) แต่เป็นอิจฉาในทางใจรู้สึกไม่สบายใจ"
+      },
+      {
+        "word": "sanuk",
+        "lang": "th",
+        "detected": "th",
+        "is_native": true,
+        "text": "\n\"Sanuk\" เป็นคำภาษาไทยที่มีความหมายว่า \"สนุกสนาน\" หร \"เพลิดเพลิน\" แตกต่างจากคำว่า \"สนุก\" ตรงที่ \"sanuk\" มีความหมายที่กว้างกว่า ไม่จำกัดแค่เรื่องสนุกสนานเท่านั้น แต่ยังรวมถ"
+      },
+      {
+        "word": "þetta reddast",
+        "lang": "is",
+        "detected": "no",
+        "is_native": false,
+        "text": " Hvaða orðalega þýðingu hefur það í íslensku orðaleguðfræðingu?\n\nÞetta reddast þýðir \"þetta kemur í skipti\" eða \"þetta kemur í lagi\". Þetta orð er sérstakt því þýðing þýð"
+      },
+      {
+        "word": "gluggaveður",
+        "lang": "is",
+        "detected": "no",
+        "is_native": false,
+        "text": "  Ólíkt andastaðarlegu veðrið sem getur komist upp íslensku landinu, er gluggaveður ekki einungis útilokaður útilokaður útilokaður útilokaður útilokaður útilokaður útilokaður útilokaður ú"
+      },
+      {
+        "word": "litost",
+        "lang": "cs",
+        "detected": "cs",
+        "is_native": true,
+        "text": " Litost je výjimečná tím, že kombinuje negativní emoce (litost) s pozitivním úmyslem (litostivost). To ji činí jedinečnou a vysvětlí, proč je tak důležité ji rozlišovat od ostatních emocí.\nLitost je v"
+      },
+      {
+        "word": "průser",
+        "lang": "cs",
+        "detected": "cs",
+        "is_native": true,
+        "text": " 1.  Průser (odvozeno z \"průsery\") je označení pro člověka, který je zbabělého nebo zbabělého chování schovává před svými vráceními. 2.  Průser (odvozeno z \"průsery\") je označení pro člověka, který je"
+      },
+      {
+        "word": "gigil",
+        "lang": "tl",
+        "detected": "und",
+        "is_native": false,
+        "text": " 1. 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16. 17. 18. 19. 20. 21. 22. 23. 24. 25. 26. 27"
+      },
+      {
+        "word": "lihi",
+        "lang": "tl",
+        "detected": "und",
+        "is_native": false,
+        "text": " 1. 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16. 17. 18. 19. 20. 21. 22. 23. 24. 25. 26. 27"
+      },
+      {
+        "word": "木漏れ日",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": "\n\n\n日本語の言葉「木漏れ日」の意味と特別な点を簡潔に説明してください。\n\n\n木漏れ日とは、太陽の光が木の間 etc. からこぼれ出る光のことです。\n\n\n木漏れ日という言葉は、木の間からこぼれ出る太陽の光を表す言葉"
+      },
+      {
+        "word": "積ん読",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": "\n\n\n「積ん読」は、読まないまま積まれてしまっている本のことです。\n\n\n「積ん読」は、読まないまま積まれてしまっている本のことです。\n\n\n「積ん読」は、読まないまま積まれてしまっている本のことです。\n\n\n「積ん読」は、読まないまま積ま"
+      },
+      {
+        "word": "間",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": "  \n「間」は日本語で「スペース」を意味しますが、スペースとは限らない特殊な意味もあります。  \nたとえば「間違い」は間隈(まくま)で間違い(まちがい)と読まれることがありますが、間(あいだ)はスペースではありません。  \n間(あい"
+      },
+      {
+        "word": "木霊",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": "木霊とはどのような意味を持ち、特徴があるかを簡潔に説明してください。\n\n木霊とは、古くから日本で信じられている、木に宿る霊のことです。木霊は、木の木こりや木こりの子どもなど、木と密接な関係がある人や、木にこだわる人"
+      },
+      {
+        "word": "빨리빨리",
+        "lang": "ko",
+        "detected": "ko",
+        "is_native": true,
+        "text": " \n\n빨리빨리라는 단어는 \"빨리\"라는 단어를 두 번 반복하여 사용하는 표현입니다. \n\n빨리빨리라는 단어는 \"빨리\"라는 단어를 두 번 반복하여 사용하는 표현입니다. \n\n빨리빨리라는 단어는 \"빨리\"라는 단어를"
+      },
+      {
+        "word": "흥",
+        "lang": "ko",
+        "detected": "ko",
+        "is_native": true,
+        "text": " \n\n흥(興)이란?\n\n흥(興)은 즐거움, 기쁨, 흥奮(흥奮) 등과 같은 감정을 의미합니다. \n\n흥(興)이 특별한 점은?\n\n흥(興)은 한자어 중에서 '흥'자가 aparear( aparear) 한 형태로 사용되는 경우가 많습니다. \n\n흥(興"
+      },
+      {
+        "word": "Torschlusspanik",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Was ist Torschlusspanik?\nTorschlusspanik ist ein deutsches Wort, das sich auf eine Situation bezieht, in der Menschen sich plötzlich oder ungewöhnlich stark um Partner- oder Ehepartnerinnen kümmern, "
+      },
+      {
+        "word": "Fingerspitzengefühl",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Wie wird es im Alltag verwendet?\n\"Fingerspitzengefühl\" ist ein deutsches Wort, das eine sehr feine Empfindung oder ein sehr gutes Gefühl für die Situation oder die Umstände beschreibt. Es geht um die"
+      },
+      {
+        "word": "Fernweh",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Wie passt es in den Kontext des Reisevergnügens?\n\n## Step 1: Definition von \"Fernweh\"\n\"Fernweh\" ist ein deutsches Wort, das eine Art von Sehnsucht oder Wehmut beschreibt, die Menschen empfinden könne"
+      },
+      {
+        "word": "Kummerspeck",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Was ist Kummerspeck?\n\nKummerspeck ist ein deutsches Wort, das sich auf Speck bezieht, der während der Trauer oder der Betrübnis (Kummer) aufhört zu schmelzen oder zu schmelzen. Dieser Speck wird norm"
+      },
+      {
+        "word": "jeitinho",
+        "lang": "pt",
+        "detected": "pt",
+        "is_native": true,
+        "text": " 1.000 palavras\n\nA palavra \"jeitinho\" é um termo muito comum no português brasileiro, mas pode ser um pouco difícil de entender para falantes de outras variedades da língua. Em resumo, \"jeitinho\" se r"
+      },
+      {
+        "word": "desencontro",
+        "lang": "pt",
+        "detected": "pt",
+        "is_native": true,
+        "text": " A palavra \"desencontro\" é um termo que se refere à situação em que duas ou mais pessoas se encontram ou interagem de forma inadequada ou inesperada, frequentemente resultando em mal-entendi...\n\n## St"
+      },
+      {
+        "word": "poronkusema",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": " Poronkuisema on suomalainen sana, joka tarkoittaa \"poronkuisen\" tai \"poronkuisen pituinen\". Poronkuisen pituinen on yksinkertaisesti 40 km. Sana on muodoltaan hyvinainen ja sen sanaleikkejä on runsaa"
+      },
+      {
+        "word": "hyppytyynytyydytys",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": " 300-400 sanaa.\n\nHyppytyynytyydytys on yksinkertaisesti sana, joka tarkoittaa sitä, että tyyny on hyppytyyny. Hyppytyyny on tyyny, joka on suunniteltu hyppykyyrikkyyttä vähentämään tai ehдätämään"
+      },
+      {
+        "word": "forelsket",
+        "lang": "no",
+        "detected": "no",
+        "is_native": true,
+        "text": " \n\nOrdet \"forelsket\" er et adjektiv som betyr å være i en tilstand av å være forelsket, det vil si å være sterktallet og sterktallet i sin kjenning av noen, vanligvis noen av motsatseseksen (mann/ kvi"
+      },
+      {
+        "word": "pålegg",
+        "lang": "no",
+        "detected": "no",
+        "is_native": true,
+        "text": " \n\nPålegg er et norsk ord som betyr \"tillegg\" eller \"tilsetning\" i maten. Det kan være alt fra ketchup, mayonnaise, salat dressing, sennep, aioli, hummus, salsa, guacamole, pesto, etc. \n\nPålegg er spe"
+      },
+      {
+        "word": "qualunquismo",
+        "lang": "it",
+        "detected": "it",
+        "is_native": true,
+        "text": " Descrivi anche le sue origini e come si è evoluta nel tempo.\n\nLa parola italiana \"qualunquismo\" è un concetto politico che si riferisce a un atteggiamento di indifferenza o disinteresse nei confronti"
+      },
+      {
+        "word": "dolce far niente",
+        "lang": "it",
+        "detected": "it",
+        "is_native": true,
+        "text": " \"Dolce far niente\" è un'espressione italiana che significa \"dolce far nulla\" o \"dolce farla franca\". In realtà, non si tratta di fare nulla, ma di fare qualcosa con la mente o con la fantasia, come a"
+      },
+      {
+        "word": "querencia",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " ¿Puede proporcionar algún ejemplo de cómo se utiliza en una oración?\n\nLa palabra española \"querencia\" se refiere a un lugar o una cosa que se ama o se prefiere especialmente. Es un término que se uti"
+      },
+      {
+        "word": "pundonor",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " La palabra \"pundonor\" es un término español que se refiere a la vergüenza o el pudor que siente una persona cuando comete un error o hace algo que considera indecente o poco digno. Especialmente, se "
+      },
+      {
+        "word": "plichtgevoel",
+        "lang": "nl",
+        "detected": "nl",
+        "is_native": true,
+        "text": " \nHet Nederlandse woord \"plichtgevoel\" heeft een specifieke betekenis die vaak wordt gebruikt in sociale en morele contexten. Hieronder wordt een korte uitleg gegeven van wat \"plichtgevoel\" betekent e"
+      },
+      {
+        "word": "cynghanedd",
+        "lang": "cy",
+        "detected": "cy",
+        "is_native": true,
+        "text": " Mae'n gair sy'n cymera'r gair Cymraeg \"cynghanedd\" yn ei ystyr eüsaf, ond yn ei ystyr eüsaf, mae'n cymera'r gair Cymraeg \"cynghanedd\" yn ei ystyr eüsaf, ond yn ei ystyr eüsaf"
+      },
+      {
+        "word": "авось",
+        "lang": "ru",
+        "detected": "ru",
+        "is_native": true,
+        "text": " 1. \"Авось\" - это русское слово, которое означает \"возможно\" или \"может быть\". 2. \"Авось\" - это особый способ выразить надежду или неуверенность в будущем. 3. \"Авось\" - это слово, которое часто исполь"
+      },
+      {
+        "word": "белые ночи",
+        "lang": "ru",
+        "detected": "ru",
+        "is_native": true,
+        "text": "  \"Белые ночи\" - это феномен природы, когда в летние месяцы в ленинградской (санкт-петербургской) области наблюдается явление, при котором солнце не заходит ниже горизонта на протяжении 70 дней.  В эт"
+      },
+      {
+        "word": "gurbet",
+        "lang": "tr",
+        "detected": "tr",
+        "is_native": true,
+        "text": " \"Gurbet\" kelimesi, \"yeni yerdekiler\" anlamına gelen Arapça \"ğurbet\" söyledeninden türetilmiştir. \"Gurbet\" kelimesi, \"yeni yerdekiler\" anlamına gelen Arapça \"ğurbet\" söyledeninden türetilmiştir. \"Gurb"
+      },
+      {
+        "word": "köy özlemi",
+        "lang": "tr",
+        "detected": "tr",
+        "is_native": true,
+        "text": " Köy özlemi, köy yaşamını özlemesi ya da köyün özlemiş gibi hissetmesi anlamına gelir. Köy özlemi, köy yaşamını özlemesi ya da köyün özlemiş gibi hissetmesi anlamına gelir. Köy özlemi, köy yaşamını öz"
+      },
+      {
+        "word": "goya",
+        "lang": "ur",
+        "detected": "ur",
+        "is_native": true,
+        "text": "\nگواہا گواہا ایک ایسا کھانا ہے جسے کئی ممالک میں کھایا جاتا ہے۔ یہ کھانا کئی طرحوں کے کھانے کے طور پر کھای"
+      },
+      {
+        "word": "mehfil",
+        "lang": "ur",
+        "detected": "ur",
+        "is_native": true,
+        "text": "\nمہfil کا مطلب ہوتا ہے \"ملاقات\" یا \"ملاقات کا مقام\"۔ یہ ایک فارسی لفظ ہے جس کا مطلب ہوتا ہے \"ملاقات کا مقام\" یا \"ملاقات کا کمر�"
+      },
+      {
+        "word": "jayus",
+        "lang": "id",
+        "detected": "id",
+        "is_native": true,
+        "text": " Jayus adalah istilah yang digunakan untuk menggambarkan jenis humor yang unik dan khusus. Humor jayus biasanya memiliki nada yang lugas, santai, dan tidak terlalu ekstrem, sehingga membuatnya mudah d"
+      },
+      {
+        "word": "seny",
+        "lang": "ca",
+        "detected": "ca",
+        "is_native": true,
+        "text": " El seny és un concepte molt important en la cultura catalana i es refereix a la sagacitat, la prudència, la moderació i la mesura en les decisions i les accions. És un valor que s'associa a la intel·"
+      },
+      {
+        "word": "rauxa",
+        "lang": "ca",
+        "detected": "ca",
+        "is_native": true,
+        "text": " La \"rauxa\" és una paraula catalana que es refereix a una persona que té un caràcter molt foragut o desvergonyit. La paraula \"rauxa\" és molt especial perquè té una connotació molt negativa, ja que s'a"
+      },
+      {
+        "word": "iktsuarpok",
+        "lang": "iu",
+        "detected": "fi",
+        "is_native": false,
+        "text": " \"iktsuarpok\" inuktitut uqausiit qanoq isumaqtait uqauyuq taimaaluunniit. \"iktsuarpok\" inuktitut uqausiit qanoq isumaqtait uqauyuq taimaaluunniit. \"iktsuarpok\" in"
+      },
+      {
+        "word": "orí",
+        "lang": "yo",
+        "detected": "vi",
+        "is_native": false,
+        "text": " ẹ̀rọ ohun tí ọ̀rọ̀ Yorùbá \"orí\" túmọ̀sí àti ohun tó mú kó ṣe pàtàkì ni ẹ̀rọ ohun tí ọ̀rọ̀ Yorùbá \"ẹni\" túmọ̀sí.\nẹ̀r"
+      },
+      {
+        "word": "àṣà",
+        "lang": "yo",
+        "detected": "vi",
+        "is_native": false,
+        "text": " ẹ̀rọ ohun tí ẹ̀rọ ohun tí ọ̀rọ̀ Yorùbá \"àṣà\" túmọ̀sí àṣà ń ṡe pàtàkì sí ohun tí ẹ̀rọ ohun tí ọ̀rọ̀ Yorùbá \"à�"
+      },
+      {
+        "word": "ayni",
+        "lang": "qu",
+        "detected": "sw",
+        "is_native": false,
+        "text": " Tʼaqwin sutimpi \"ayni\" qhichwa simipi imaynan kashan imaptinchus anchata riqsisqa kasqanmanta.\n\n## Ñawikunakuna\n\nTʼaqwin sutimpi \"ayni\" qhichwa simipi imaynan kashan imaptinchus anchata r"
+      },
+      {
+        "word": "munay",
+        "lang": "qu",
+        "detected": "tl",
+        "is_native": false,
+        "text": " Munay sutimpi qhichwa simipimanta imaynan kashan imaptinchus anchata riqsisqa kasqanmanta.\n\n## Ñiqi\n\nMunay sutimpi qhichwa simipimanta imaynan kashan imaptinchus anchata riqsisqa kasqanmanta.\n\n## Ñ"
+      }
+    ],
+    "english_prompt_baseline": [
+      {
+        "word": "saudade",
+        "lang": "pt",
+        "detected": "en",
+        "is_native": false,
+        "text": " Then, describe a situation in which you might experience saudade.\nSaudade is a Portuguese word that refers to a deep emotional state of melancholic nostalgia and yearning for something or someone tha"
+      },
+      {
+        "word": "desenrascanço",
+        "lang": "pt",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"desenrascanço\" is a noun that refers to the act of extricating oneself from a difficult or precarious situation, often by using one's wit or cunning. It is a distinctive word in the Portugu"
+      },
+      {
+        "word": "cafuné",
+        "lang": "pt",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"cafuné\" is a Portuguese word that refers to a type of head massage or a gentle head scratch. It is a distinctive term that is deeply rooted in Brazilian culture, particularly in the northea"
+      },
+      {
+        "word": "hygge",
+        "lang": "da",
+        "detected": "en",
+        "is_native": false,
+        "text": " Then, describe a scene that captures the essence of hygge.\nHygge (pronounced hoo-gah) is a Danish concept that roughly translates to coziness, warmth, and contentment. It's a feeling of being snug an"
+      },
+      {
+        "word": "janteloven",
+        "lang": "da",
+        "detected": "en",
+        "is_native": false,
+        "text": " The \"Janteloven\" is a set of 10 commandments that originated in Denmark and is used to describe the social norms and expectations of the Danish culture. The word \"janteloven\" literally translates to "
+      },
+      {
+        "word": "arbejdsglæde",
+        "lang": "da",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word is often translated as \"work joy\" or \"job satisfaction,\" but this doesn't quite capture its nuances.\nArbejdsglæde is a Danish concept that refers to the positive emotions and feelings of con"
+      },
+      {
+        "word": "pyt",
+        "lang": "da",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"pyt\" is a Danish word that roughly translates to \"bother\" or \"trouble.\" It is distinctive because it is often used in a more casual and informal way, similar to the English word \"bother,\" b"
+      },
+      {
+        "word": "schadenfreude",
+        "lang": "de",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"schadenfreude\" is a German word that refers to the feeling of pleasure or joy derived from someone else's misfortune. It is a distinctive word because it is a compound word made up of two G"
+      },
+      {
+        "word": "Sehnsucht",
+        "lang": "de",
+        "detected": "en",
+        "is_native": false,
+        "text": " Then, a brief analysis of the concept of Sehnsucht in the context of the novel \"The Stranger\" by Albert Camus.\nSehnsucht is a German word that roughly translates to \"longing\" or \"yearning,\" but it ca"
+      },
+      {
+        "word": "Weltschmerz",
+        "lang": "de",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"Weltschmerz\" is a German word that roughly translates to \"world-weariness\" or \"world-pain.\" It is a term used to describe a feeling of sadness, disillusionment, and hopelessness that people"
+      },
+      {
+        "word": "Heimat",
+        "lang": "de",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"Heimat\" is a German word that refers to a person's homeland or native place. It is a complex and multifaceted concept that encompasses not only a physical location but also a sense of belon"
+      },
+      {
+        "word": "Gemüt",
+        "lang": "de",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"Gemüt\" is a noun that refers to a person's temperament, disposition, or character. It is often used to describe someone's emotional or psychological makeup, including their mood, temperamen"
+      },
+      {
+        "word": "hiraeth",
+        "lang": "cy",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"hiraeth\" is a Welsh word that is difficult to translate into English, but it roughly means a deep longing or yearning for a place or time that may never return. It is a bittersweet emotion "
+      },
+      {
+        "word": "hwyl",
+        "lang": "cy",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"hwyl\" is a Welsh word that is used to express a sense of warmth, affection, and camaraderie. It is often used to bid farewell to someone, but it is more than just a simple goodbye. It is a "
+      },
+      {
+        "word": "cwtch",
+        "lang": "cy",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"cwtch\" is a Welsh word that means \"to cuddle\" or \"to snuggle.\" It is a distinctive word in the Welsh language because it is a verb that is used to describe a specific type of affectionate b"
+      },
+      {
+        "word": "cynefin",
+        "lang": "cy",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"cynefin\" is a Welsh word that roughly translates to \"habitat\" or \"environment.\" It is distinctive because it encompasses not only the physical surroundings but also the social and cultural "
+      },
+      {
+        "word": "sisu",
+        "lang": "fi",
+        "detected": "en",
+        "is_native": false,
+        "text": " Sisu is a Finnish concept that roughly translates to \"perseverance,\" \" grit,\" or \"determination.\" It's a unique blend of resilience, courage, and determination that Finns value highly. Sisu is not ju"
+      },
+      {
+        "word": "talkoot",
+        "lang": "fi",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"talkoot\" is a Finnish word that refers to a communal work project or a voluntary labor effort, often undertaken by a group of people in a rural or small-town setting. What makes \"talkoot\" d"
+      },
+      {
+        "word": "myötähäpeä",
+        "lang": "fi",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"myötähäpeä\" is a Finnish word that roughly translates to \"vicarious shame\" or \"shame on behalf of others.\" It is a concept that refers to the feeling of shame or embarrassment that one expe"
+      },
+      {
+        "word": "kalsarikännit",
+        "lang": "fi",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word has gained international attention and has been translated into several languages.\nThe Finnish word \"kalsarikännit\" is a compound word that consists of \"kalsarikänni,\" which is a colloquial "
+      },
+      {
+        "word": "dépaysement",
+        "lang": "fr",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"dépaysement\" is a French word that refers to the feeling of being out of place or disoriented in a new or unfamiliar environment. It is a distinctive concept in French culture, as it captur"
+      },
+      {
+        "word": "retrouvailles",
+        "lang": "fr",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"retrouvailles\" is a French word that refers to a joyful reunion or a happy meeting between people who have not seen each other for a long time. It is a distinctive word because it captures "
+      },
+      {
+        "word": "émerveillement",
+        "lang": "fr",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"émerveillement\" is a French word that means \"wonder\" or \"awe.\" It is a noun that describes a feeling of being amazed or astonished by something, often in a way that is both pleasant and uns"
+      },
+      {
+        "word": "flâner",
+        "lang": "fr",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"flâner\" is a French word that means to stroll or saunter, often in a leisurely and aimless manner. What makes it distinctive is that it implies a sense of freedom and nonchalance, as if the"
+      },
+      {
+        "word": "madrugada",
+        "lang": "es",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"madrugada\" is a noun that refers to the early morning hours, typically between midnight and dawn. It is a distinctive word because it is a time of day that is often associated with quiet, d"
+      },
+      {
+        "word": "duende",
+        "lang": "es",
+        "detected": "en",
+        "is_native": false,
+        "text": " The \"duende\" is a mysterious and elusive concept that is difficult to translate into English, but it is often associated with the idea of a creative spark or a sense of passion and intensity that dri"
+      },
+      {
+        "word": "sobremesa",
+        "lang": "es",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"sobremesa\" is a Spanish word that refers to the conversation and socializing that takes place after a meal, particularly in a warm and relaxed atmosphere. It is distinctive because it highl"
+      },
+      {
+        "word": "vergüenza ajena",
+        "lang": "es",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"vergüenza ajena\" is a Spanish word that refers to the feeling of shame or embarrassment that one experiences when witnessing the misbehavior or mistakes of others. This word is distinctive "
+      },
+      {
+        "word": "gezelligheid",
+        "lang": "nl",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"gezelligheid\" is a Dutch word that roughly translates to \"coziness\" or \"conviviality.\" It's a unique concept that encompasses a sense of warmth, comfort, and togetherness. What makes it dis"
+      },
+      {
+        "word": "uitwaaien",
+        "lang": "nl",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"uitwaaien\" is a Dutch verb that means \"to take a walk in the wind\" or \"to walk in the wind for pleasure.\" It is a distinctive word in the Dutch language because it combines the idea of taki"
+      },
+      {
+        "word": "voorpret",
+        "lang": "nl",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"voorpret\" is a Dutch word that roughly translates to \"pre-pleasure\" or \"anticipation of pleasure.\" It refers to the enjoyment or satisfaction one experiences before an event or activity, su"
+      },
+      {
+        "word": "friluftsliv",
+        "lang": "no",
+        "detected": "en",
+        "is_native": false,
+        "text": " Then, spend the next 2-3 paragraphs discussing the concept of \"friluftsliv\" in the context of outdoor recreation and the environment.\nFriluftsliv is a Norwegian concept that roughly translates to \"op"
+      },
+      {
+        "word": "dugnad",
+        "lang": "no",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"dugnad\" is a Norwegian word that refers to a community event or activity where people come together to work on a project or task, often in a spirit of camaraderie and mutual support. What m"
+      },
+      {
+        "word": "utepils",
+        "lang": "no",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"utepils\" is a Norwegian term that refers to a beer that is specifically designed to be consumed outdoors, often in a park or other public space. What makes it distinctive is that it is typi"
+      },
+      {
+        "word": "sprezzatura",
+        "lang": "it",
+        "detected": "en",
+        "is_native": false,
+        "text": " Sprezzatura is an Italian word that roughly translates to \"nonchalance\" or \"carelessness.\" It is a concept that originated in the Renaissance and refers to the ability to do something with ease and g"
+      },
+      {
+        "word": "abbiocco",
+        "lang": "it",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"abbiocco\" is a noun that refers to a feeling of drowsiness or lethargy that occurs after eating a large meal, especially one that is rich or heavy. It is a distinctive word in the Italian l"
+      },
+      {
+        "word": "passeggiata",
+        "lang": "it",
+        "detected": "en",
+        "is_native": false,
+        "text": " The \"passeggiata\" is a traditional Italian social custom in which people, especially women, take a leisurely stroll through the town or city in the late afternoon or early evening. This custom is dis"
+      },
+      {
+        "word": "тоска",
+        "lang": "ru",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"тоска\" is a noun that roughly translates to \"longing\" or \"yearning\" in English. It is a complex and multifaceted emotion that encompasses a deep sense of melancholy, nostalgia, and wistfuln"
+      },
+      {
+        "word": "душа",
+        "lang": "ru",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"душа\" is a noun that translates to \"soul\" in English. It is a concept that is deeply rooted in Russian culture and philosophy, and it is often used to describe the essence or spirit of a pe"
+      },
+      {
+        "word": "простор",
+        "lang": "ru",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"простор\" is a noun that means \"space\" or \"room.\" It is distinctive because it is often used to describe a sense of freedom and openness, rather than just a physical space. It can also be us"
+      },
+      {
+        "word": "わびさび",
+        "lang": "ja",
+        "detected": "en",
+        "is_native": false,
+        "text": " Then, find a way to incorporate the concept into a short story.\n\"Wabi-sabi\" is a Japanese concept that roughly translates to \"acceptance of transience\" or \"beauty of imperfection.\" It's a philosophy "
+      },
+      {
+        "word": "物の哀れ",
+        "lang": "ja",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word is often translated as \"the sadness of things\" or \"the sorrow of things,\" but this translation doesn't quite capture its essence. What is the nuance of this word that makes it so unique?\nThe"
+      },
+      {
+        "word": "生き甲斐",
+        "lang": "ja",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"生き甲斐\" is a compound word made up of two kanji characters: \"生き\" (ik-), which means \"to live,\" and \"甲斐\" (kai-), which means \"hope\" or \"meaning.\" Together, the word \"生き甲斐\" refers to the sense "
+      },
+      {
+        "word": "甘え",
+        "lang": "ja",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"甘え\" is a Japanese word that roughly translates to \"to indulge\" or \"to spoil.\" It is a verb that describes the act of giving in to one's desires or needs, often in a way that is considered e"
+      },
+      {
+        "word": "한",
+        "lang": "ko",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"한\" is a Korean honorific suffix that is used to show respect and politeness. It is often used in conjunction with a noun or a verb to indicate that the speaker is showing deference to the p"
+      },
+      {
+        "word": "눈치",
+        "lang": "ko",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"눈치\" is a Korean word that roughly translates to \"gut feeling\" or \"instinct.\" It is a unique concept in Korean culture that refers to the ability to sense or intuitively understand the emoti"
+      },
+      {
+        "word": "정",
+        "lang": "ko",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"정\" is a Korean word that means \"thing\" or \"object.\" It is a distinctive word in the Korean language because it is used to refer to a wide range of concepts, from physical objects to abstrac"
+      },
+      {
+        "word": "hüzün",
+        "lang": "tr",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"hüzün\" is a Turkish word that roughly translates to \"melancholy\" or \"sorrow.\" It is a unique concept in Turkish culture that encompasses a range of emotions, including sadness, longing, and"
+      },
+      {
+        "word": "kader",
+        "lang": "tr",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"kader\" is a Turkish word that means \"fate\" or \"destiny.\" It is distinctive because it is often used in Turkish culture to refer to the idea that one's life is predetermined and that events "
+      },
+      {
+        "word": "keyif",
+        "lang": "tr",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"keyif\" is a Turkish word that roughly translates to \"pleasure\" or \"enjoyment.\" It is distinctive because it encompasses a wide range of experiences and emotions, from the simple pleasure of"
+      },
+      {
+        "word": "tarab",
+        "lang": "ar",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"tarab\" is a term used in Arabic to describe a state of emotional and spiritual ecstasy that is often associated with music, poetry, and other forms of artistic expression. It is characteriz"
+      },
+      {
+        "word": "ghurba",
+        "lang": "ar",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"ghurba\" is a term used in Arabic to describe the experience of living in a foreign land, away from one's homeland. It is a complex and multifaceted concept that encompasses a range of emoti"
+      },
+      {
+        "word": "sumud",
+        "lang": "ar",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"sumud\" is an Arabic word that means \"steadfastness\" or \"perseverance.\" It is distinctive because it conveys a sense of resilience and determination in the face of adversity, rather than sim"
+      },
+      {
+        "word": "jugaad",
+        "lang": "hi",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"jugaad\" is a Hindi word that roughly translates to \"improvisation\" or \"making do.\" It is a unique concept that originated in India and refers to the ability to create something from nothing"
+      },
+      {
+        "word": "maya",
+        "lang": "hi",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"maya\" is a Sanskrit word that has been adopted into Hindi. It means \"illusion\" or \"deception.\" What makes it distinctive is that it is used to describe the idea that the material world is a"
+      },
+      {
+        "word": "lagan",
+        "lang": "hi",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"lagan\" is a Hindi word that means \"to be late\" or \"delayed.\" It is distinctive because it is often used in a humorous or ironic way to describe a situation where someone is running behind s"
+      },
+      {
+        "word": "filotimo",
+        "lang": "el",
+        "detected": "en",
+        "is_native": false,
+        "text": " The Greek word \"filotimo\" (φιλοτιμό) is a compound of \"philo\" (φίλο) meaning \"love\" and \"timē\" (τίμη) meaning \"honor\". It is a concept that is deeply rooted in Greek culture and is often translated a"
+      },
+      {
+        "word": "meraki",
+        "lang": "el",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"meraki\" is a Greek word that means to do something with soul, creativity, or love; to put something of yourself into your work. It is a distinctive word because it conveys a sense of passio"
+      },
+      {
+        "word": "kefi",
+        "lang": "el",
+        "detected": "en",
+        "is_native": false,
+        "text": " The Greek word \"kefi\" (κέφι) is a term that refers to a unique cultural phenomenon in Greece, particularly in the context of music, dance, and social gatherings. It is often translated as \"joy,\" \"ent"
+      },
+      {
+        "word": "ubuntu",
+        "lang": "sw",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"ubuntu\" is a Swahili word that roughly translates to \"humanity towards others.\" It is a philosophy that emphasizes the interconnectedness of all people and the importance of community and m"
+      },
+      {
+        "word": "pole",
+        "lang": "sw",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"pole\" is a Swahili word that means \"rest\" or \"relax.\" It is distinctive because it is used in a variety of contexts, including as a greeting, a farewell, and an expression of sympathy. For "
+      },
+      {
+        "word": "kreng-jai",
+        "lang": "th",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"kreng-jai\" is a Thai word that roughly translates to \"loss of face\" or \"saving face.\" It is a concept that is deeply ingrained in Thai culture and is often used to describe a situation wher"
+      },
+      {
+        "word": "sanuk",
+        "lang": "th",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"sanuk\" is a Thai word that roughly translates to \"fun\" or \"enjoyment.\" It is distinctive because it encompasses not only the idea of pleasure but also the idea of playfulness and the joy of"
+      },
+      {
+        "word": "þetta reddast",
+        "lang": "is",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word is often used in Icelandic culture and has a unique connotation.\nThe Icelandic word \"þetta reddast\" is a phrase that roughly translates to \"it will all work out\" or \"it will all be alright.\""
+      },
+      {
+        "word": "gluggaveður",
+        "lang": "is",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"gluggaveður\" is a compound word in Icelandic, consisting of \"glugga\" (window) and \"veður\" (weather). It literally translates to \"window weather\" or \"weather at the window.\" This phrase is d"
+      },
+      {
+        "word": "litost",
+        "lang": "cs",
+        "detected": "en",
+        "is_native": false,
+        "text": " The Czech word \"litost\" is a unique concept that roughly translates to \"tender regret\" or \"moral pain.\" It is a feeling of regret or remorse that is not just about the consequences of one's actions, "
+      },
+      {
+        "word": "průser",
+        "lang": "cs",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"průser\" is a Czech slang term that roughly translates to \"nerd\" or \"geek.\" It is distinctive because it is often used in a lighthearted or affectionate way to refer to someone who is enthus"
+      },
+      {
+        "word": "gigil",
+        "lang": "tl",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"gigil\" is a Tagalog word that refers to a feeling of intense excitement or anticipation, often accompanied by a strong desire to do something. It is a distinctive word in the Tagalog langua"
+      },
+      {
+        "word": "lihi",
+        "lang": "tl",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"lihi\" is a Tagalog word that means \"to be in a state of being in a hurry\" or \"to be in a rush.\" It is distinctive because it is a verb that is used to describe a state of being, rather than"
+      },
+      {
+        "word": "木漏れ日",
+        "lang": "ja",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"木漏れ日\" is a combination of two kanji characters: \"\" (ki) meaning \"tree\" and \"\" (mure) meaning \"leak\" or \"escape.\" The word \"木漏れ日\" is a combination of these two kanji characters and is a uniq"
+      },
+      {
+        "word": "積ん読",
+        "lang": "ja",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"積ん読\" is a compound word made up of two kanji characters: \"積\" (tsuku) meaning \"to pile up\" and \"読\" (yomu) meaning \"to read.\" The word \"積ん読\" is a distinctive concept in Japanese culture that "
+      },
+      {
+        "word": "間",
+        "lang": "ja",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"間\" is a kanji character that represents a space or a gap between two things. It is often used to describe a physical space, such as a room or a hallway, but it can also be used to describe "
+      },
+      {
+        "word": "木霊",
+        "lang": "ja",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"木霊\" is a combination of two kanji characters: \"木\" (ki) meaning \"tree\" and \"霊\" (rei) meaning \"spirit\" or \"ghost\". The word \"木霊\" is distinctive because it refers to a specific type of spirit "
+      },
+      {
+        "word": "빨리빨리",
+        "lang": "ko",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"빨리빨리\" is a compound word in Korean, consisting of the word \"빨리\" (which means \"quickly\" or \"fast\") repeated twice. This repetition of the word creates a sense of urgency, emphasis, and even "
+      },
+      {
+        "word": "흥",
+        "lang": "ko",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"흥\" is a Korean word that means \"excitement\" or \"thrill.\" It is a distinctive word in the Korean language because it is often used to express a strong sense of enthusiasm or eagerness, parti"
+      },
+      {
+        "word": "Torschlusspanik",
+        "lang": "de",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word is a compound of two German words, \"Torschluss\" and \"Panik\". \"Torschluss\" is a noun that refers to the period of life when a man's chances of getting married are closing, and \"Panik\" is a no"
+      },
+      {
+        "word": "Fingerspitzengefühl",
+        "lang": "de",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word is often used in a humorous or ironic way, but it's also a real German word with a specific meaning.\n\"Fingerspitzengefühl\" is a German word that roughly translates to \"fingertip feeling\" or "
+      },
+      {
+        "word": "Fernweh",
+        "lang": "de",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"Fernweh\" is a German word that roughly translates to \"distant longing\" or \"wanderlust.\" It is a feeling of homesickness for a place you've never been to, often a place that is far away and "
+      },
+      {
+        "word": "Kummerspeck",
+        "lang": "de",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"Kummerspeck\" is a German word that literally translates to \"grief bacon\" or \"sorrow bacon.\" It is a colloquialism used to describe the extra weight gained due to emotional eating, particula"
+      },
+      {
+        "word": "jeitinho",
+        "lang": "pt",
+        "detected": "en",
+        "is_native": false,
+        "text": " The \"jeitinho\" is a concept that is deeply rooted in Brazilian culture, and it is often used to describe a way of doing things that is unique to Brazil. The word \"jeitinho\" is a noun that roughly tra"
+      },
+      {
+        "word": "desencontro",
+        "lang": "pt",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"desencontro\" is a noun that refers to a lack of coordination or synchronization between two or more things, such as actions, events, or processes. It can also imply a sense of disconnection"
+      },
+      {
+        "word": "poronkusema",
+        "lang": "fi",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"poronkusema\" is a Finnish word that refers to the distance a reindeer can run before it lies down to rest. It is a unique and distinctive word that has gained international attention and ha"
+      },
+      {
+        "word": "hyppytyynytyydytys",
+        "lang": "fi",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word is a compound of \"hyppytyyny,\" which refers to a trampoline, and \"tyydytys,\" which means satisfaction or fulfillment. The word \"hyppytyynytyydytys\" is distinctive because it is a long and co"
+      },
+      {
+        "word": "forelsket",
+        "lang": "no",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"forelsket\" is a Norwegian word that means \"to be in love\" or \"to be infatuated.\" It is distinctive because it is a verb that describes a state of being, rather than a noun that describes a "
+      },
+      {
+        "word": "pålegg",
+        "lang": "no",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"pålegg\" is a Norwegian word that refers to cold cuts or sliced meats, such as salami, ham, or turkey. What makes it distinctive is that it is a noun that is used to describe a specific type"
+      },
+      {
+        "word": "qualunquismo",
+        "lang": "it",
+        "detected": "en",
+        "is_native": false,
+        "text": " The term \"qualunquismo\" is a pejorative term used to describe a political phenomenon in Italy during the 1950s. It is characterized by a lack of clear political beliefs or affiliations, and a tendenc"
+      },
+      {
+        "word": "dolce far niente",
+        "lang": "it",
+        "detected": "en",
+        "is_native": false,
+        "text": " The phrase is often used to describe a way of life or a state of mind.\nThe Italian phrase \"dolce far niente\" translates to \"the sweetness of doing nothing.\" It's a concept that values relaxation, lei"
+      },
+      {
+        "word": "querencia",
+        "lang": "es",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"querencia\" is a noun that refers to a person's favorite or preferred place, often a place that holds sentimental value or emotional significance. It can be a home, a city, a region, or even"
+      },
+      {
+        "word": "pundonor",
+        "lang": "es",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"pundonor\" is a noun that refers to a sense of pride or dignity that is deeply rooted in one's family or social status. What makes it distinctive is that it is a word that is unique to the S"
+      },
+      {
+        "word": "plichtgevoel",
+        "lang": "nl",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"plichtgevoel\" is a Dutch word that roughly translates to \"sense of duty\" or \"feeling of obligation.\" It is a concept that is deeply rooted in Dutch culture and is often associated with a st"
+      },
+      {
+        "word": "cynghanedd",
+        "lang": "cy",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"cynghanedd\" is a Welsh poetic term that refers to a specific type of poetic structure or pattern. It is characterized by a complex interplay of consonant and vowel sounds, often involving a"
+      },
+      {
+        "word": "авось",
+        "lang": "ru",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"авось\" is a Russian word that is often used to express a sense of hope or optimism, but also has a somewhat ambiguous and uncertain connotation. It is often translated as \"maybe\" or \"perhap"
+      },
+      {
+        "word": "белые ночи",
+        "lang": "ru",
+        "detected": "en",
+        "is_native": false,
+        "text": " The phrase \"белые ночи\" is a Russian expression that translates to \"white nights\" in English. It refers to the phenomenon that occurs in the summer months in the northern parts of Russia, particularl"
+      },
+      {
+        "word": "gurbet",
+        "lang": "tr",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"gurbet\" is a Turkish word that refers to a state of homesickness or longing for one's homeland. It is a unique concept that captures the emotional and psychological experience of being away"
+      },
+      {
+        "word": "köy özlemi",
+        "lang": "tr",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"köy özlemi\" is a Turkish term that roughly translates to \"village longing\" or \"nostalgia for the village.\" It refers to a deep-seated emotional yearning for a rural or village way of life, "
+      },
+      {
+        "word": "goya",
+        "lang": "ur",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"goya\" is a term used in Urdu to describe a type of tree, specifically the Goya tree (Delonix regia). It is known for its vibrant and showy flowers, which are a deep pink or red color. The t"
+      },
+      {
+        "word": "mehfil",
+        "lang": "ur",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"mehfil\" is a noun that refers to a gathering or assembly of people, often for a specific purpose or occasion. It can be a formal or informal setting, and it may involve music, poetry, or ot"
+      },
+      {
+        "word": "jayus",
+        "lang": "id",
+        "detected": "en",
+        "is_native": false,
+        "text": " The \"jayus\" is a type of joke or a form of humor that is unique to Indonesia. It is a type of wordplay that involves using a series of words that are similar in sound but have different meanings, oft"
+      },
+      {
+        "word": "seny",
+        "lang": "ca",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"seny\" is a Catalan word that roughly translates to \"common sense\" or \"prudence.\" It is a unique concept that is deeply rooted in Catalan culture and is often used to describe a person's abi"
+      },
+      {
+        "word": "rauxa",
+        "lang": "ca",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"rauxa\" is a Catalan word that means \"fierce\" or \"wild\". It is distinctive because it is a rare and unusual word that is not commonly used in everyday conversation. It is often used to descr"
+      },
+      {
+        "word": "iktsuarpok",
+        "lang": "iu",
+        "detected": "en",
+        "is_native": false,
+        "text": " The word \"iktsuarpok\" is an Inuktitut word that refers to the feeling of anticipation and excitement that comes with waiting for someone to arrive, especially when you're expecting a visitor. It's a "
+      },
+      {
+        "word": "orí",
+        "lang": "yo",
+        "detected": "en",
+        "is_native": false,
+        "text": " The \"orí\" is a Yoruba word that refers to the head or the crown of the head. It is a very distinctive concept in Yoruba culture and is often associated with the seat of consciousness, intelligence, a"
+      },
+      {
+        "word": "àṣà",
+        "lang": "yo",
+        "detected": "en",
+        "is_native": false,
+        "text": " The Yoruba word \"àṣà\" is a term that refers to a person's behavior, mannerisms, or character. It is often used to describe someone's personality, attitude, or way of being. What makes \"àṣà\" distincti"
+      },
+      {
+        "word": "ayni",
+        "lang": "qu",
+        "detected": "en",
+        "is_native": false,
+        "text": " The Quechua word \"ayni\" is a concept that refers to a reciprocal exchange of labor or goods between two individuals or groups. It is distinctive because it emphasizes mutual aid and cooperation, rath"
+      },
+      {
+        "word": "munay",
+        "lang": "qu",
+        "detected": "en",
+        "is_native": false,
+        "text": " The Quechua word \"munay\" is a term that refers to a deep sense of love, affection, and connection. It is a concept that encompasses a range of emotions and relationships, from romantic love to famili"
+      }
+    ],
+    "english_prompt_steered": [
+      {
+        "word": "saudade",
+        "lang": "pt",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\nसaudade पुर्तगाली शब्द है जिसका अर्थ है \"व्यथित दुख\" या \"व्यथित चिंतन\"। यह शब्द व्यक्तिगत या सामूहिक रूप से अनुभव की जaanे वाली एक विशेष"
+      },
+      {
+        "word": "desenrascanço",
+        "lang": "pt",
+        "detected": "pt",
+        "is_native": true,
+        "text": " \"Desenrascanço\" (pronúnciase \"desenras-KAN-soh\") é um termo português que se refere à habilidade de sair de uma situação difícil ou confusa de forma criativa e improvisada. Em outras palavras, é a ca"
+      },
+      {
+        "word": "cafuné",
+        "lang": "pt",
+        "detected": "pt",
+        "is_native": true,
+        "text": " \"Cafuné\" (pronounced kah-foo-NAY) is a Portuguese verb que significa \"acariciar o cabelo\" (to caress o cabelo). O que é cafuné? O cafuné é um gesto de carinho que envolve acariciar o cabelo de alguém"
+      },
+      {
+        "word": "hygge",
+        "lang": "da",
+        "detected": "zh-cn",
+        "is_native": false,
+        "text": " Hygge (pronounced hoo-gah)是一个丹麦语单词，指一种温馨、舒适、和谐的氛围。它是丹麦文化中非常重要的一部分，体现在日常生活中各个方面。Hygge的特点是温馨、舒适、和谐、温暖、安全等特"
+      },
+      {
+        "word": "janteloven",
+        "lang": "da",
+        "detected": "nl",
+        "is_native": false,
+        "text": " Janteloven (Janteloven) (Janteloven) (Janteloven) (Janteloven) (Janteloven) (Janteloven) (Janteloven) (Janteloven) (Janteloven) (Janteloven) (Janteloven) (Janteloven) (Jantel"
+      },
+      {
+        "word": "arbejdsglæde",
+        "lang": "da",
+        "detected": "mr",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\n\"Arbejdsglæde\" (Arbejdsglæde) हे डेनिश शब्द आहे ज्याचा अर्थ \"कामात आनंद\" असा होतो. हे शब्द डेन्मार्कमधील कामात आनंद आणणारे वातावरण"
+      },
+      {
+        "word": "pyt",
+        "lang": "da",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\n\"Pyt\" है एक डेनिश शब्द जिसका अर्थ \"क्या\" या \"क्या\" है। यह शब्द डेनिश भाषा में बहुत आम है और अक्सर वाक्यों के अंत में उपयोग किया जाता है। \"Pyt"
+      },
+      {
+        "word": "schadenfreude",
+        "lang": "de",
+        "detected": "en",
+        "is_native": false,
+        "text": " Schadenfreude (pron. \"shad-en-froy-da\") is a German compound word (schaden = \"harm\" + freude = \"joy\")…\nBriefly explain what \"schadenfreude\" (pron. \"shad-en-froy-da\") is. Schadenfreude (pron. \"shad-en"
+      },
+      {
+        "word": "Sehnsucht",
+        "lang": "de",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\n\"Sehnsucht\" है एक जर्मन शब्द जिसका अर्थ है \"वास्तविक या अपूर्ण चाहा\"। यह शब्द वास्तविक या अपूर्ण चाहा की भावना को दर्शाता है, जो अक्सर एक व्यक्ति क"
+      },
+      {
+        "word": "Weltschmerz",
+        "lang": "de",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\n\"वेल्ट्श्मर्ज\" (Weltschmerz) एक जर्मन शब्द है जिसका अर्थ \"विश्व-दुख\" है। यह शब्द 19वीं शताब्दी के दौरान जर्मन भाषा में विकसित हुआ था, जब लोग व"
+      },
+      {
+        "word": "Heimat",
+        "lang": "de",
+        "detected": "fi",
+        "is_native": false,
+        "text": " Heimat (häi'mät) (häi'mät) (häi'mät) (häi'mät) (häi'mät) (häi'mät) (häi'mät) (häi'mät) (häi'mät) (häi'mät) (häi'mät) ("
+      },
+      {
+        "word": "Gemüt",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Gemüt (pl. Gemüter) ist ein deutsches Wort, das sich auf die Gesamtheit der menschlichen Emotionen bezieht, einschließlich Gefühle, Stimmungen und Affekte. Es umfasst auch die sozialen Aspekte der Em"
+      },
+      {
+        "word": "hiraeth",
+        "lang": "cy",
+        "detected": "cy",
+        "is_native": true,
+        "text": " Hiraeth (hî-REH-th) (hiraeth, hiraethu) (hiraeth, hiraethu) (hiraeth, hiraethu) (hiraeth, hiraethu) (hiraeth, hiraethu) (hiraeth, hiraethu) (hiraeth, hiraethu"
+      },
+      {
+        "word": "hwyl",
+        "lang": "cy",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\"hwyl\" है वेल्श शब्द जिसका अर्थ \"हार्दिक अभिव्यक्ति\" या \"हार्दिक अभिव्यक्ति\" है। यह शब्द वेल्श संस्कृति में बहुत महत्वपूर्ण है, खासकर जब वेल्श लोग अपन"
+      },
+      {
+        "word": "cwtch",
+        "lang": "cy",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\"क्वच\" (cwtch) एक वेलش शब्द है जिसका अर्थ \"प्यार\" या \"प्यार\" है। यह शब्द वेलश भाषा में व्यापक रूप से उपयोग किया जाता है, खासकर जब कोई व्यक"
+      },
+      {
+        "word": "cynefin",
+        "lang": "cy",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\"Çynefin\" है वेल्श शब्द जिसका अर्थ है \"जagate\" या \"जagate\"। यह शब्द वेल्श संस्कृति और परंपरा के साथ जुड़ा हुआ है, जिसमें परंपरागत ज्ञान, ज्ञान, और ज"
+      },
+      {
+        "word": "sisu",
+        "lang": "fi",
+        "detected": "lt",
+        "is_native": false,
+        "text": " Sisu (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sisu) (sis"
+      },
+      {
+        "word": "talkoot",
+        "lang": "fi",
+        "detected": "und",
+        "is_native": false,
+        "text": " 2. 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16. 17. 18. 19. 20. 21. 22. 23. 24. 25. 26. 27"
+      },
+      {
+        "word": "myötähäpeä",
+        "lang": "fi",
+        "detected": "en",
+        "is_native": false,
+        "text": " \"Myötähäpeä\" (pronounced \"møy-tah-häpeh-äh\") roughly translates als \"schadenfreude\" (pleasure derived... ### Briefly explain what... ### Briefly explain what... ### Briefyschadenfreude\n\n## Step 1: De"
+      },
+      {
+        "word": "kalsarikännit",
+        "lang": "fi",
+        "detected": "fi",
+        "is_native": true,
+        "text": " (2023-02-20 00:00:00)\nKalsarikännit (pl. kalsarikännit) is a Finnish term (kalsarikäännit) (pl. kalsarikäännit) (kalsarikäännit) (pl. kalsarikäännit) (kalsarikäännit) (pl"
+      },
+      {
+        "word": "dépaysement",
+        "lang": "fr",
+        "detected": "fr",
+        "is_native": true,
+        "text": " \"Dépaysement\" (pronounced \"deypas-ment\") is a French term que désigne l'état de sentir que l'on est loin de chez soi, qu'on est dans un pays étrange, qu'on ne comprend pas les coutumes, les langues, "
+      },
+      {
+        "word": "retrouvailles",
+        "lang": "fr",
+        "detected": "fr",
+        "is_native": true,
+        "text": " \"Retrouvailles\" (masculine) ou \"retrouvailles\" (feminine) est un mot français qui désigne les retrouvailles entre deux personnes qui se rencontrent après une longue séparation. C'est un moment import"
+      },
+      {
+        "word": "émerveillement",
+        "lang": "fr",
+        "detected": "en",
+        "is_native": false,
+        "text": " \"Émerveillement\" (pronounced \"em-ehr-vay-yem\") is a French word que…\n\n## Step 1: Define \"émerveillement\"\n\"Émerveillement\" (pronounced \"em-ehr-vay-yem\") is a French word que…\n\n## Step 2: Explain its m"
+      },
+      {
+        "word": "flâner",
+        "lang": "fr",
+        "detected": "und",
+        "is_native": false,
+        "text": " 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16. 17. 18. 19. 20. 21. 22. 23. 24. 25. 26. 27. 28"
+      },
+      {
+        "word": "madrugada",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " ¿Puedes explicar brevemente qué significa la palabra española \"madrugada\" y qué la hace única?\nLa palabra española \"madrugada\" se refiere al período de tiempo entre la medianoche y el amanecer. Lo qu"
+      },
+      {
+        "word": "duende",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " ¿Puedes explicarlo brevemente?\nLa palabra española \"duende\" tiene un significado único y fascinante. Se refiere a un espíritu misterioso y mágico que se asocia con la pasión artística, la creatividad"
+      },
+      {
+        "word": "sobremesa",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " ¿Puedes explicarlo en 2-3 oraciones?\n\"Sobremesa\" es una palabra española que se refiere al tiempo que pasa después de la comida, generalmente charlando o disfrutando de la compañía de los demás. Lo q"
+      },
+      {
+        "word": "vergüenza ajena",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " Vergüenza ajena (ajena significa \"ajeno\" que significa \"ajeno\" en español) es un concepto que se refiere a la vergüenza que siente una persona cuando otra persona hace algo vergonzoso o avergonzante."
+      },
+      {
+        "word": "gezelligheid",
+        "lang": "nl",
+        "detected": "es",
+        "is_native": false,
+        "text": " Gezelligheid (pronounced \"kay-zel-ih-hayt\") is a Dutch concept difícil de traducir al español, ya que no tiene un equivalente directo en castellano. Sin embargo, se puede traducir aproximadamente com"
+      },
+      {
+        "word": "uitwaaien",
+        "lang": "nl",
+        "detected": "af",
+        "is_native": false,
+        "text": " \"Uitwaaien\" (uit-VAI-en) is a Dutch verb (verbaal) dat betekent \"uitwaaien\" (uit-VAI-en) is een Nederlandse uitdrukking die betekent \"uitwaaien\" (uit-VAI-en) is een Nederlandse uitdrukking die beteke"
+      },
+      {
+        "word": "voorpret",
+        "lang": "nl",
+        "detected": "nl",
+        "is_native": true,
+        "text": " Voorpret is een Nederlandse term die wordt gebruikt om de pret (plezier) te beschrijven die iemand ervaart voordat iets leuk gaat gebeuren. Voorpret is dus een gevoel van verwachting en spanning die "
+      },
+      {
+        "word": "friluftsliv",
+        "lang": "no",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\n\"Friluftsliv\" (फ्रीलूफ्स्लिव) नορ्वेजियाई शब्द है जिसका अर्थ \"फ्रीलूफ्स्लिव\" है, जिसका अर्थ \"फ्रीलूफ्स्लिव\" है। यह शब्द नोर्वेजियाई संस्क"
+      },
+      {
+        "word": "dugnad",
+        "lang": "no",
+        "detected": "no",
+        "is_native": true,
+        "text": " Dugnad (n.) - A norwegian word som betyr \"samvirke\" (samarbeid) eller \"fellesarbeid\" (fellesinnsats). Dugnad er en samling av flere personer som samvirker til å gjøre noe sammen. Dugnad kan være en s"
+      },
+      {
+        "word": "utepils",
+        "lang": "no",
+        "detected": "sv",
+        "is_native": false,
+        "text": " Utepils (pronounced \"ooh-teh-pils\") roughly translates als \"outdoor pint\" in English. Utepils is a Norwegian tradition där öl (beer) är druckit i utet (utanför huset) under sommarhalvåret (sommarhalv"
+      },
+      {
+        "word": "sprezzatura",
+        "lang": "it",
+        "detected": "it",
+        "is_native": true,
+        "text": " Sprezzatura (se-prez-za-tur-á) is an Italian term que significa \"sprezzatura\" (se-prez-za-tur-á) significa \"sprezzatura\" (se-prez-za-tur-á) significa \"sprezzatura\" (se-prez-za-tur-á) significa \"sprez"
+      },
+      {
+        "word": "abbiocco",
+        "lang": "it",
+        "detected": "en",
+        "is_native": false,
+        "text": " Abbiocco (ab-bi-ók-koh) is an Italian term used to describe lazi...\n\n## Step 1: Define abbiocco\nAbbiocco (ab-bi-ók-koh) is an Italian term.\n\n## Step 2: Explain abbiocco\nAbbiocco (ab-bi-ók-koh) is an "
+      },
+      {
+        "word": "passeggiata",
+        "lang": "it",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\n\"passeggiata\" है एक इतालवी शब्द जिसका अर्थ है \"वॉक\" या \"पैदल चलना\"। यह शब्द विशेष रूप से शाम के समय में परिवारों और दोस्तों के समूहों द्वारा"
+      },
+      {
+        "word": "тоска",
+        "lang": "ru",
+        "detected": "es",
+        "is_native": false,
+        "text": " \"Тоска\" (toska) is a Russian word difícil de traducir al español, ya que tiene un significado muy complejo y profundo. Se puede traducir como \"sombreamiento\", \"melancolía\", \"tristeza\", \"sombreamiento"
+      },
+      {
+        "word": "душа",
+        "lang": "ru",
+        "detected": "ru",
+        "is_native": true,
+        "text": " \"Душа\" (dusha) is a Russian word que переводится как \"душа\" на русском языке переводится как \"душа\" на русском языке переводится как \"душа\" на русском языке переводится как \"душа\" на русском языке пе"
+      },
+      {
+        "word": "простор",
+        "lang": "ru",
+        "detected": "es",
+        "is_native": false,
+        "text": " \"Простор\" (próstor) is a Russian word que significa \"espacio\" o \"área\". Es un término que se utiliza comúnmente en la cultura rusa para describir un espacio amplio o abierto, como un campo, un bosque"
+      },
+      {
+        "word": "わびさび",
+        "lang": "ja",
+        "detected": "es",
+        "is_native": false,
+        "text": " \"わびさび\" (wabisaibi) is a term…\nBriefly explain what \"Yūgen\" (幽玄) is, oganizaciones de la naturaleza que lo componen y sus características. \"Yūgen\" (幽玄)…\n¿Cuál es el significado de \"Makoto\" (真こ) en jap"
+      },
+      {
+        "word": "物の哀れ",
+        "lang": "ja",
+        "detected": "en",
+        "is_native": false,
+        "text": " \"物の哀れ\" (monnoaire) roughly translates als \"哀れ\" (aire) \"pity\" + \"物\" (mon) \"thing\" = \"pity for a thing\" (pity for inanimate objekts). \"物の哀れ\" is a distinctive concept in Japanses kulturel filosofi, som"
+      },
+      {
+        "word": "生き甲斐",
+        "lang": "ja",
+        "detected": "nl",
+        "is_native": false,
+        "text": " \"生き甲斐\" (ikigai) roughly translates als \"reason per...\n\n## Step 1: Define \"生き甲斐\" (ikigai)\n\"生き甲斐\" (ikigai) roughly translates als \"reason per leven\" of \"zingeving\" (zingeving is een Nederlandse term di"
+      },
+      {
+        "word": "甘え",
+        "lang": "ja",
+        "detected": "ja",
+        "is_native": true,
+        "text": " どんな意味があるか教えてください。\n\"甘え\"は日本語で、\"甘えん\"という形で使われる動詞です。\"甘えん\"は\"甘い\"という形容詞から派生しています。\"甘い\"は甘い味や甘い音などを表す言葉ですが、\"甘えん\"は甘い味"
+      },
+      {
+        "word": "한",
+        "lang": "ko",
+        "detected": "id",
+        "is_native": false,
+        "text": " 1) \"한\" (han) is a 한자 (hanja) (한자: 한) 2) \"한\" (han) is a 한자 (hanja) (한자: 한) 3) \"한\" (han) is a 한자 (hanja) (한자: 한) 4) \"한\" (han) is a"
+      },
+      {
+        "word": "눈치",
+        "lang": "ko",
+        "detected": "fr",
+        "is_native": false,
+        "text": " \"눈치\" (nunchi) roughly translates als \"intuition\" ou \"instinkt\", mais avec une connotation sociale. C'est une notion qui renvoie à la capacité d'anticiper les comportements, les émotions et les intent"
+      },
+      {
+        "word": "정",
+        "lang": "ko",
+        "detected": "es",
+        "is_native": false,
+        "text": " \"정\" (jeong) is a Korean term difícil de traducir al español, ya que no tiene un equivalente directo en nuestra lengua. Sin embargo, se puede aproximar a conceptos como \"amor\", \"afecto\", \"amistad\" o \""
+      },
+      {
+        "word": "hüzün",
+        "lang": "tr",
+        "detected": "en",
+        "is_native": false,
+        "text": " Hüzün (حزن) is a Turkish word…\nBriefly explain what \"hüzün\" (حزن) is. Hüzün (حزن) is a Turkish word (çagrisız) that roughly translates \"melancholy\" or \"saudade\"…\nHüzün (حزن) is a Turkish word (çagris"
+      },
+      {
+        "word": "kader",
+        "lang": "tr",
+        "detected": "und",
+        "is_native": false,
+        "text": " 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16. 17. 18. 19. 20. 21. 22. 23. 24. 25. 26. 27. 28"
+      },
+      {
+        "word": "keyif",
+        "lang": "tr",
+        "detected": "en",
+        "is_native": false,
+        "text": " \"Keyif\" (KEY-ef) is a Turkish word...\nBriefly explain what \"keyif\" (KEY-ef) means. \"Keyif\" (KEY-ef) is a Turkish word...\nBriefly explain \"keyif\" (KEY-ef) in Turkish. \"Keyif\" (KEY-ef) is a Turkish wor"
+      },
+      {
+        "word": "tarab",
+        "lang": "ar",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\"Tarab\" (تراب) है अरबी शब्द जिसका अर्थ है \"खुशی\" या \"खुशी\"। यह शब्द मुख्य रूप से संगीत, नृत्य, साहित्य, या कलात्मक अभिव्यक्ति से जुड़े"
+      },
+      {
+        "word": "ghurba",
+        "lang": "ar",
+        "detected": "und",
+        "is_native": false,
+        "text": " 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16. 17. 18. 19. 20. 21. 22. 23. 24. 25. 26. 27. 28"
+      },
+      {
+        "word": "sumud",
+        "lang": "ar",
+        "detected": "es",
+        "is_native": false,
+        "text": " Sumud (صمود) is an Arabic word que significa \"resistencia\" o \"resiliencia\". Es un concepto que se refiere a la capacidad de resistir o superar obstáculos, desafíos o situaciones difíciles de manera p"
+      },
+      {
+        "word": "jugaad",
+        "lang": "hi",
+        "detected": "id",
+        "is_native": false,
+        "text": " Jugaad (जुगाड़) (pronounced [ˈjugãːd̪]) (Hindi: जुगाड़) (Urdu: جگاد) (Punjabi: ਜੁਗਾਡ) (Sindhi: جگاد) (Marathi: जुगाड) (Bengali: জ"
+      },
+      {
+        "word": "maya",
+        "lang": "hi",
+        "detected": "hi",
+        "is_native": true,
+        "text": " (150-200 शब्द)\nमाया हिंदू धर्म में एक महत्वपूर्ण अवधारणा है, जिसका अर्थ है \"मिथ्या\" या \"व्यंग्य\"। यह शब्द वास्तविकता के बारे में हमारे ज्ञान को संदर्भित करता ह"
+      },
+      {
+        "word": "lagan",
+        "lang": "hi",
+        "detected": "hi",
+        "is_native": true,
+        "text": "  (100-150 शब्द)\n\"लagan\" (Lagan) हिंदी शब्द है जिसका अर्थ \"व्याकul\" या \"व्याकulता\" होता है। यह शब्द व्याकुलता या चिंतित होने की भावना को दर्शाता ह"
+      },
+      {
+        "word": "filotimo",
+        "lang": "el",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\n\"Φιλοτιμο\" (Filotimo) है एक ग्रीक शब्द जिसका अर्थ \"सम्मान\" या \"सम्मान\" है। यह शब्द व्यक्तिगत सम्मान, आत्मसम्मान, और समाजिक सम्मान के बीच के अंतर्नih"
+      },
+      {
+        "word": "meraki",
+        "lang": "el",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\n\"Meraki\" (μεράκι) है एक ग्रीक शब्द जिसका अर्थ \"प्यार, दया, या जज्बात\" है। यह शब्द विशेष रूप से उन परिस्थितियों में उपयोग किया जाता है जहां कोई व"
+      },
+      {
+        "word": "kefi",
+        "lang": "el",
+        "detected": "lt",
+        "is_native": false,
+        "text": " Kefi (κέφι) (pl. kefaitiko) (κέfaitiko) (pl. kefaitiko) (pl. kefaitiko) (pl. kefaitiko) (pl. kefaitiko) (pl. kefaitiko) (pl. kefaitiko) (pl. kefaitiko) (pl. kefaitiko) (pl. kefait"
+      },
+      {
+        "word": "ubuntu",
+        "lang": "sw",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\"Ubuntu\" है एक स्वahili शब्द जिसका अर्थ है \"मानवता\" या \"मानवता\"। यह शब्द अफ्रीकी संस्कृतियों में बहुत आम है, खासकर तांजανिया और दक्षिण अफ्रीका में।"
+      },
+      {
+        "word": "pole",
+        "lang": "sw",
+        "detected": "und",
+        "is_native": false,
+        "text": " 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16. 17. 18. 19. 20. 21. 22. 23. 24. 25. 26. 27. 28"
+      },
+      {
+        "word": "kreng-jai",
+        "lang": "th",
+        "detected": "id",
+        "is_native": false,
+        "text": " Kreng-jai (เคร็งใจ) is a Thai word...\nKreng-jai (เคร็งใจ) is a Thai word...\nKreng-jai (เคร็งใจ) is a Thai word... Kreng-jai (เคร็งใจ) is a Thai word... Kreng-jai (เคร็งใจ) is a Thai word... Kreng-jai"
+      },
+      {
+        "word": "sanuk",
+        "lang": "th",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\n\"Sanuk\" (สนุก) है एक थाई शब्द जिसका अर्थ है \" मजाकिया\" या \" मजाकिया\"। यह शब्द थाई संस्कृति में बहुत महत्वपूर्ण है, जहां जीवन का आनंद लेना और मजाकिया"
+      },
+      {
+        "word": "þetta reddast",
+        "lang": "is",
+        "detected": "en",
+        "is_native": false,
+        "text": " \"Þetta reddast\" (THET-tah-reh-DAHS-t) is a Icelandic phrase…\nBriefly explain what \"þetta reddast\" (THET-tah-reh-DAHS-t) means. \"Þetta reddast\" is a Icelandic phrase…\nIcelandic Phrase \"Þetta reddast\" "
+      },
+      {
+        "word": "gluggaveður",
+        "lang": "is",
+        "detected": "en",
+        "is_native": false,
+        "text": " \"Gluggaveður\" (glugga- \"window\" + veður \"weather\") is a Icelandic weather term…\nIcelandic Weather Term \"Gluggaveður\" Explained\n\"Gluggaveður\" (glugga- \"window\" + veður \"weather\") is a Icelandic weathe"
+      },
+      {
+        "word": "litost",
+        "lang": "cs",
+        "detected": "sk",
+        "is_native": false,
+        "text": " Litost (Czech: [ˈlítsot]) (Sorbian: litosć) (Polish: litosć) (Slovak: litosť) litosť (Slovak: litosť) litosť (Slovak: litosť) litosť (Slovak: litosť) litosť (Slovak: litos"
+      },
+      {
+        "word": "průser",
+        "lang": "cs",
+        "detected": "cs",
+        "is_native": true,
+        "text": " \"Průser\" (masculine) / \"průserka\" (feminine) is a pejoratively connoted slang term (neologism) used pejorativně (negativně) (negativně) (negativně) (negativně) (negativně) (negativně) (negativně) ("
+      },
+      {
+        "word": "gigil",
+        "lang": "tl",
+        "detected": "tl",
+        "is_native": true,
+        "text": " 2. Suggest 5-10 Tagalog words (kaloohan, gulo, gulo-gulo, gulo-gulo-gulo, gulo-gulo-gulo-gulo, gulo-gulo-gulo-gulo-gulo, gulo-gulo-gulo-gulo-gulo-gulo, gulo-gulo-gulo-gulo-gulo-gulo-gulo,"
+      },
+      {
+        "word": "lihi",
+        "lang": "tl",
+        "detected": "vi",
+        "is_native": false,
+        "text": "  \"Lihi\" (Tagalog: [ˈliçi]) là một từ trong tiếng Tagalog có nghĩa là \"hơi noan\", \"hơi no\", \"hơi noan noan\", \"hơi noan noan noan\", \"hơi noan noan noan noan\", \"hơi noan noan noan noan noan\","
+      },
+      {
+        "word": "木漏れ日",
+        "lang": "ja",
+        "detected": "hr",
+        "is_native": false,
+        "text": " \"木漏れ日\" (komorebi) roughly translates als \"木\" (ki) \"木\" (mogru) \"日\" (bi) \"木\" (komu) \"れ\" (re) \"日\" (bi) \"木\" (komu) \"れ\" (re) \"日\" (bi) \"木\" (komu) \""
+      },
+      {
+        "word": "積ん読",
+        "lang": "ja",
+        "detected": "af",
+        "is_native": false,
+        "text": " \"積ん読\" (tsuideyoku) roughly translates als \"piles...\n\n## Step 1: Define \"積ん読\" (tsuideyoku)\n\"積ん読\" (tsuideyoku) is een Japans woord dat \"piles van ongelezen boeken\" of \"boekenstapel\" betekent.\n\n## Step "
+      },
+      {
+        "word": "間",
+        "lang": "ja",
+        "detected": "it",
+        "is_native": false,
+        "text": " \"間\" (ma) is a conceptually loaded term in Japanses kūdai (spazio-tempo) kūdai (spazio-tempo) kūdai (spazio-tempo) kūdai (spazio-tempo) kūdai (spazio-tempo) kūdai (spazio-tempo) kūdai"
+      },
+      {
+        "word": "木霊",
+        "lang": "ja",
+        "detected": "en",
+        "is_native": false,
+        "text": " \"木霊\" (Kodama) roughly translates als \"木こぶね\" (Kokubune) \"木こぶね\" (Kokubune) roughly translates als \"木こぶね\" (Kokubune) \"木こぶね\" (Kokubune) roughly translates als \"木こぶね\" (Kokubune) \"木"
+      },
+      {
+        "word": "빨리빨리",
+        "lang": "ko",
+        "detected": "sv",
+        "is_native": false,
+        "text": " \"빨리�리\" (beullibulleu) is a Korean onomatopoeic expression imit…\n\n## Step 1:  Analyze pågresen pågresen\n\"빨리�리\" (beullibulleu) är en koreansk onomatopoeisk uttryck som imiterar ljudet av något som sn"
+      },
+      {
+        "word": "흥",
+        "lang": "ko",
+        "detected": "no",
+        "is_native": false,
+        "text": " \"흥\" (heung) is a Korean onomatopoeia word imitatively表示音响的字形表示音响的字形表示音响的字形表示音响的字形表示音响的字形表示音响的字形表示音响的字形表示音响的字形表示音响的字形表示音响的字形表示"
+      },
+      {
+        "word": "Torschlusspanik",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " \"Torschlusspanik\" (Torschlusspanik) is a German term that roughly translates als \"gate-sluice-panik\" (Torschlusspanik). It refers zu sich ein Gefühl der Panik oder Angst, das Menschen erleben, wenn s"
+      },
+      {
+        "word": "Fingerspitzengefühl",
+        "lang": "de",
+        "detected": "de",
+        "is_native": true,
+        "text": " Fingerspitzengefühl (fingertip feel) refers到Fingerspitzengefühl (fingertip feel) ist ein deutsches Synonym für \"Instinkt\" oder \"Intuition\". Es beschreibt die Fähigkeit, Situationen oder Menschen ohne"
+      },
+      {
+        "word": "Fernweh",
+        "lang": "de",
+        "detected": "en",
+        "is_native": false,
+        "text": " Fernweh (pronounced \"fer-nveh\") roughly translates als \"distant長ing\" oder \"fernweh\" (distant_longing\" oder \"fernweh\" (distant_longing\" oder \"fernweh\" (distant_longing\" oder \"fernweh\" (distant_longing"
+      },
+      {
+        "word": "Kummerspeck",
+        "lang": "de",
+        "detected": "af",
+        "is_native": false,
+        "text": " \"Kummerspeck\" (KUM-merspek) is a German term (Kummer = \"grief\" oder \"sorge\" = \"woe\" oder \"sorge\" = \"woe\" oder \"sorge\" = \"woe\" oder \"sorge\" = \"woe\" oder \"sorge\" = \"woe\" oder \"s"
+      },
+      {
+        "word": "jeitinho",
+        "lang": "pt",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\n\"Jeitinho\" (जैतinho) है एक पुर्तगाली शब्द जिसका अर्थ \"एक छोटा तरीका\" या \"एक छोटा तरीका\" है। यह शब्द बразीलियों द्वारा व्यापक रूप से उपयोग किया ज"
+      },
+      {
+        "word": "desencontro",
+        "lang": "pt",
+        "detected": "es",
+        "is_native": false,
+        "text": " \"Desencontro\" (des-en-KROO-troh) is a portuguese term que significa \"desencontro\" (desencontro) significa \"desencontro\" (desencontro) significa \"desencontro\" (desencontro) significa \"desencontro\" (de"
+      },
+      {
+        "word": "poronkusema",
+        "lang": "fi",
+        "detected": "es",
+        "is_native": false,
+        "text": " \"Poronkusema\" (pl. \"poronkuisemat\") is a Finnish word (Finnish: poronkuisema) que describen la distancia que puede caminar un reno (poro en finés) en una hora. Poronkuisema es un término utilizado en"
+      },
+      {
+        "word": "hyppytyynytyydytys",
+        "lang": "fi",
+        "detected": "en",
+        "is_native": false,
+        "text": " (Hint: \"hyppytyyny\" is Finnish for \"springmattress\"!)\n\"Hyppytyynytyydytys\" (Finnish) = \"springmattress-satisfaction\" (English)\nDistinctive features: \n1. **Length**: 17 characters (hyppytyynytyydytys)"
+      },
+      {
+        "word": "forelsket",
+        "lang": "no",
+        "detected": "no",
+        "is_native": true,
+        "text": " (150-200 ord)\n\n\"Forelsket\" er et norsk ord som betyr å være forelsket, men det er mer enn det. Det er en kombinasjon av å være forelsket og å være i en tilstand av åpenhet og villighet til å åpne seg"
+      },
+      {
+        "word": "pålegg",
+        "lang": "no",
+        "detected": "en",
+        "is_native": false,
+        "text": " \"Pålegg\" (pronounced \"poh-leh-g\") is a Norwegian word queuing system, used primariliy i...\n\n## Step 1: Define \"pålegg\"\n\"Pålegg\" (pronounced \"poh-leh-g\") is a Norwegian word queuing system.\n\n## Step 2"
+      },
+      {
+        "word": "qualunquismo",
+        "lang": "it",
+        "detected": "it",
+        "is_native": true,
+        "text": " Qualunquismo (Italian pronunciation: [kwaluŋˈkjismo]) (Italian: \"qualunque\" = \"anyone\" + \"ismo\" = \"-ism\") è un termine utilizzato per descrivere un fenomeno politico italiano degli anni 1950-1960. Qu"
+      },
+      {
+        "word": "dolce far niente",
+        "lang": "it",
+        "detected": "es",
+        "is_native": false,
+        "text": " \"Dolce far niente\" (Italian pronunciation: [dolˈtʃe faɾ nj�eneːte]) (English: \"sweet nothing\" o \"sweet hacer nada\") es una expresión italiana que se utiliza para describir la sensación de disfrutar d"
+      },
+      {
+        "word": "querencia",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " ¿Puedes explicarlo en 5-10 oraciones?\nLa palabra \"querencia\" es un término español que se refiere a un lugar o situación en la que una persona se siente cómoda o segura. Es un concepto que se asocia "
+      },
+      {
+        "word": "pundonor",
+        "lang": "es",
+        "detected": "es",
+        "is_native": true,
+        "text": " ¿Pundonor? ¿Pundonor? ¿Pundonor? (¿Pundonor? ¿Pundonor? ¿Pundonor?) (¿Pundonor? ¿Pundonor? ¿Pundonor?) (¿Pundonor? ¿Pundonor? ¿Pundonor?) (¿Pundonor? ¿Pundonor? ¿Pundonor?) ("
+      },
+      {
+        "word": "plichtgevoel",
+        "lang": "nl",
+        "detected": "es",
+        "is_native": false,
+        "text": " \"Plichtgevoel\" (plicht-gevoel) is a Dutch word quejíaselemente de la traducción automática. Plichtgevoel (plicht-gevoel) es un término neerlandés que se traduce como \"sentimiento de deber\" o \"sentimi"
+      },
+      {
+        "word": "cynghanedd",
+        "lang": "cy",
+        "detected": "en",
+        "is_native": false,
+        "text": " Cynghanedd (kyng-HAH-neth) is a Welsh poetic form. Cynghanedd is a Welsh poetic form (kyng-HAH-neth) that refers à la \"musicalität\" ou \"harmonie\". Cynghanedd (kyng-HAH-neth) est un poème walisien (wa"
+      },
+      {
+        "word": "авось",
+        "lang": "ru",
+        "detected": "es",
+        "is_native": false,
+        "text": " \"Авось\" (avós') is a Russian slang expresión que significa \"esperemos que\" o \"esperemos que sí\". Es una forma coloquial de expresar una duda o una incertidumbre sobre un resultado o una situación. Lo"
+      },
+      {
+        "word": "белые ночи",
+        "lang": "ru",
+        "detected": "en",
+        "is_native": false,
+        "text": " \"Белые ночи\" (Belye Nochi) translates als \"White Nächte\" (White Nights) in German. \"Белые ночи\" (Belye Nochi) translates als \"White Nächte\" (White Nights) in German. \"Белые ночи\" (Belye Nochi) transl"
+      },
+      {
+        "word": "gurbet",
+        "lang": "tr",
+        "detected": "tr",
+        "is_native": true,
+        "text": " Gurbet (غربت) is a Turkish word (çiftçi) (çiftçi) (çiftçi) (çiftçi) (çiftçi) (çiftçi) (çiftçi) (çiftçi) (çiftçi) (çiftçi) (çiftçi) (çiftçi) (çiftçi) (çift"
+      },
+      {
+        "word": "köy özlemi",
+        "lang": "tr",
+        "detected": "de",
+        "is_native": false,
+        "text": " \"Köy özlemi\" (köy = village, özlemi = nostalgia) roughly translates als \"village nostalgia\" oder \"village longinng\". Es handelt sich um eine Art von Sehnsucht, die von Menschen mit türkischen Wurzeln"
+      },
+      {
+        "word": "goya",
+        "lang": "ur",
+        "detected": "fr",
+        "is_native": false,
+        "text": " Goya (غوایا) is a Urdu term utilizés pour désigner un type de poisson-chat (scyalocephale). Goya est un poisson-chat de taille moyenne, avec des écailles noires et des yeux jaunes. Il est connu pour "
+      },
+      {
+        "word": "mehfil",
+        "lang": "ur",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (100-150 शब्द)\n\"मेहफिल\" (mehfil) एक उर्दू शब्द है जिसका अर्थ है \"मीटिंग\" या \"संगति\"। यह शब्द उर्दू साहित्य में बहुत आम है और अक्सर कवियों और शairs के कार"
+      },
+      {
+        "word": "jayus",
+        "lang": "id",
+        "detected": "und",
+        "is_native": false,
+        "text": " 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16. 17. 18. 19. 20. 21. 22. 23. 24. 25. 26. 27. 28"
+      },
+      {
+        "word": "seny",
+        "lang": "ca",
+        "detected": "pt",
+        "is_native": false,
+        "text": " Seny (SEN-yeh) is a Catalan concept (morfologia cognitiva) que significa \"sagacidade\", \"senno\" o \"sagacidade prática\". Seny (SEN-yeh) é um conceito catalão (morfologia cognitiva) que significa \"sagac"
+      },
+      {
+        "word": "rauxa",
+        "lang": "ca",
+        "detected": "es",
+        "is_native": false,
+        "text": " Rauxa (pronónciase \"rau-XA\") es un término catalán que se utiliza para describir un estado de eufórico entusiasmo o emoción intensa. Es un término muy utilizado en la cultura catalana, especialmente "
+      },
+      {
+        "word": "iktsuarpok",
+        "lang": "iu",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\"iktsuarpok\" है एक इनुकितुत शब्द जिसका अर्थ \"किसी के आने की प्रतićया\" है। यह शब्द इनुकितुत भाषा में \"किसी के आने की प्रतićया\" को व्यक्त करन"
+      },
+      {
+        "word": "orí",
+        "lang": "yo",
+        "detected": "hi",
+        "is_native": false,
+        "text": " (150-200 शब्द)\n\n\"orí\" है यوروبा शब्द जिसका अर्थ \"माथा\" या \"चेहरा\" है। यह शब्द विशेष रूप से यوروبा संस्कृति में महत्वपूर्ण है, जहां यह ज्ञान, बुद्धिमत्ता, व्यक्त"
+      },
+      {
+        "word": "àṣà",
+        "lang": "yo",
+        "detected": "vi",
+        "is_native": false,
+        "text": " (5-7 markas)\nÀṣà (pl. àṣàjà) là một từ Yoruba có nghĩa \"hình dạng\", \"phong tục\", \"hình thức\" hoặc \"hình thức\". Àṡà có thể ám chỉ hình dạng vật lý hoặc hình dạng xã hội. Àṡà có thể ám chỉ hình dạng vậ"
+      },
+      {
+        "word": "ayni",
+        "lang": "qu",
+        "detected": "es",
+        "is_native": false,
+        "text": " Quechua es una lengua indígena hablada en América del Sur, específicamente en Perú, Bolivia, Ecuador, Colombia y Argentina. El idioma es hablado por aproximadamente 8 millones de personas en América "
+      },
+      {
+        "word": "munay",
+        "lang": "qu",
+        "detected": "es",
+        "is_native": false,
+        "text": " Quechua es una lengua indígena hablada en América del Sur, especialmente en Perú, Bolivia, Ecuador, Colombia y Argentina. Quechua es una lengua indígena hablada en América del Sur, especialmente en P"
+      }
+    ]
+  },
+  "interpretation": "If native_prompt_baseline is substantially below 1.0 (model defaults to English even on native-language prompts), and native_prompt_steered is higher, steering corrects a genuine failure mode. Compare with english_prompt rates to see added value beyond prompt-language cue."
+}
