@@ -2530,3 +2530,12 @@ Source review: `/nobackup/autodelete/usr/it238/glm53/logs/paper_reviews/lost-in-
 - Handoff gained a CURRENT STATE block.
 - Not pushed: GitHub repo is public and local commits contain the retracted paper and circulated PDFs; push needs the user's go-ahead (lab-workshop rule).
 - Pushed (user ran it), then consolidated branches: merged `pub-extensions` into `main` (merge 4347a36), pushed `main`, deleted `pub-extensions` and `master` locally and on GitHub. Single branch `main`, public; the default-branch README now shows the retraction/paused notice. User: public is fine, but not to be presented as a paper until lab review.
+
+## 2026-12-16: native-word rarity covariates (Project E, step 1)
+- Added `src/native_covariates.py` (CPU). Design fixed in its docstring before running: untranslatable vs control,
+  mid-third-layer mean d_en, language FE, cluster-robust SEs by language; M0-M3 add native token count and native Zipf.
+- Result (`results/native_covariates.csv`): untranslatable coefficient positive and significant in M1 and M3 for
+  6/7 models, raw and centered; mBERT centered n.s. throughout. E.g. Llama-3.1 raw M0 vs M3 coefficients in the CSV.
+- Overlap is poor (control native Zipf roughly 4.0+; untranslatables median about 3.0, a quarter at 0). Within
+  untranslatables, rarer -> farther (Llama-3.1 r = -0.32). Covariate adjustment extrapolates; not decisive.
+- Next: rare-but-translatable controls at native Zipf 0-3.5, non-cognate, then one extraction run.
